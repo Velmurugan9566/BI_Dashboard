@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "RL SPACE UTILIZATION"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "970a5d02-0464-4ad1-90cb-59241b797ede"
+  }
+}

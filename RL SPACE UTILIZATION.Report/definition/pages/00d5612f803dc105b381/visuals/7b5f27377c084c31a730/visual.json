@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "7b5f27377c084c31a730",
+  "position": {
+    "x": 324.92063492063494,
+    "y": 215.20634920634922,
+    "z": 3000,
+    "height": 275.89821113630637,
+    "width": 485.74855127236077,
+    "tabOrder": 8000
+  },
+  "visualGroup": {
+    "displayName": "Type Musical Sub Grp",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

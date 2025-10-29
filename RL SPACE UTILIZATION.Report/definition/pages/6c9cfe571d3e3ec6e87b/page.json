@@ -1,0 +1,642 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "6c9cfe571d3e3ec6e87b",
+  "displayName": "BFL & PME- DATA QC View",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "35f7dbbe322f05326710",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "CUSTOMER_NAME"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "ALLBRANDSOH",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "a"
+                          }
+                        },
+                        "Property": "CUSTOMER_NAME"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'BRANDFOLIO'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'PME'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "e28a533f285c5d8d1d56",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "Bins Count"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "aec39b2fd56df5125e7c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "BRAND"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "ALLBRANDSOH",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "a"
+                          }
+                        },
+                        "Property": "BRAND"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'HUMMEL'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "4f16345cf1c2ad998c8d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "Carton Qty Type for BFL&PME"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "ALLBRANDSOH",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "a"
+                          }
+                        },
+                        "Property": "Carton Qty Type for BFL&PME"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'06 to 07 pieces'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "42cc2ae4f03f5bbd1582",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "CARTON_BARCODE"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "83116e740e441cc5be25",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "Facility"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "ALLBRANDSOH",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "a"
+                          }
+                        },
+                        "Property": "Facility"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'ATS'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "5d6485001a9ba4bb0aef",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "SELLABLE_QTY"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "a52878c2c0b011acca3b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "Section Group"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "f8b283ed4c18adf56f67",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "BFL-SKT Consolidation Section Group"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "168693441e749c772ce7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "BFL-Non SKT Consolidation Section Group"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "856dce7acceaf4cdbdc6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "SKU Count Lookup(SOH)"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "ALLBRANDSOH",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "a"
+                          }
+                        },
+                        "Property": "SKU Count Lookup(SOH)"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Multi SKU'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "226987d8111a4dfe9b53",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "PME Consolidation Section Group"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "db218bc5a98236789e77",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "BFL-Non SKT Consolidation Location Group"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "6a6f3fb8d3dd392809dd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "BFL-SKT Consolidation Location Group"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "dbee0b546d50be6cc21a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "PALLET LOCATIONS"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "cbd5a2a07e23c6d434d7",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "c8707a4cae3409c8c655",
+        "boundFilter": "e28a533f285c5d8d1d56",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "Bins Count"
+          }
+        }
+      },
+      {
+        "name": "8871d11ac0921e1c50a8",
+        "boundFilter": "aec39b2fd56df5125e7c",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "BRAND"
+          }
+        }
+      },
+      {
+        "name": "eeea48d11eaebf7420bd",
+        "boundFilter": "4f16345cf1c2ad998c8d",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "Carton Qty Type for BFL&PME"
+          }
+        }
+      },
+      {
+        "name": "a23b15eeed8051f04ab9",
+        "boundFilter": "42cc2ae4f03f5bbd1582",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "CARTON_BARCODE"
+          }
+        }
+      },
+      {
+        "name": "49cf017cb3bfeaa764a1",
+        "boundFilter": "83116e740e441cc5be25",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "Facility"
+          }
+        }
+      },
+      {
+        "name": "ceab7be775ad0da6b7b0",
+        "boundFilter": "5d6485001a9ba4bb0aef",
+        "asAggregation": true,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "SELLABLE_QTY"
+          }
+        }
+      },
+      {
+        "name": "c618fad90b9afab86c97",
+        "boundFilter": "a52878c2c0b011acca3b",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "Section Group"
+          }
+        }
+      },
+      {
+        "name": "c3baf3e7871889ed86cf",
+        "boundFilter": "f8b283ed4c18adf56f67",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "BFL-SKT Consolidation Section Group"
+          }
+        }
+      },
+      {
+        "name": "ec0b1e818d1927b6be12",
+        "boundFilter": "168693441e749c772ce7",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "BFL-Non SKT Consolidation Section Group"
+          }
+        }
+      },
+      {
+        "name": "b1020ff72b8e9952bc9c",
+        "boundFilter": "856dce7acceaf4cdbdc6",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "SKU Count Lookup(SOH)"
+          }
+        }
+      },
+      {
+        "name": "a8d4650de61dbdb0e192",
+        "boundFilter": "226987d8111a4dfe9b53",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "PME Consolidation Section Group"
+          }
+        }
+      },
+      {
+        "name": "4567dd3cc2030b4e1066",
+        "boundFilter": "db218bc5a98236789e77",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "BFL-Non SKT Consolidation Location Group"
+          }
+        }
+      },
+      {
+        "name": "f1f87963503b505c5b92",
+        "boundFilter": "6a6f3fb8d3dd392809dd",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "BFL-SKT Consolidation Location Group"
+          }
+        }
+      },
+      {
+        "name": "59a64746270a3d308ace",
+        "boundFilter": "dbee0b546d50be6cc21a",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "PALLET LOCATIONS"
+          }
+        }
+      }
+    ]
+  }
+}

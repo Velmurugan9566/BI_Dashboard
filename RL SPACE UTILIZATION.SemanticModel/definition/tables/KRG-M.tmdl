@@ -1,0 +1,273 @@
+table KRG-M
+	lineageTag: 2d861a04-44f6-4fd7-9f96-f1fc3480f1bc
+
+	column CLIENT
+		dataType: string
+		lineageTag: db04040e-cd34-415b-b7e1-dc8f436621f7
+		summarizeBy: none
+		sourceColumn: CLIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIN_CODE
+		dataType: string
+		lineageTag: ea718e20-b19a-4d95-8022-62c0210525aa
+		summarizeBy: none
+		sourceColumn: BIN_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PALLET_BARCODE
+		dataType: string
+		lineageTag: 0a3f3bdf-3260-4d0e-a8ab-604037347b5a
+		summarizeBy: none
+		sourceColumn: PALLET_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARTON_BARCODE
+		dataType: string
+		lineageTag: 7151e09c-7711-4adc-aad3-9c886770460b
+		summarizeBy: none
+		sourceColumn: CARTON_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARTICLE_NO
+		dataType: string
+		lineageTag: 24a2065d-485a-44f2-b80a-3996a0aa8d65
+		summarizeBy: none
+		sourceColumn: ARTICLE_NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SIZE_INDEX
+		dataType: string
+		lineageTag: 0079c20c-1c02-49bd-ac73-563fb70d77b5
+		summarizeBy: none
+		sourceColumn: SIZE_INDEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION
+		dataType: string
+		lineageTag: fcfb6dd8-79f5-4bc2-8a79-64d0ab0fdb38
+		summarizeBy: none
+		sourceColumn: DIVISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CODE
+		dataType: string
+		lineageTag: 632cea33-4ae8-4b67-a9f4-db181484ad81
+		summarizeBy: none
+		sourceColumn: ITEM_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CBM
+		dataType: double
+		lineageTag: 329dad92-613f-49b3-b2bd-c9ddd8518029
+		summarizeBy: sum
+		sourceColumn: ITEM_CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CARTON_CBM
+		dataType: double
+		lineageTag: 57adb95c-c3b1-4bb1-923d-4336d3386f5b
+		summarizeBy: sum
+		sourceColumn: CARTON_CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CARTON_TYPE
+		dataType: string
+		lineageTag: f5b19767-0908-4a05-b1f0-45771c2f1c21
+		summarizeBy: none
+		sourceColumn: CARTON_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COO
+		dataType: string
+		lineageTag: a07344ca-0b05-4b03-8c34-b581ad9b14b3
+		summarizeBy: none
+		sourceColumn: COO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLABLE_QTY
+		dataType: int64
+		formatString: 0
+		lineageTag: f954eb79-966a-43f8-a6b6-ceeccfb14e59
+		summarizeBy: sum
+		sourceColumn: SELLABLE_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column EXCEPTION_FLAG
+		dataType: string
+		lineageTag: 94cfb102-0b28-4ce2-a425-752ce6522705
+		summarizeBy: none
+		sourceColumn: EXCEPTION_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column HS_CODE
+		dataType: string
+		lineageTag: 8a498c8f-2674-4862-8921-085f61edf3f7
+		summarizeBy: none
+		sourceColumn: HS_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_LINE_ID
+		dataType: string
+		lineageTag: 2779ae96-379f-423e-87a1-37b5f96a8664
+		summarizeBy: none
+		sourceColumn: SHIP_LINE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		dataType: string
+		lineageTag: 66738e83-5989-4dd1-9702-eac2713b6cf0
+		summarizeBy: none
+		sourceColumn: Business_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRAND
+		dataType: string
+		lineageTag: 7f9bef29-b71f-4895-b22e-ee020a598e0b
+		summarizeBy: none
+		sourceColumn: BRAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: 3e979906-b8c7-4bfb-bfd7-4979ec4fb48e
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cosbin
+		dataType: string
+		lineageTag: 8930569b-c428-4d5a-bc1f-bf23c3fde871
+		summarizeBy: none
+		sourceColumn: Cosbin
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIN_NAME
+		dataType: string
+		lineageTag: da25bcbe-f1e0-44e5-b809-8abd7ca96ade
+		summarizeBy: none
+		sourceColumn: BIN_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column RGIN
+		dataType: string
+		lineageTag: b8dfb5f3-57bb-4f07-9284-00042f100251
+		summarizeBy: none
+		sourceColumn: RGIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 76f021bd-61de-4956-9536-5df2e05ea26f
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pallet Pos' = if (not(left('KRG-M'[PALLET_BARCODE],1)>="0") || not(left('KRG-M'[PALLET_BARCODE],1)<="9"),MID('KRG-M'[PALLET_BARCODE],2,1),blank())
+		lineageTag: e13c73ea-7688-4a22-a10d-715e9aa01e20
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'next pallet' = LOOKUPVALUE( 'KRG-M'[PALLET_BARCODE],'KRG-M'[Index],'KRG-M'[Index]+1)
+		lineageTag: 67184bf7-a773-4b3c-ba49-83222a008e76
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLTPOS = if('KRG-M'[PALLET_BARCODE]<>'KRG-M'[next pallet],'KRG-M'[Pallet Pos],blank())
+		lineageTag: 20832b9e-3e6f-482e-856d-c45d837dca9a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ACT PLTPOS' = IFERROR(convert('KRG-M'[PLTPOS],INTEGER),0)
+		formatString: 0
+		lineageTag: c766b652-86f0-4ee4-ad60-ade6c613b81d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KRG-M-97003599-4ccc-4107-8671-03600856f8c0 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("\\172.17.231.5\shared_with_jda\all_brands_soh\jda_brands"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+				    #"Filtered Hidden Files2" = Table.SelectRows(#"Invoke Custom Function1", each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function2" = Table.AddColumn(#"Filtered Hidden Files2", "Transform File (4)", each #"Transform File (4)"([Content])),
+				    #"Filtered Rows" = Table.SelectRows(#"Invoke Custom Function2", each ([Name] = "KERING-M_DASHBOARD_DETAILS_SOH.csv")),
+				    #"Removed Other Columns2" = Table.SelectColumns(#"Filtered Rows", {"Transform File (4)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns2", "Transform File (4)", Table.ColumnNames(#"Transform File (4)"(#"Sample File (4)"))),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"CLIENT", type text}, {"BRAND", type any}, {"Business_Unit", type text}, {"BIN_NAME", type any}, {"PALLET_BARCODE", type text}, {"CARTON_BARCODE", type text}, {"ARTICLE_NO", type text}, {"SIZE_INDEX", type text}, {"DIVISION", type text}, {"ITEM_CODE", type text}, {"ITEM_CBM", type any}, {"CARTON_CBM", type any}, {"CARTON_TYPE", type any}, {"COO", type text}, {"SELLABLE_QTY", Int64.Type}, {"EXCEPTION_FLAG", type any}, {"RECEIVED_DATE", type text}, {"HS_CODE", type text}, {"SHIP_LINE_ID", type any}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed Type4",{{"CLIENT", type text}, {"BRAND", type any}, {"Business_Unit", type text}, {"BIN_NAME", type text}, {"PALLET_BARCODE", type text}, {"CARTON_BARCODE", type text}, {"ARTICLE_NO", type text}, {"SIZE_INDEX", type any}, {"DIVISION", type text}, {"ITEM_CODE", type text}, {"ITEM_CBM", type any}, {"CARTON_CBM", type any}, {"CARTON_TYPE", type any}, {"COO", type text}, {"SELLABLE_QTY", Int64.Type}, {"EXCEPTION_FLAG", type any}, {"RECEIVED_DATE", type text}, {"HS_CODE", Int64.Type}}),
+				    #"Duplicated Column" = Table.AddColumn(#"Changed Type", "CLIENT - Copy", each [CLIENT], type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"CLIENT - Copy", "CUSTOMER_NAME"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"HS_CODE", type any}}),
+				    #"Replaced Value58" = Table.ReplaceValue(#"Changed Type1","KRG","KERING GROUP",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Replaced Value59" = Table.ReplaceValue(#"Replaced Value58","F21","FOREVER 21",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Replaced Value59",{{"ITEM_CBM", type number}, {"CARTON_CBM", type number}}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Changed Type2",{{"EXCEPTION_FLAG", type text}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type3", {{"RECEIVED_DATE", type datetime}}, "en-GB"),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type with Locale", {{"HS_CODE", null}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Replaced Errors",{{"Business_Unit", "Business_Unit_1"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns2", "Custom", each if Text.Contains([CLIENT], "ADS-E") then "ADS-ECOM" else if Text.Contains([CLIENT], "ADS-G") then "ADS-ECOM" else if Text.Contains([CLIENT], "SRE") then "COTTON ON" else if Text.Contains([CLIENT], "F21") then "FOREVER 21" else [CLIENT]),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Added Conditional Column",{{"Custom", "Business_Unit"}, {"BRAND", "BRAND_1"}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Renamed Columns3", "BRAND", each if [CLIENT] = "ADS-E" then "ADS-ECOM" else if [CLIENT] = "ADS-G" then "ADS-ECOM" else if [CLIENT] = "BTG" then "BTG" else if [CLIENT] = "COS" then "COS" else if [CLIENT] = "DKN" then "DKN" else if [CLIENT] = "LG" then "LG" else if [CLIENT] = "PRN" then "PRN" else if [CLIENT] = "F21" then "F21" else if [CLIENT] = "SRE" then "COG" else [BRAND_1]),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Added Conditional Column1",{{"CUSTOMER_NAME", "CUSTOMER_NAME_1"}}),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Renamed Columns4", "Customer_Name", each if [CLIENT] = "F21" then "Sharaf Retail" else if [CLIENT] = "SRE" then "Sharaf Retail" else [CUSTOMER_NAME_1]),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Added Conditional Column2",{{"Customer_Name", "CUSTOMER_NAME"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns5",{"CUSTOMER_NAME_1", "BRAND_1"}),
+				    #"Replaced Errors1" = Table.ReplaceErrorValues(#"Removed Columns", {{"CARTON_CBM", null}}),
+				    #"Replaced Errors2" = Table.ReplaceErrorValues(#"Replaced Errors1", {{"RECEIVED_DATE", null}}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Errors2","",null,Replacer.ReplaceValue,{"SHIP_LINE_ID"}),
+				    #"Added Custom" = Table.AddColumn(#"Replaced Value2", "COSBin", each if [CLIENT] = "COS" and Text.Length([BIN_NAME]) = 16 then [BIN_NAME] else null),
+				    #"Split Column by Positions" = Table.SplitColumn(Table.TransformColumnTypes(#"Added Custom", {{"COSBin", type text}}, "en-GB"), "COSBin", Splitter.SplitTextByPositions({0, 3}), {"COSBin.1", "COSBin.2"}),
+				    #"Added Custom1" = Table.AddColumn(#"Split Column by Positions", "Cosbin", each [COSBin.1] & "0" & [COSBin.2]),
+				    #"Removed Columns3" = Table.RemoveColumns(#"Added Custom1",{"COSBin.2", "COSBin.1"}),
+				    #"Changed Type6" = Table.TransformColumnTypes(#"Removed Columns3",{{"Cosbin", type text}}),
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type6", "Custom", each if  [Cosbin] <> null then [Cosbin] else [BIN_NAME]),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Custom2",{{"BIN_NAME", "BIN_CODE"}, {"Custom", "BIN_NAME"}}),
+				    #"Changed Type7" = Table.TransformColumnTypes(#"Renamed Columns1",{{"BIN_NAME", type text}}),
+				    #"Added Conditional Column3" = Table.AddColumn(#"Changed Type7", "RGIN", each if [SHIP_LINE_ID] = null then "Inventory" else "Ready Goods"),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Added Conditional Column3",{"Business_Unit_1"}),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Removed Columns1",{{"Business_Unit", type text}, {"BRAND", type text}, {"CUSTOMER_NAME", type text}, {"RGIN", type text}, {"SIZE_INDEX", type text}}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Changed Type5",null,0,Replacer.ReplaceValue,{"ITEM_CBM"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6",null,0,Replacer.ReplaceValue,{"CARTON_CBM"}),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Replaced Value7",{"RECEIVED_DATE"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Columns2",{{"Business_Unit", Order.Ascending}, {"PALLET_BARCODE", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows", "Index", 1, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_ResultType = Table
+

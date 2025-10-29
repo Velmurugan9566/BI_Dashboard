@@ -1,0 +1,227 @@
+table Capacity
+	lineageTag: eb215e13-a8ff-4305-8368-e9601e92cd56
+
+	column Facility
+		dataType: string
+		lineageTag: 3dcbd6c6-b89d-40b3-8599-ca0ad19614ed
+		summarizeBy: none
+		sourceColumn: Facility
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main Bin Group'
+		dataType: string
+		lineageTag: fa6f03ed-6688-4ae2-b5e3-a64633f4f020
+		summarizeBy: none
+		sourceColumn: Main Bin Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondry Bin Group'
+		dataType: string
+		lineageTag: defc3f38-b840-4549-8223-fbfdde838de3
+		summarizeBy: none
+		sourceColumn: Secondry Bin Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bays
+		dataType: double
+		formatString: #,0
+		lineageTag: 76d97283-c1f0-4985-9c25-2915269f56e9
+		summarizeBy: sum
+		sourceColumn: Bays
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bins
+		dataType: double
+		formatString: #,0
+		lineageTag: e0327893-9717-48a4-a3b7-828a78990bbf
+		summarizeBy: sum
+		sourceColumn: Bins
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cartons
+		dataType: double
+		formatString: #,0
+		lineageTag: 997337bd-9988-4196-b003-e37cb834659d
+		summarizeBy: sum
+		sourceColumn: Cartons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Totes
+		dataType: double
+		lineageTag: ef9d7cc0-157a-4697-80a4-e7763469b294
+		summarizeBy: sum
+		sourceColumn: Totes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Pcs
+		dataType: double
+		formatString: #,0
+		lineageTag: 7e431b4a-06d9-4ead-9ec4-7e780b6b3a22
+		summarizeBy: sum
+		sourceColumn: Pcs
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column CBM
+		dataType: double
+		lineageTag: 29f14402-8e0f-4c38-982f-cf39127a0198
+		summarizeBy: sum
+		sourceColumn: CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Area
+		dataType: double
+		lineageTag: 9f0db756-5477-4fab-bfe8-c39c02b6f239
+		summarizeBy: sum
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Section Group'
+		dataType: string
+		lineageTag: 88023c26-4291-4024-954a-43f98a6fa1c6
+		summarizeBy: none
+		sourceColumn: Section Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combine
+		dataType: string
+		lineageTag: 5f17861a-244d-4a7e-b95a-91a39b340bdd
+		summarizeBy: none
+		sourceColumn: Combine
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Per Bay CBM'
+		dataType: double
+		lineageTag: 0ffc81ad-5246-4207-8e52-e6a3ea6f8ffd
+		summarizeBy: sum
+		sourceColumn: Per Bay CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Width
+		dataType: double
+		lineageTag: c486830a-28d8-431c-a659-c0ca41164b19
+		summarizeBy: sum
+		sourceColumn: Width
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Depth
+		dataType: double
+		lineageTag: ab7c80a9-fd1a-4174-ab9e-4adbd52a2f43
+		summarizeBy: sum
+		sourceColumn: Depth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Height
+		dataType: double
+		lineageTag: c2172ce1-45aa-45fe-9e67-a80b92c00c3d
+		summarizeBy: sum
+		sourceColumn: Height
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UOM
+		dataType: string
+		lineageTag: d368cc5b-ee33-49ef-96bd-498bc4092f4f
+		summarizeBy: none
+		sourceColumn: UOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PCS PER CTN'
+		dataType: string
+		lineageTag: 1685a157-38a9-42de-b895-f9ef44ccbcfe
+		summarizeBy: none
+		sourceColumn: PCS PER CTN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CTNS PER BIN'
+		dataType: string
+		lineageTag: e1d398b6-9550-4dfa-8f36-fd5ee88331a2
+		summarizeBy: none
+		sourceColumn: CTNS PER BIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FW Pcs'
+		dataType: string
+		lineageTag: 87fe05bb-ab0e-4fb9-b0d1-36b09e1f3d87
+		summarizeBy: none
+		sourceColumn: FW Pcs
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AP Pcs'
+		dataType: string
+		lineageTag: 199c91dd-9876-4da2-8fe2-d3067c74a217
+		summarizeBy: none
+		sourceColumn: AP Pcs
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HW Pcs'
+		dataType: string
+		lineageTag: b22e20da-0878-4c1f-a38a-f7a172394999
+		summarizeBy: none
+		sourceColumn: HW Pcs
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Capacity-1ee1efba-9f64-4fd9-bc54-f841ee96ea98 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Split Column by Delimiter" = Table.SplitColumn(Source, "Column1", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), {"Column1.1", "Column1.2", "Column1.3", "Column1.4", "Column1.5", "Column1.6", "Column1.7", "Column1.8", "Column1.9", "Column1.10", "Column1.11", "Column1.12", "Column1.13", "Column1.14", "Column1.15", "Column1.16", "Column1.17", "Column1.18", "Column1.19", "Column1.20", "Column1.21"}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Split Column by Delimiter", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Facility", type text}, {"Main Bin Group", type text}, {"Secondry Bin Group", type text}, {"Bays", Int64.Type}, {"Bins", Int64.Type}, {"Cartons", Int64.Type}, {"Totes", Int64.Type}, {"Pcs", Int64.Type}, {"CBM", Int64.Type}, {"Area", Int64.Type}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type",null,0,Replacer.ReplaceValue,{"Bays"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value",null,0,Replacer.ReplaceValue,{"Bins"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1",null,0,Replacer.ReplaceValue,{"Cartons"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2",null,0,Replacer.ReplaceValue,{"Totes"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3",null,0,Replacer.ReplaceValue,{"Pcs"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4",null,0,Replacer.ReplaceValue,{"CBM"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5",null,0,Replacer.ReplaceValue,{"Area"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value6",{{"Per Bay CBM", type number}, {"Width", type number}, {"Depth", type number}, {"Height", type number}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Changed Type1", "Combine", each Text.Combine({[Facility], [Section Group]}, ""), type text)
+				in
+				    #"Inserted Merged Column"
+
+	annotation PBI_ResultType = Table
+

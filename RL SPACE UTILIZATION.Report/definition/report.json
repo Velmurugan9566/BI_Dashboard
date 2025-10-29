@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY22SU03",
+      "reportVersionAtImport": {
+        "visual": "1.8.67",
+        "report": "2.0.67",
+        "page": "1.3.67"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Simplifica5531800089369394.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.67",
+        "report": "2.0.67",
+        "page": "1.3.67"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4750e1acb573560bca2a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "CLIENT"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "clusteredstackedchartB0483D9875581356AF8B510BAAC9CFE4",
+    "lipstickbarcahrt14D7D08F9A2E507FB26BFD5EF82FDCCD",
+    "PBI_CV_815282F9_27F5_4950_9430_E910E0A8DB6A",
+    "stackwithinlipstickcolumn1BFB60E71ADC446E86A68F74E5D1F29E",
+    "ultimateStackedFreeD3C49B76E0454F4BB21E7F1E3E346BB6"
+  ],
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "close-button_Black7742691875070205.png",
+          "path": "close-button_Black7742691875070205.png",
+          "type": "Image"
+        },
+        {
+          "name": "close-button_White3221916897848094.png",
+          "path": "close-button_White3221916897848094.png",
+          "type": "Image"
+        },
+        {
+          "name": "close-button_White6706166940146943.png",
+          "path": "close-button_White6706166940146943.png",
+          "type": "Image"
+        },
+        {
+          "name": "download33882405935150617.png",
+          "path": "download33882405935150617.png",
+          "type": "Image"
+        },
+        {
+          "name": "Drop_Down_arrow51935675306984.png",
+          "path": "Drop_Down_arrow51935675306984.png",
+          "type": "Image"
+        },
+        {
+          "name": "Drop_Down_arrow_White23785446233954577.png",
+          "path": "Drop_Down_arrow_White23785446233954577.png",
+          "type": "Image"
+        },
+        {
+          "name": "image_(10)983042475703817.png",
+          "path": "image_(10)983042475703817.png",
+          "type": "Image"
+        },
+        {
+          "name": "Simplifica5531800089369394.json",
+          "path": "Simplifica5531800089369394.json",
+          "type": "Image"
+        },
+        {
+          "name": "White_Menu_Button7068505708278914.png",
+          "path": "White_Menu_Button7068505708278914.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY22SU03",
+          "path": "BaseThemes/CY22SU03.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "queryLimitOption": "Shared",
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "e207e0e28e8b600101b7",
+  "displayName": "SKT - INL Less Than 15 Ctns PLTS",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

@@ -1,0 +1,76 @@
+relationship 6ea5b42b-a5aa-4227-b8b5-6542aff46828
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: ALLBRANDSOH.CLIENT
+	toColumn: adidas.CLIENT
+
+relationship ae4d16ee-4b26-4f45-aaa6-b964ebc4bc3d
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: ALLBRANDSOH.CLIENT
+	toColumn: adidas_despatch.CLIENT
+
+relationship e9afdc34-f527-44ff-8637-0ebe6983bf0e
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: SOH.CARTON_BARCODE
+	toColumn: ALLBRANDSOH.CARTON_BARCODE
+
+relationship 71eb50dd-71dc-4c53-9823-43631e5d3d0e
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: KRG-M.PALLET_BARCODE
+	toColumn: ALLBRANDSOH.PALLET_BARCODE
+
+relationship 89bfe264-3929-4ce5-aab5-f2dad628aacb
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: ALLBRANDSOH.Combine
+	toColumn: Capacity.Combine
+
+relationship 6f05d28d-6e9b-47e3-aa53-51a83e937d98
+	fromColumn: ALLBRANDSOH.Combination1
+	toColumn: 'Dedicated Capacity'.Combination
+
+relationship 5a4fe983-b790-41be-a739-d9ad591f1b1d
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: ALLBRANDSOH.'Section Group'
+	toColumn: 'CAPACITY MASTER'.'Section Group'
+
+relationship aea4df57-c3b5-4e5c-aad5-92eb183c71a1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: jda_brands.RECEIVED_DATE
+	toColumn: LocalDateTable_555abd88-0951-4823-975a-e6a2b859d98e.Date
+
+relationship 8d8f5183-1486-4f79-810d-a15ed84008d6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: adidas.RECEIVED_DATE
+	toColumn: LocalDateTable_9a36eed9-e800-46cd-97c5-b4db1bfe1404.Date
+
+relationship 0eb3ccf0-f414-4dc0-a16d-128625a739e2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: adidas_despatch.RECEIVED_DATE
+	toColumn: LocalDateTable_99142b24-73d7-4b5f-8ec1-74cdeb826610.Date
+
+relationship 3eb96e7e-f5c2-421b-b35a-34a447fd7a42
+	toCardinality: many
+	fromColumn: ALLBRANDSOH.COMBINSOH
+	toColumn: 'DynCust Log'.COMBINDYCP
+
+relationship 8a7805c0-ca60-58b4-0fab-48e46c9df8b1
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: ALLBRANDSOH.'Section Group'
+	toColumn: 'DYN CAP'.'Section Group'
+
+relationship 38eb59d2-5a2f-b7eb-1ed8-f646c0f90f19
+	toCardinality: many
+	fromColumn: ALLBRANDSOH.'Merge DEDI CAP'
+	toColumn: 'DEDI CAP'.Merge
+
+relationship 32268d9c-9d62-44d2-89b7-de24840a380d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ALLBRANDSOH.RECEIVED_DATE
+	toColumn: LocalDateTable_9fd89744-c277-4b8a-bd52-6db4e9dfd927.Date
+

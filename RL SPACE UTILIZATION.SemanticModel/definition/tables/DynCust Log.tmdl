@@ -1,0 +1,210 @@
+table 'DynCust Log'
+	lineageTag: 0f370108-60e3-449a-a9aa-9428fdb86ae6
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: f9486d6a-1b40-4a40-ac89-9548136bf0d0
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		dataType: string
+		lineageTag: c7bfe960-9e99-428c-9438-3e2147840b82
+		summarizeBy: none
+		sourceColumn: Business_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRAND
+		dataType: string
+		lineageTag: 16b812a4-97e9-496c-b843-22b77805637c
+		summarizeBy: none
+		sourceColumn: BRAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION
+		dataType: string
+		lineageTag: 1f1a2922-8956-48a8-a100-3e60839f1624
+		summarizeBy: none
+		sourceColumn: DIVISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AVG PC CBM'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: b6a74eaa-39c1-4782-aaeb-af280a1a7e8d
+		summarizeBy: sum
+		sourceColumn: AVG PC CBM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B PFTOL5'
+		dataType: double
+		lineageTag: 9e4da0e3-db7e-475e-8ec4-86c0c72e255a
+		summarizeBy: sum
+		sourceColumn: P/B PFTOL5
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'P/B PFCTL2'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4abf7939-97ee-4d4e-ae2b-01ca108e974c
+		summarizeBy: sum
+		sourceColumn: P/B PFCTL2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B PFCTL52.5W'
+		dataType: string
+		lineageTag: 85c82a8e-2b2d-473f-a805-0272b2f36156
+		summarizeBy: none
+		sourceColumn: P/B PFCTL52.5W
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B PFTOL3'
+		dataType: string
+		lineageTag: bfce4a09-a102-43cc-b486-a45c8eab1f09
+		summarizeBy: none
+		sourceColumn: P/B PFTOL3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B PFTOL5_1'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a8c9c6e-0db1-4232-ab0e-b7c5123eaaba
+		summarizeBy: sum
+		sourceColumn: P/B PFTOL5_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B RCCTL1'
+		dataType: int64
+		formatString: 0
+		lineageTag: 58b2e3ed-5ea0-43f5-8a0d-512268db6ed3
+		summarizeBy: sum
+		sourceColumn: P/B RCCTL1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B BDM G'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ae38499-5b3f-424b-b05b-78be22ccfe5e
+		summarizeBy: sum
+		sourceColumn: P/B BDM G
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B BDM G1-G6'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a8e6068-9493-4b1b-99c1-a0cdcf0f80e3
+		summarizeBy: sum
+		sourceColumn: P/B BDM G1-G6
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B BDM G7'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bc43106-f735-4dfb-87d8-13aad7d5f6bc
+		summarizeBy: sum
+		sourceColumn: P/B BDM G7
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B INL'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0424ffdb-8da4-4d8a-a9a9-68f1b3cef890
+		summarizeBy: sum
+		sourceColumn: P/B INL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B KNC'
+		dataType: int64
+		formatString: 0
+		lineageTag: ac12b9a5-fa8f-4c1f-af11-c16869d0f5dd
+		summarizeBy: sum
+		sourceColumn: P/B KNC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B KNC G'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b2a69a9-6539-44f1-8707-a154ee2b43a0
+		summarizeBy: sum
+		sourceColumn: P/B KNC G
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B KNC G1-G4'
+		dataType: int64
+		formatString: 0
+		lineageTag: dee932f7-7daf-4035-acea-a87a01269d4b
+		summarizeBy: sum
+		sourceColumn: P/B KNC G1-G4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B KNC G1-G5'
+		dataType: int64
+		formatString: 0
+		lineageTag: 54a5647d-6015-48f1-a538-3c860668b647
+		summarizeBy: sum
+		sourceColumn: P/B KNC G1-G5
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMBINDYCP = ```
+			COMBINEVALUES(" ",'DynCust Log'[CUSTOMER_NAME],'DynCust Log'[Business_Unit],'DynCust Log'[BRAND],'DynCust Log'[DIVISION]) 
+			```
+		lineageTag: c3e1734a-95d8-499e-a5f3-cb3e943ba7c6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CombineSOH
+		dataType: string
+		lineageTag: df14802f-5fb8-4fd1-aa00-d00c9c5a2bff
+		summarizeBy: none
+		sourceColumn: CombineSOH
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B KNC TOP'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ce8a3e9-3b61-4708-9d5a-6bfb867882ac
+		summarizeBy: sum
+		sourceColumn: P/B KNC TOP
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DynCust Log' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("\\172.17.231.5\shared_with_jda\all_brands_soh\Dynamic Capacity.xlsx"), null, true),
+				    Sheet3_Sheet = Source{[Item="Sheet3",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet3_Sheet, [PromoteAllScalars=true]),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Promoted Headers", {{"P/B BDM G1-G6", null}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Errors",{{"CUSTOMER_NAME", type text}, {"BRAND", type text}, {"DIVISION", type text}, {"AVG PC CBM", type number}, {"P/B PFTOL5", type number}, {"P/B PFCTL2", Int64.Type}, {"P/B PFCTL52.5W", type any}, {"P/B PFTOL3", type any}, {"P/B PFTOL5_1", Int64.Type}, {"P/B RCCTL1", Int64.Type}, {"P/B BDM G", Int64.Type}, {"P/B BDM G1-G6", Int64.Type}, {"P/B BDM G7", Int64.Type}, {"P/B INL", Int64.Type}, {"P/B KNC", Int64.Type}, {"P/B KNC G", Int64.Type}, {"P/B KNC G1-G4", Int64.Type}, {"P/B KNC G1-G5", Int64.Type}, {"CombineSOH", type text}, {"P/B KNC TOP", Int64.Type}, {"Business_Unit", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

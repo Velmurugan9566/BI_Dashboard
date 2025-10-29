@@ -1,0 +1,66 @@
+table 'Dedicated Capacity'
+	lineageTag: ef54304a-ff57-4d88-8277-9e7e2ca2e9ef
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: fcd14de2-ca19-44fb-8ce9-2c1a4f03cc2a
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		dataType: string
+		lineageTag: ff66ef30-a161-4f6a-bb53-3ef281198bb2
+		summarizeBy: none
+		sourceColumn: Business_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Section Group'
+		dataType: string
+		lineageTag: 3bd74804-1bc7-4b31-959b-740aef897f63
+		summarizeBy: none
+		sourceColumn: Section Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dedicated Bay/Bin'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cb17eca-16c1-415a-8f8d-95d16c57f984
+		summarizeBy: none
+		sourceColumn: Dedicated Bay/Bin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility
+		dataType: string
+		lineageTag: 78e53892-08f9-4706-b0d1-1c0ed9986507
+		summarizeBy: none
+		sourceColumn: Facility
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combination
+		dataType: string
+		lineageTag: aa423fbf-5112-4266-9029-212eb1aee259
+		summarizeBy: none
+		sourceColumn: Combination
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dedicated Capacity-7d9a7e72-787f-4949-9171-0599de5ef9b2' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rZdvT9swEMa/isWrIVHUpKXwNuRPidralZ0xCYamrDVQURIUwpj26ee0GyRxHF/cvAlVufvl/Nzjs3t7e+R4oecw5C98Og3xFC0cOvMjdnQi/sN+BDe++OR9c8VzxrNN8oCcjMdo+Ri/cuv723BoT3afbREwGl4c3Z0chBwVmPNxR8yC/0HWa46CbZpmiPFVvkkTqz9Usbiz8aQP1GiH6qWqcYGamKDsZC1rNb4Y9oEyr2qUNVRlJruEMu+ghDLvoIQy12qcP/allYQy10pCmWslocy1OutPKwllrpWEMtdKQplphT3x6DoDlvF2y3PE8jSLHzj6wlaP8T3P0DV2jg1wjG+LJfziyLLOV88HEezRmRkhjx/EqQTMnM/dPo6zMqZxrtrgEV1HHeB/LQrufy0K7n8tCu7/MsrMe82ELt6rELp4b+C7ZKE2n9H1TMMEG7rKOezSAWCBdweABTYigAV2YpVlZMUqIuLPL8hNkzxLxYReo2WAhtYH6JI62AvIPCTiKxJd+ZR9ZIqkVcbFUN/dOtEX8pb/TN/EythmzYuhbtu2FqK9pLQll06itjDywpOdN0HRoJOqE+AlTjpkB8iNszxNZACaZoW+YI6qECCHzvH+ibz4WQDWoPeqLAnLqc7Dtro+c6rLhL2wNj4rsWwWaR1WjulumNbsdrdUUk2tUoOY+WQPAZqkHNytc+VapbZFU/F5/9x1SqqhFCA3VPrncrN6QkG8Ehpg/jtHeYoS/l7rhpSlrYq9vYoJtC7V5RLm4yjEBLFTpxilhKmW0ByqGmxt0fU6PSechRg5IXUJ9sIoJLg4K/5dM2ZYOejD5HPOnyDr9OIZvW/WYojTePX0etz7C8zxjYqCyyp5BZwjtwScCpoj5jRprsBRHeZMFyh47oChqsPHAFA9ieCA2iab+bQInFLydSm+nFHlrGqMBF7ZLWtypoMUe2u6v2dB3lkyf0uUSnBQSlXitpQWUQeLffDA4BeOhiPvZU0CRI3WNLUiTWk1VeaFYPNP1cymap0ii1CPAM0tbZI0nqSMDgOjnqtqjDqu2onPOOAVRgLXerUUnXV9xJaE7n6WLan6NFT+rmqDSC+MboqI3RNiD/v0XGEQ5riEUHRJP+7UzKWIBME8xH73RehwjbMSVoPeY0AO4FoII9W7Alq8fH1UpOFeO4ANGoD70b+G6bDxYUDzfmKTdmJNNx/jLL5HlOfxZls0jkQRwSLNoJUtqOY+6hKuyNzrUClIWi1F0lVXpV7UgFD/2qfItg4fgN3R4IY1sLBa/4ZowJ4DQDpc+GE4+AYG4CAeu/YGxZb7/xckzt1f", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [CUSTOMER_NAME = _t, Business_Unit = _t, Facility = _t, #"Section Group" = _t, #"Dedicated Bay/Bin" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"CUSTOMER_NAME", type text}, {"Business_Unit", type text}, {"Section Group", type text}, {"Dedicated Bay/Bin", Int64.Type}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Changed Type", "Combination", each Text.Combine({[Business_Unit],[Facility],[Section Group]}, ""), type text)
+				in
+				    #"Inserted Merged Column"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

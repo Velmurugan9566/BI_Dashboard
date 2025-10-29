@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "703836c3bd1d946aa0c4",
+  "displayName": "Carton/BIN & Carton/Pallet",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0e329d39d2b80c82ba2a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "PALLET_BARCODE"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "881ed04fcb029d1175e0",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "66670d1f7a5d7ebb4e8d",
+        "boundFilter": "0e329d39d2b80c82ba2a",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ALLBRANDSOH"
+              }
+            },
+            "Property": "PALLET_BARCODE"
+          }
+        }
+      }
+    ]
+  }
+}

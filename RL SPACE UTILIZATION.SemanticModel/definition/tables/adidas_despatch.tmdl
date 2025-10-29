@@ -1,0 +1,234 @@
+table adidas_despatch
+	lineageTag: 38a4ca1e-4375-4aae-9a75-8f6ea32f678b
+
+	column CLIENT
+		dataType: string
+		lineageTag: 90342141-cc68-46da-ab09-6191cfd3d29d
+		summarizeBy: none
+		sourceColumn: CLIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIN_NAME
+		dataType: string
+		lineageTag: bee63323-2b22-4c5e-baec-3042838c8ff1
+		summarizeBy: none
+		sourceColumn: BIN_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PALLET_BARCODE
+		dataType: string
+		lineageTag: b8c379b4-3808-4a0f-8f7f-85bc68aa27fd
+		summarizeBy: none
+		sourceColumn: PALLET_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARTON_BARCODE
+		dataType: string
+		lineageTag: 28c1c753-fff2-416d-84d8-6c19d9ce1e42
+		summarizeBy: none
+		sourceColumn: CARTON_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARTICLE_NO
+		dataType: string
+		lineageTag: 9fe358b0-9748-44a4-bdd7-52bac2532d32
+		summarizeBy: none
+		sourceColumn: ARTICLE_NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SIZE_INDEX
+		dataType: string
+		lineageTag: 7734ab61-4263-428a-a44b-0cf9e02049c5
+		summarizeBy: none
+		sourceColumn: SIZE_INDEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION
+		dataType: string
+		lineageTag: 5b33e89d-59f5-4dc3-8828-46b847eebb9b
+		summarizeBy: none
+		sourceColumn: DIVISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CODE
+		dataType: string
+		lineageTag: 334d7d82-501b-4b9f-b780-d0e3ecd265de
+		summarizeBy: none
+		sourceColumn: ITEM_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CBM
+		dataType: double
+		lineageTag: f298c530-1bdc-4819-899c-de8bc21a3230
+		summarizeBy: sum
+		sourceColumn: ITEM_CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CARTON_CBM
+		dataType: double
+		lineageTag: ecf09bb1-2c7f-4f97-ad33-ef3ad4a3ee8f
+		summarizeBy: sum
+		sourceColumn: CARTON_CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CARTON_TYPE
+		dataType: string
+		lineageTag: a87408d7-9d86-417d-bf9f-f219bef673cb
+		summarizeBy: none
+		sourceColumn: CARTON_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COO
+		dataType: string
+		lineageTag: d14aef94-a385-4ca3-9200-86b5b1d7a0c5
+		summarizeBy: none
+		sourceColumn: COO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLABLE_QTY
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dc85dcc-023e-457f-86b0-eafefc00c605
+		summarizeBy: sum
+		sourceColumn: SELLABLE_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column EXCEPTION_FLAG
+		dataType: string
+		lineageTag: 3814c486-27e2-42a5-a44d-08b8944da2ef
+		summarizeBy: none
+		sourceColumn: EXCEPTION_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column HS_CODE
+		dataType: string
+		lineageTag: d92d131f-8922-4a7c-b5bd-2643bb2c8341
+		summarizeBy: none
+		sourceColumn: HS_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_LINE_ID
+		dataType: string
+		lineageTag: 4e961131-4bdd-4172-b5c5-32a944b084a1
+		summarizeBy: none
+		sourceColumn: SHIP_LINE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: c884510c-df31-44a0-92a5-6a11db376b6d
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column RGIN
+		dataType: string
+		lineageTag: c10cdc69-f93a-4ec7-88ba-18441c74a9b0
+		summarizeBy: none
+		sourceColumn: RGIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		dataType: string
+		lineageTag: 96f25476-d07d-438c-b7a6-bcc5794ca91a
+		summarizeBy: none
+		sourceColumn: Business_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRAND
+		dataType: string
+		lineageTag: b6cd12c3-a703-4e40-9bdb-4d2a43d0eeb7
+		summarizeBy: none
+		sourceColumn: BRAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column RECEIVED_DATE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 11fa26f9-f7ce-400e-b72e-f8c0aca33cf4
+		summarizeBy: none
+		sourceColumn: RECEIVED_DATE
+
+		variation Variation
+			isDefault
+			relationship: 0eb3ccf0-f414-4dc0-a16d-128625a739e2
+			defaultHierarchy: LocalDateTable_99142b24-73d7-4b5f-8ec1-74cdeb826610.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition adidas_despatch-196b3ecf-80cc-4220-90f8-65bc191a648c = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("\\172.17.231.5\shared_with_jda\all_brands_soh\adidas"),
+				    #"Invoke Custom Function2" = Table.AddColumn(Source, "Transform File (3)", each #"Transform File (3)"([Content])),
+				    #"Filtered Rows2" = Table.SelectRows(#"Invoke Custom Function2", each ([Name] = "DAILY_STOCK_ADD001_DESPATCH_FZE.xlsx" or [Name] = "DAILY_STOCK_ADD001_DESPATCH_LLC.xlsx")),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Filtered Rows2", {"Name", "Source.Name"}),
+				    #"Renamed Columns6" = Table.RenameColumns(#"Renamed Columns3",{{"Transform File (3)", "Transform File"}}),
+				    #"Removed Other Columns2" = Table.SelectColumns(#"Renamed Columns6", {"Source.Name", "Transform File"}),
+				    #"Expanded Transform File" = Table.ExpandTableColumn(#"Removed Other Columns2", "Transform File", {"CLIENT", "BRAND", "BUSINESS_UNIT", "BIN_CODE", "PALLET_BARCODE", "CARTON_BARCODE", "ARTICLE_NO", "SIZE_INDEX", "DIVISION", "ITEM_CODE", "ITEM_CBM", "CARTON_CBM", "CARTON_TYPE", "COO", "DESPATCH_QTY", "EXCEPTION_FLAG", "RECEIVED_DATE", "HS_CODE", "SHIP_LINE_ID", "LOCATION_STATUS"}, {"CLIENT", "BRAND", "BUSINESS_UNIT", "BIN_CODE", "PALLET_BARCODE", "CARTON_BARCODE", "ARTICLE_NO", "SIZE_INDEX", "DIVISION", "ITEM_CODE", "ITEM_CBM", "CARTON_CBM", "CARTON_TYPE", "COO", "DESPATCH_QTY", "EXCEPTION_FLAG", "RECEIVED_DATE", "HS_CODE", "SHIP_LINE_ID", "LOCATION_STATUS"}),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Expanded Transform File",{{"CLIENT", "CLIENT"}, {"BRAND", "BRAND"}, {"BUSINESS_UNIT", "BUSINESS_UNIT"}, {"BIN_CODE", "BIN_CODE"}, {"PALLET_BARCODE", "PALLET_BARCODE"}, {"CARTON_BARCODE", "CARTON_BARCODE"}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns5",{{"Source.Name", type text}, {"CLIENT", type text}, {"BRAND", type text}, {"BUSINESS_UNIT", Int64.Type}, {"BIN_CODE", type any}, {"PALLET_BARCODE", type any}, {"CARTON_BARCODE", type any}, {"ARTICLE_NO", type text}, {"SIZE_INDEX", type any}, {"DIVISION", Int64.Type}, {"ITEM_CODE", type text}, {"ITEM_CBM", type any}, {"CARTON_CBM", type any}, {"CARTON_TYPE", type any}, {"COO", type text}, {"DESPATCH_QTY", Int64.Type}, {"EXCEPTION_FLAG", type text}, {"RECEIVED_DATE", type date}, {"HS_CODE", type any}, {"SHIP_LINE_ID", type any}, {"LOCATION_STATUS", type any}}),
+				    #"Filtered Hidden Files1" = Table.SelectRows(#"Changed Type2", each [Attributes]?[Hidden]? <> true),
+				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Hidden Files1",{{"BIN_CODE", "BIN_NAME"}}),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Renamed Columns", "CLIENT", "Business_Unit"),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Duplicated Column2",{{"BUSINESS_UNIT", "BUSINESS_UNIT_1"}}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Renamed Columns1","ADD001","ADD001_DESP",Replacer.ReplaceText,{"Business_Unit"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","RBK001","RBK001_DESP",Replacer.ReplaceText,{"Business_Unit"}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Replaced Value6", "CLIENT", "CLIENT - Copy"),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Duplicated Column",{{"CLIENT - Copy", "CUSTOMER_NAME"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns2","ADD001","ADIDAS EMERGING MARKETS",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value","RBK001","ADIDAS EMERGING MARKETS",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value4",{{"PALLET_BARCODE", type text}, {"CARTON_BARCODE", type text}, {"SIZE_INDEX", type any}, {"DIVISION", type text}, {"ITEM_CBM", type number}, {"CARTON_CBM", type number}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type1", {{"RECEIVED_DATE", type datetime}}, "en-GB"),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Changed Type with Locale","1","FOOTWEAR",Replacer.ReplaceText,{"DIVISION"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","2","APPAREL",Replacer.ReplaceText,{"DIVISION"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","3","HARDWARE",Replacer.ReplaceText,{"DIVISION"}),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Replaced Value3", {{"CARTON_BARCODE", null}}),
+				    #"Replaced Errors1" = Table.ReplaceErrorValues(#"Replaced Errors", {{"HS_CODE", null}}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Replaced Errors1",{{"DESPATCH_QTY", "SELLABLE_QTY"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns4", "RGIN", each "Ready Goods"),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"Business_Unit"}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Removed Columns", "BRAND", "BRAND - Copy"),
+				    #"Renamed Columns7" = Table.RenameColumns(#"Duplicated Column1",{{"BRAND - Copy", "Business_Unit"}, {"BRAND", "BRAND_1"}}),
+				    #"Duplicated Column3" = Table.DuplicateColumn(#"Renamed Columns7", "CLIENT", "CLIENT - Copy"),
+				    #"Renamed Columns8" = Table.RenameColumns(#"Duplicated Column3",{{"CLIENT - Copy", "BRAND"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns8",{"BRAND_1", "Source.Name", "BUSINESS_UNIT_1"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns1",{{"RGIN", type text}, {"SIZE_INDEX", type text}}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Changed Type",null,0,Replacer.ReplaceValue,{"ITEM_CBM"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7",null,0,Replacer.ReplaceValue,{"CARTON_CBM"}),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Replaced Value8",{"LOCATION_STATUS"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Removed Columns2","APPAREL","Apparel",Replacer.ReplaceText,{"DIVISION"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9","FOOTWEAR","Footwear",Replacer.ReplaceText,{"DIVISION"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10","HARDWARE","Hardware",Replacer.ReplaceText,{"DIVISION"})
+				in
+				    #"Replaced Value11"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

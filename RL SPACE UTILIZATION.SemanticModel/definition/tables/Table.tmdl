@@ -1,0 +1,340 @@
+table Table
+	lineageTag: 8fd39f52-eeb3-4997-ad84-e05780a0d472
+
+	column CUSTOMER_NAME
+		lineageTag: 28f10348-61fb-4e86-82ff-4227c9308a7e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[CUSTOMER_NAME]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		lineageTag: 2105f525-4715-4d90-8f01-f468276ca9a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[Business_Unit]
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRAND
+		lineageTag: b2af6a1f-b994-484d-a469-7b31609b77d4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[BRAND]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION
+		lineageTag: 3276d1c5-2b6e-473e-a84b-bce1862f95e4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[DIVISION]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AVG PC CBM'
+		lineageTag: a170f649-5f1c-4b04-8795-c0d3139c9b36
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DynCust Log[AVG PC CBM]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'P/B PFTOL5'
+		lineageTag: 237a0b6a-ac64-4095-9868-16860a17f568
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DynCust Log[P/B PFTOL5]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'P/B PFCTL2'
+		formatString: 0
+		lineageTag: 9df1f030-8a10-4d92-a316-b98641b573e3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DynCust Log[P/B PFCTL2]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B PFCTL52.5W'
+		lineageTag: d0872c24-77b0-449e-9824-4328e183a277
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[P/B PFCTL52.5W]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B PFTOL3'
+		lineageTag: c8761037-3c17-4166-b978-0fd56c86f9e1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[P/B PFTOL3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B PFTOL5_1'
+		formatString: 0
+		lineageTag: a94f7f65-8f22-49eb-a95d-b75181609d50
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DynCust Log[P/B PFTOL5_1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B RCCTL1'
+		formatString: 0
+		lineageTag: d0c1e5cf-58db-4d32-b3c1-bd089b6d6b6d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DynCust Log[P/B RCCTL1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B BDM G'
+		formatString: 0
+		lineageTag: 73424da2-ffb3-44fa-89d7-e73bb5041fcb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DynCust Log[P/B BDM G]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B BDM G1-G6'
+		formatString: 0
+		lineageTag: c96494cc-d180-43e8-a7be-c0623d385bd1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DynCust Log[P/B BDM G1-G6]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B BDM G7'
+		formatString: 0
+		lineageTag: 58e3904b-d1b1-4bb3-ad7c-79461ef0b2b0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DynCust Log[P/B BDM G7]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B INL'
+		formatString: 0
+		lineageTag: 50fe686a-6b0c-4736-a53b-4a92055a6f1b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DynCust Log[P/B INL]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B KNC'
+		dataType: string
+		lineageTag: 3b572167-0bf8-446b-b70a-d9c7af9208f1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[P/B KNC]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B KNC G'
+		dataType: string
+		lineageTag: a7b063fc-2394-4aa3-9f27-d0c52bb92fe1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[P/B KNC G]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B KNC G1-G4'
+		dataType: string
+		lineageTag: b412f15b-1d4a-4df1-b787-4b630451ead6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[P/B KNC G1-G4]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B KNC G1-G5'
+		dataType: string
+		lineageTag: 309a5510-e3fd-4236-b43a-e4ee11a4d928
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[P/B KNC G1-G5]
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMBINDYCP
+		lineageTag: c750975f-5c30-45d7-b7ba-678155b686bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[COMBINDYCP]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ST Type' = if ('Table'[Storing Types]="KNC G",'Table'[P/B KNC G],if('Table'[Storing Types]='Table'[P/B KNC],'Table'[P/B KNC],if('Table'[Storing Types]="KNC G1-G4",'Table'[P/B KNC G1-G4],if('Table'[Storing Types]="KNC G1-G5",'Table'[P/B KNC G1-G4],if('Table'[Storing Types]="KNC G5",'Table'[P/B KNC TOP],blank())))))
+		dataType: int64
+		formatString: 0
+		lineageTag: f0bff2a6-be8f-4088-b1cf-a1dc6ebc6a05
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combine = COMBINEVALUES(" ",'Table'[COMBINDYCP],'Table'[Section Group])
+		lineageTag: e786ded2-f798-4e93-9e71-f54e531ff7b5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CombineSOH
+		lineageTag: 47df9549-053c-4f57-aa8f-14f3d1d863bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[CombineSOH]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'P/B KNC TOP'
+		dataType: string
+		lineageTag: 610f0505-bf6b-499d-9954-12b00baad953
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DynCust Log[P/B KNC TOP]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility
+		lineageTag: 3c61f843-e3ad-4c09-9fef-227a083fa617
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Facility]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main Bin Group'
+		lineageTag: 1545aa04-e5cf-4d71-8b02-451d1db2dad7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Main Bin Group]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondary Bin Group'
+		lineageTag: 07124d71-47dc-4031-9a45-80477b859360
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Secondary Bin Group]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Section Group'
+		lineageTag: 673f77d1-e8b7-4093-96e7-07599131b716
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Section Group]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton Type'
+		lineageTag: d09a66c7-0ea4-410a-b87e-ea0e42637e34
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Carton Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Storing CBM'
+		lineageTag: 4c291465-8d3f-4333-80ef-00042506bdd2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Storing CBM]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Storing Types'
+		lineageTag: e4271c1c-bad9-4b04-be2a-18a76f37d013
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Storing Types]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dedicated Customer Name'
+		lineageTag: f50fc60b-a057-4d52-b4ff-30f10dbcf99a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dedicated Customer Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bins
+		formatString: 0
+		lineageTag: df6d5ac9-bb18-4b12-8060-2e43ca1c84f5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Bins]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Types
+		lineageTag: 56439b3a-290c-4bc6-9bfc-5ff1cd97dde0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Types]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Capacity Pcs'
+		formatString: 0
+		lineageTag: 703f8ace-731e-4437-8393-b6d9b1948a90
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Capacity Pcs]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ST Type Pcs/bin'
+		formatString: 0
+		lineageTag: 8c89e01a-6b0e-401b-8202-376dac73f0de
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [ST Type Pcs/bin]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COmbine Dyn Cap'
+		lineageTag: 17c8b920-ea8a-4ec4-a59d-2bb0df85f3a9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [COmbine Dyn Cap]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Table = calculated
+		mode: import
+		source =
+				CROSSJOIN(
+				    SELECTCOLUMNS('DYN CAP',"Facility",'DYN CAP'[Facility],
+				    "Main Bin Group",'DYN CAP'[Main Bin Group],
+				    "Secondary Bin Group",'DYN CAP'[Secondary Bin Group],
+				    "Section Group",'DYN CAP'[Section Group],
+				    "Carton Type",'DYN CAP'[Carton Type],
+				    "Storing CBM",'DYN CAP'[Storing CBM],
+				    "Storing Types",'DYN CAP'[Storing Types],
+				    "Dedicated Customer Name",'DYN CAP'[Dedicated Customer Name],
+				    "Bins",'DYN CAP'[Bins],
+				    "Types",'DYN CAP'[Types],
+				    "Capacity Pcs",'DYN CAP'[Capacity Pcs],
+				    "ST Type Pcs/bin",'DYN CAP'[ST Type Pcs/bin],
+				    "COmbine Dyn Cap",'DYN CAP'[COmbine Dyn Cap]
+				    ),
+				    'DynCust Log')
+
+	annotation PBI_Id = 1912511cb7524741b7bcbf014731910a
+

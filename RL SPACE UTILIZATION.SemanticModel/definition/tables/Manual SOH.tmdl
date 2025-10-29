@@ -1,0 +1,189 @@
+table 'Manual SOH'
+	lineageTag: a300babc-baf0-4238-91e1-b6e7117986e3
+
+	column CLIENT
+		dataType: string
+		lineageTag: eea918ee-5bcb-481f-9691-10ae24858f87
+		summarizeBy: none
+		sourceColumn: CLIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRAND
+		dataType: string
+		lineageTag: 8e971f27-1614-4016-8ece-513df2c8ab89
+		summarizeBy: none
+		sourceColumn: BRAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column BUSINESS_UNIT
+		dataType: string
+		lineageTag: 379fed10-d86d-42e8-8a54-069b84942ae7
+		summarizeBy: none
+		sourceColumn: BUSINESS_UNIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIN_NAME
+		dataType: string
+		lineageTag: 3c174f01-a7a4-441a-a3aa-670d5242f8b3
+		summarizeBy: none
+		sourceColumn: BIN_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PALLET_BARCODE
+		dataType: string
+		lineageTag: e61cd414-64b6-4adc-ad2d-c56cc850c58c
+		summarizeBy: none
+		sourceColumn: PALLET_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARTON_BARCODE
+		dataType: string
+		lineageTag: 6c1c0dd0-7ba3-4d66-b7c2-6537d8e6606a
+		summarizeBy: none
+		sourceColumn: CARTON_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARTICLE_NO
+		dataType: string
+		lineageTag: 319f4c18-fb96-41a4-bd21-cd3030d6e8be
+		summarizeBy: none
+		sourceColumn: ARTICLE_NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SIZE_INDEX
+		dataType: string
+		lineageTag: 02d25060-763a-4448-94ef-a6bc7d12634e
+		summarizeBy: none
+		sourceColumn: SIZE_INDEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION
+		dataType: string
+		lineageTag: 9f469ed6-322c-4c75-8704-49801d1e9a06
+		summarizeBy: none
+		sourceColumn: DIVISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CODE
+		dataType: string
+		lineageTag: 9dde2c1e-730c-495f-bb28-3b5e8ab6e44e
+		summarizeBy: none
+		sourceColumn: ITEM_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CBM
+		dataType: string
+		lineageTag: bd93bd8b-5ee3-4d9a-8750-56a659313b88
+		summarizeBy: none
+		sourceColumn: ITEM_CBM
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARTON_CBM
+		dataType: string
+		lineageTag: dfd74048-5cd8-4baf-b984-74010c9785de
+		summarizeBy: none
+		sourceColumn: CARTON_CBM
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARTON_TYPE
+		dataType: string
+		lineageTag: 9fcd5c05-3b3a-4197-a181-f6375c145d96
+		summarizeBy: none
+		sourceColumn: CARTON_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COO
+		dataType: string
+		lineageTag: 2fa951d8-536d-4bb2-ac18-b14e6da01388
+		summarizeBy: none
+		sourceColumn: COO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLABLE_QTY
+		dataType: int64
+		formatString: 0
+		lineageTag: bebf6d2f-6c52-475c-918e-a4e6dc5e259b
+		summarizeBy: sum
+		sourceColumn: SELLABLE_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column EXCEPTION_FLAG
+		dataType: string
+		lineageTag: 57662a0d-cd54-4550-8099-1a19fa84861c
+		summarizeBy: none
+		sourceColumn: EXCEPTION_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column RECEIVED_DATE
+		dataType: string
+		lineageTag: c2518a9e-73e4-40b8-804f-95e96be1ed08
+		summarizeBy: none
+		sourceColumn: RECEIVED_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column HS_CODE
+		dataType: string
+		lineageTag: 29c5b5b0-c1b4-412f-9edc-949e84ea8f2e
+		summarizeBy: none
+		sourceColumn: HS_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_LINE_ID
+		dataType: string
+		lineageTag: 4f1e1227-7226-4152-b350-b971f809cb88
+		summarizeBy: none
+		sourceColumn: SHIP_LINE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOCATION_STATUS
+		dataType: string
+		lineageTag: 60485b92-b727-4960-8405-8d4675aa4339
+		summarizeBy: none
+		sourceColumn: LOCATION_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column BOOKED_QTY
+		dataType: string
+		lineageTag: aee7c1d2-7e6a-4860-a7d6-bda8dc3d0c11
+		summarizeBy: none
+		sourceColumn: BOOKED_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Manual SOH' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("\\172.17.231.5\shared_with_jda\all_brands_soh\Manual SOH\Manual SOH.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CLIENT", type text}, {"BRAND", type text}, {"BUSINESS_UNIT", type text}, {"BIN_CODE", type text}, {"PALLET_BARCODE", type any}, {"CARTON_BARCODE", type any}, {"ARTICLE_NO", type any}, {"SIZE_INDEX", type any}, {"DIVISION", type any}, {"ITEM_CODE", type any}, {"ITEM_CBM", type any}, {"CARTON_CBM", type any}, {"CARTON_TYPE", type any}, {"COO", type any}, {"SELLABLE_QTY", Int64.Type}, {"EXCEPTION_FLAG", type any}, {"RECEIVED_DATE", type any}, {"HS_CODE", type any}, {"SHIP_LINE_ID", type any}, {"LOCATION_STATUS", type any}, {"BOOKED_QTY", type any}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"BIN_CODE", "BIN_NAME"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"PALLET_BARCODE", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

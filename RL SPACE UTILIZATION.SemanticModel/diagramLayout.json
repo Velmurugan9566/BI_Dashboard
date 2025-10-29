@@ -1,0 +1,254 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 3207.8048780487811,
+        "y": 9.75609732837212
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 14.065445961464889,
+            "y": 0
+          },
+          "nodeIndex": "jda_brands",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 306.35294117647055,
+            "y": 12.705882352941273
+          },
+          "nodeIndex": "adidas",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 308.37058823529446,
+            "y": 362.82352941176464
+          },
+          "nodeIndex": "adidas_despatch",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1290.0058536305153,
+            "y": 127.05882352941173
+          },
+          "nodeIndex": "ALLBRANDSOH",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 937.29411764705912,
+            "y": 24.000000000000028
+          },
+          "nodeIndex": "Capacity",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 374.11764705882348
+          },
+          "nodeIndex": "SOH",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 930.35294218624335,
+            "y": 392.470588235294
+          },
+          "nodeIndex": "KRG-M",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1704.7,
+            "y": 0
+          },
+          "nodeIndex": "Target",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 2090.9,
+            "y": 0
+          },
+          "nodeIndex": "Dedicated Capacity",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2523.6,
+            "y": 0
+          },
+          "nodeIndex": "CAPACITY MASTER",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2807.6,
+            "y": 234.23529411764696
+          },
+          "nodeIndex": "Customer List",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3091.6,
+            "y": 246.23529411764696
+          },
+          "nodeIndex": "Carton/BIN Group",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3375.6,
+            "y": 246.23529411764696
+          },
+          "nodeIndex": "Carton/Pallet Group",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3943.6,
+            "y": 196.23529411764696
+          },
+          "nodeIndex": "DYN CAP",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4227.6,
+            "y": 196.23529411764696
+          },
+          "nodeIndex": "DynCust Log",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4511.6,
+            "y": 246.23529411764696
+          },
+          "nodeIndex": "Table",
+          "nodeLineageTag": "8fd39f52-eeb3-4997-ad84-e05780a0d472",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4795.6,
+            "y": 246.23529411764696
+          },
+          "nodeIndex": "Table 2",
+          "nodeLineageTag": "2ab51586-e45e-414b-8f7e-61df9ada0c65",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5079.6,
+            "y": 210.23529411764696
+          },
+          "nodeIndex": "DEDI CAP",
+          "nodeLineageTag": "3000d6c9-e1d5-464d-855c-69643fc80cd6",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5363.6,
+            "y": 196.23529411764696
+          },
+          "nodeIndex": "Manual SOH",
+          "nodeLineageTag": "a300babc-baf0-4238-91e1-b6e7117986e3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 68.333333333333329,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,235 @@
+table 'DYN CAP'
+	lineageTag: 3c72b82b-1cfb-4c1c-a82b-3d0dcff05f63
+
+	measure 'ActGross CBM' = ```
+			sumx(values('DYN CAP'[Section Group]),average('DYN CAP'[Storing CBM])) 
+			```
+		lineageTag: 75a99158-b740-4463-9e6a-095cd0e575bf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Storing CBM V2' = ```
+			
+			SUMX ( 
+			    VALUES ( 'DYN CAP'[Section Group] ), 
+			    CALCULATE ( MAX ( 'DYN CAP'[Storing CBM] ) ) 
+			)
+			```
+		formatString: #,0
+		lineageTag: b49a32ea-3d78-401d-8828-8ec77c507303
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Split_CBM v1' =
+			
+			SUMX('DYN CAP',
+			    ('DYN CAP'[Split] / 100) * [Storing CBM V2]
+			)
+		lineageTag: 4cc00093-8bec-4d3b-a590-bafbf8b0f47f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Konci Capacity Pcs by Section' = ```
+			
+			SUMX(
+			    VALUES('DYN CAP'[Section Group]),
+			    CALCULATE(
+			        SUMX(
+			            DISTINCT('DYN CAP'[Capacity Pcs]),
+			            [Capacity Pcs]
+			        ),
+			        'DYN CAP'[Facility] = "Konci"
+			    )
+			)
+			
+			```
+		formatString: #,0
+		lineageTag: 866d5a80-3633-4d9f-87d1-72a909810719
+
+	measure 'Konci Occupied Pieces %' = DIVIDE([SOH Pcs],[Konci Capacity Pcs by Section],0)
+		formatString: 0%;-0%;0%
+		lineageTag: e7436b36-4457-4aba-8539-df1f01bd3171
+
+	measure 'DYN_CAP Occupied Pieces %' = DIVIDE([SOH Pcs],SUM('DYN CAP'[Capacity Pcs]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: f51dea16-767c-47ce-98e0-5b503f58a719
+
+	measure 'Section Group Utilization' = DIVIDE(ALLBRANDSOH[Occupied DyCBM],sum('DYN CAP'[Storing CBM]))
+		lineageTag: 94e6401b-a8cf-4956-be3f-5459179b51b9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Facility
+		dataType: string
+		lineageTag: f8ac3137-f0c3-4d1c-91c2-f521b6d0ea2c
+		summarizeBy: none
+		sourceColumn: Facility
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main Bin Group'
+		dataType: string
+		lineageTag: c5205aff-82d2-4209-a888-9531a8be86f8
+		summarizeBy: none
+		sourceColumn: Main Bin Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondary Bin Group'
+		dataType: string
+		lineageTag: ed9e525a-613f-4330-8bbb-97d43033c683
+		summarizeBy: none
+		sourceColumn: Secondary Bin Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Section Group'
+		dataType: string
+		lineageTag: 7efca5c9-dafa-4566-933d-9fe77384ddb3
+		summarizeBy: none
+		sourceColumn: Section Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton Type'
+		dataType: string
+		lineageTag: 3876416b-7867-4952-ad4e-25b06be5c3a5
+		summarizeBy: none
+		sourceColumn: Carton Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Storing CBM'
+		dataType: double
+		lineageTag: d59261ad-1de7-4fdb-bda5-5aaa7e921f23
+		summarizeBy: sum
+		sourceColumn: Storing CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dedicated Customer Name'
+		dataType: string
+		lineageTag: e5aa4d62-6d34-42ce-b0c6-cc211d5f72aa
+		summarizeBy: none
+		sourceColumn: Dedicated Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Types
+		dataType: string
+		lineageTag: 4151e6ad-438a-48b5-ad96-6c159b30878b
+		summarizeBy: none
+		sourceColumn: Types
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bins
+		dataType: int64
+		formatString: 0
+		lineageTag: 7af74dc6-88e3-4815-9eb6-592714f328f4
+		summarizeBy: sum
+		sourceColumn: Bins
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Storing Types'
+		dataType: string
+		lineageTag: c6b3ce43-c8ce-4eb5-b6aa-812d646bcf2a
+		summarizeBy: none
+		sourceColumn: Storing Types
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ST Type Pcs/bin' = if('DYN CAP'[Storing Types]="KNC G",sum('DynCust Log'[P/B KNC G]),if('DYN CAP'[Storing Types]="KNC G1-G4",sum('DynCust Log'[P/B KNC G1-G4]),if('DYN CAP'[Storing Types]="KNC G5",sum('DynCust Log'[P/B KNC G1-G5]))))
+		formatString: 0
+		lineageTag: aebbf3a8-4372-4aba-9827-9e3b0f1f7eab
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COmbine Dyn Cap' = CONCATENATE('DYN CAP'[Facility],'DYN CAP'[Section Group])
+		lineageTag: 62e7adc0-6606-41d1-b015-ff1b51fea501
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Capacity Pcs'
+		dataType: double
+		formatString: #,0
+		lineageTag: 0869440a-3028-422a-aeeb-49271a7792c9
+		summarizeBy: sum
+		sourceColumn: Capacity Pcs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Business_Unit
+		dataType: string
+		lineageTag: 72eb0afb-7adc-4ad1-878a-6df022193c91
+		summarizeBy: none
+		sourceColumn: Business_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Split
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b42aca9-aa6f-4880-b7fe-6b2cd6c4f32e
+		summarizeBy: sum
+		sourceColumn: Split
+
+		annotation SummarizationSetBy = Automatic
+
+	column Split_CBM = ('DYN CAP'[Split]/100) * [Storing CBM V2]
+		formatString: #,0
+		lineageTag: 52134b33-2712-4bf8-b7b0-394600ff214a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Combine Dyn Cap SOH' = COMBINEVALUES(" ",'DYN CAP'[Facility],'DYN CAP'[Section Group],'DYN CAP'[Business_Unit])
+		lineageTag: fa887558-572f-4505-af78-d6c90fe92203
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Combine BU' = CONCATENATE('DYN CAP'[Facility],'DYN CAP'[Business_Unit])
+		lineageTag: ef2c86fa-9e1d-4d74-8f38-5a020a4a46b0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column13
+		dataType: string
+		lineageTag: c21f947a-80b2-4ac0-b084-d7e55f4526a7
+		summarizeBy: none
+		sourceColumn: Column13
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DYN CAP' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("\\172.17.231.5\shared_with_jda\all_brands_soh\Dynamic Capacity.xlsx"), null, true),
+				    Sheet2_Sheet = Source{[Item="Sheet2",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet2_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Facility", type text}, {"Main Bin Group", type text}, {"Secondary Bin Group", type text}, {"Section Group", type text}, {"Carton Type", type text}, {"Storing CBM", type number}, {"Dedicated Customer Name", type text}, {"Client-Split", type text}, {"Types", type text}, {"Bins", Int64.Type}, {"Storing Types", type text}}),
+				    #"Split Column by Delimiter" = Table.ExpandListColumn(Table.TransformColumns(#"Changed Type", {{"Client-Split", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), let itemType = (type nullable text) meta [Serialized.Text = true] in type {itemType}}}), "Client-Split"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Client-Split", type text}}),
+				    #"Split Column by Delimiter1" = Table.SplitColumn(#"Changed Type1", "Client-Split", Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv), {"Client-Split.1", "Client-Split.2"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Split Column by Delimiter1",{{"Client-Split.1", type text}, {"Client-Split.2", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type2",{{"Client-Split.1", "Business_Unit"}, {"Client-Split.2", "Split"}}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Renamed Columns",{{"Capacity Pcs", type number}})
+				in
+				    #"Changed Type3"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

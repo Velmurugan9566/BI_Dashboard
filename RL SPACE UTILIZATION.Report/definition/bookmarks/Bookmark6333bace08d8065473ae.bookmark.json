@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Other - Item Finder",
+  "name": "Bookmark6333bace08d8065473ae",
+  "options": {
+    "targetVisualNames": [
+      "87f1b2f3d6e7be494978"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSection758b9c63e3a00aa1e858",
+    "sections": {
+      "ReportSection758b9c63e3a00aa1e858": {
+        "visualContainers": {}
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

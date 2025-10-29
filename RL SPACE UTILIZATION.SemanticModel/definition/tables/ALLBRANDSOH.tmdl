@@ -1,0 +1,2831 @@
+table ALLBRANDSOH
+	lineageTag: f88dab4f-f0d6-472f-9d8c-5a0f168955b3
+
+	measure UNITS/CARTON2 = sumx(values(ALLBRANDSOH[CUSTOMER_NAME]),calculate(sum(ALLBRANDSOH[SELLABLE_QTY])/DISTINCTCOUNT(ALLBRANDSOH[CARTON_BARCODE]) ))
+		lineageTag: 402ca726-3795-4c1c-a801-42bdfff8bd02
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PCS/CARTON =
+			
+			DIVIDE(
+				SUM('ALLBRANDSOH'[SELLABLE_QTY]),
+				DISTINCTCOUNT('ALLBRANDSOH'[CARTON_BARCODE])
+			)
+		formatString: #,0
+		lineageTag: 6666a49a-44d9-4e0b-96d3-839616e97a08
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+	measure CTNS/PLT =
+			
+			DIVIDE(
+				DISTINCTCOUNT('ALLBRANDSOH'[CARTON_BARCODE]),
+				DISTINCTCOUNT('ALLBRANDSOH'[PALLET_BARCODE])
+			)
+		formatString: 0
+		lineageTag: 09c49633-a833-4d52-ab77-05f4dc33fd71
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure PCS/PLT =
+			
+			SUM('ALLBRANDSOH'[SELLABLE_QTY])/DISTINCTCOUNT('ALLBRANDSOH'[PALLET_BARCODE])
+		formatString: #,0
+		lineageTag: 168f9ee3-3b5b-4300-9026-69971af3ae95
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalAddition"
+				}
+
+		changedProperty = FormatString
+
+	measure 'Occupied BinBay' = sumx(values(ALLBRANDSOH[BRAND]),sumx(values(ALLBRANDSOH[Section Group]),CALCULATE(switch(true(),CONTAINS(ALLBRANDSOH,ALLBRANDSOH[CLIENT],"KRG-M"),sum('KRG-M'[ACT PLTPOS]),(contains(ALLBRANDSOH,ALLBRANDSOH[CLIENT],"DKN")&& (CONTAINS(ALLBRANDSOH,ALLBRANDSOH[Section Group],"Open Area")||contains(ALLBRANDSOH,ALLBRANDSOH[Section Group],"Staging"))),DISTINCTCOUNT(ALLBRANDSOH[DKN_PLT_CNT]),(contains(ALLBRANDSOH,ALLBRANDSOH[Section Group],"DWC VNA-3 Carton Storage(PF)")||contains(ALLBRANDSOH,ALLBRANDSOH[Section Group],"DWC VNA-3 Carton Storage(PF-3.75m)")),DISTINCTCOUNT(ALLBRANDSOH[Occupied Bin/Bay]),contains(ALLBRANDSOH,ALLBRANDSOH[Section Group],"Selective Ground Storage"),DISTINCTCOUNT(ALLBRANDSOH[Occupied Bin/Bay])*6,contains(ALLBRANDSOH,ALLBRANDSOH[Section Group],"DWC VNA-3 PALLET STORAGE(3.75m)"),DISTINCTCOUNT(ALLBRANDSOH[BIN_NAME])*1.5,contains(ALLBRANDSOH,ALLBRANDSOH[Section Group],"Staging"),DISTINCTCOUNT(ALLBRANDSOH[Occupied Bin/Bay])/18,DISTINCTCOUNT(ALLBRANDSOH[Occupied Bin/Bay])))))
+		lineageTag: 0270f131-54b8-45dd-a981-14b02a1233e6
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Utilization = iferror(sum(ALLBRANDSOH[Calculated Bay])/sum(Capacity[Bays]),blank())
+		formatString: 0%;-0%;0%
+		lineageTag: 6e54b453-b528-4006-96ed-1f00c9bd8d28
+
+		changedProperty = FormatString
+
+	measure 'Capacity CBM' = sum(Capacity[Bays])*average('CAPACITY MASTER'[Per Bay CBM])
+		lineageTag: d3f29ad1-35d8-4383-a73d-375f12a580cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Test = sumx(values(ALLBRANDSOH[CUSTOMER_NAME]),AVERAGE('Dedicated Capacity'[Dedicated Bay/Bin]))
+		formatString: 0
+		lineageTag: 4043f5ef-f855-4064-81b1-92961d4ae1ab
+
+	measure 'dedicated Bin/Bay' = sumx(values(ALLBRANDSOH[CUSTOMER_NAME]),average(ALLBRANDSOH[dedicated])  )
+		formatString: 0
+		lineageTag: ee848bee-22bf-49d6-aafb-9d89f09b035e
+
+	measure 'Dedicated CBM' = ```
+			[dedicated Bin/Bay]* average(Capacity[Per Bay CBM])  
+			```
+		lineageTag: 7d1f41c8-9fec-4824-988e-1ab3b470a4ce
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Pcs/CBM = ifERROR( SUM('ALLBRANDSOH'[SELLABLE_QTY]) / [Occupied CBM],blank())
+		lineageTag: ae9c49b4-ad34-48aa-870b-b5ae1240fb81
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalSubtraction"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pcs per Bin/Bay/Plt' =
+			
+			DIVIDE(SUM('ALLBRANDSOH'[SELLABLE_QTY]), [Occupied BinBay])
+		formatString: #,0
+		lineageTag: 8aabdea9-c213-4ec6-bf1f-bf25f2c8e531
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+	measure Ctns/Bin/Bay/Plt = ```
+			
+			DIVIDE(
+				DISTINCTCOUNT('ALLBRANDSOH'[CARTON_BARCODE]),
+				DISTINCTCOUNT('ALLBRANDSOH'[Occupied Bin/Bay])
+			) 
+			```
+		lineageTag: 8922755f-0e0f-40f1-98de-09bfff8f7da5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pcs per SKU' =
+			
+			DIVIDE(
+				SUM('ALLBRANDSOH'[SELLABLE_QTY]),
+				DISTINCTCOUNT('ALLBRANDSOH'[ITEM_CODE])
+			)
+		formatString: 0
+		lineageTag: cb9b48ec-3523-4718-8d97-168aba4f25ce
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+	measure 'Pcs per Article' =
+			
+			DIVIDE(
+				SUM('ALLBRANDSOH'[SELLABLE_QTY]),
+				DISTINCTCOUNT('ALLBRANDSOH'[ARTICLE_NO])
+			)
+		formatString: #,0
+		lineageTag: 4c2d0eaa-93e8-4cb2-8446-91a0842b9096
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Available = [OB] / [Capacity]
+		formatString: #,0%;-#,0%;#,0%
+		lineageTag: 6a6b525d-b3bd-4a80-941b-5a57e452c73a
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalSubtraction"
+				}
+
+		changedProperty = FormatString
+
+	measure OB = if(contains(ALLBRANDSOH,ALLBRANDSOH[Main Bin Group],"DWC - Multitier"),sumx(values(ALLBRANDSOH[Secondry Bin Group]),sumx(values(ALLBRANDSOH[Section Group]),CALCULATE([Occupied BinBay]))),sumx(values(ALLBRANDSOH[Section Group]),sumx(values(ALLBRANDSOH[CLIENT]),CALCULATE([Occupied BinBay]))))
+		lineageTag: f2b3dd9f-e59b-4e4a-98cf-8297c8ffdead
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure % = ```
+			[Capacity CBM]/[Occupied CBM] 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2cd411de-e34d-42b6-85d2-3b5c9abbf776
+
+		changedProperty = FormatString
+
+	measure 'SOH Cartons' = DISTINCTCOUNT(ALLBRANDSOH[CARTON_BARCODE])
+		formatString: #,0
+		lineageTag: c68d26da-cec8-410d-8124-95ce7db7c85c
+
+		changedProperty = FormatString
+
+	measure 'CTNS Utilization' = [SOH Cartons]/'CAPACITY MASTER'[Capacity Cartons]
+		formatString: 0%;-0%;0%
+		lineageTag: 68e2afd5-25b7-4d75-806c-a0fa6ee95249
+
+		changedProperty = FormatString
+
+	measure 'SOH Pallets' = DISTINCTCOUNT(ALLBRANDSOH[PALLET_BARCODE])
+		formatString: #,0
+		lineageTag: f94776a4-c484-4e50-970f-69f5ea61037d
+
+	measure 'PLTS Utilization' = IFERROR([SOH Pallets]/'CAPACITY MASTER'[Capacity],0)
+		formatString: 0%;-0%;0%
+		lineageTag: 4ec6b63a-502e-4560-b458-3c9ab3b51c90
+
+		changedProperty = FormatString
+
+	measure 'Utilization (Piece wise)' = iferror(sum(ALLBRANDSOH[SELLABLE_QTY])/sum(Capacity[Pcs]),blank())
+		formatString: 0%;-0%;0%
+		lineageTag: 9cf68a7c-c4ff-47e3-a099-dfca76a9afc3
+
+		changedProperty = FormatString
+
+	measure 'Ctns Per Bin' = ```
+			
+			(DIVIDE(
+				DISTINCTCOUNT('ALLBRANDSOH'[CARTON_BARCODE]),
+				DISTINCTCOUNT('ALLBRANDSOH'[Occupied Bin/Bay])
+			))/2 
+			```
+		formatString: 0
+		lineageTag: d387a78c-c95b-4188-8797-02f9516a8175
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Pcs per Ecom AP and HW Tote' =
+			
+			(DIVIDE(
+				SUM('ALLBRANDSOH'[SELLABLE_QTY]),
+				DISTINCTCOUNT('ALLBRANDSOH'[CARTON_BARCODE])
+			))*3
+		lineageTag: 27906c47-99e3-4f13-8e3a-76358c0c6d00
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ADS Ecom FW Pcs per Tote' = 7
+		formatString: 0
+		lineageTag: f7c70da8-5b0b-4e48-86f5-3a1789db8f2b
+
+	measure 'ADS Ecom AP Pcs per Tote' = 18
+		formatString: 0
+		lineageTag: c38541d6-d0af-460f-83e0-fa57a7997018
+
+	measure 'ADS Ecom HW Pcs per Tote' = ```
+			24 
+			```
+		formatString: 0
+		lineageTag: 910247f9-6a86-4963-b8b1-3f6133120491
+
+	measure 'DWC MT CTNS Utilization' = (DISTINCTCOUNT([CARTON_BARCODE]))/sum(Capacity[Cartons])
+		formatString: 0%;-0%;0%
+		lineageTag: c7ff6ce9-fe17-4834-b53c-3a7088517046
+
+		changedProperty = FormatString
+
+	measure 'Pallet Storage CTNS Utilization' = [SOH Cartons]/'CAPACITY MASTER'[Capacity Cartons]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a2afaf75-1651-4764-9159-229174580c19
+
+		changedProperty = FormatString
+
+	measure 'Occupied Bin Count' = DISTINCTCOUNT(ALLBRANDSOH[BIN_NAME])
+		formatString: #,0
+		lineageTag: 5dde9b88-922f-4dc6-ba8f-e5ee1b6f3762
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Konci CTNS Utilization' = [SOH Cartons]/'CAPACITY MASTER'[Capacity Cartons]
+		formatString: 0%;-0%;0%
+		lineageTag: e6ffb8e5-1094-4269-9f8e-28857a601a44
+
+	measure 'Available Pallets' =
+			
+			SUM('Capacity'[Bins]) - [Occupied Bin Count]
+		formatString: #,0
+		lineageTag: 421feb61-f4c3-4470-b9f8-b6fb40b0cc42
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalSubtraction"
+				}
+
+		changedProperty = FormatString
+
+	measure 'Konci Cartons per Bin' =
+			
+			DIVIDE([SOH Cartons], [Occupied Bin Count])
+		formatString: #,0
+		lineageTag: 80a41515-eef8-4c3d-be4c-ae6556583863
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Konci Cartons per Bin Target' = 8.7
+		formatString: 0
+		lineageTag: 9f83d837-9ec9-4632-9c2d-97ab5f5ed6c8
+
+	measure 'Available Cartons' =
+			
+			SUM('Capacity'[Cartons]) - [SOH Cartons]
+		formatString: #,0
+		lineageTag: 0425b2e2-05a3-4703-abbc-d363b7d956c6
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Available space for Pieces' =
+			
+			SUM('Capacity'[Pcs]) - [SOH Pcs]
+		formatString: #,0
+		lineageTag: a2fc7671-3bf2-47e2-a392-ccdb5a1b29f2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'SOH Pcs' = SUM('ALLBRANDSOH'[SELLABLE_QTY])
+		formatString: #,0
+		lineageTag: e5edf1d6-6cc5-41f6-b5dd-3ae1eaab4b0a
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalAddition"
+				}
+
+		changedProperty = FormatString
+
+	measure 'Occupied Pallet Count Optimized' = ```
+			
+			SUMX (
+			    VALUES (ALLBRANDSOH[brand]),
+			    SUMX (
+			        VALUES (ALLBRANDSOH[Section Group]),
+			        VAR ClientValue = MAX(ALLBRANDSOH[CLIENT])
+			        VAR SectionGroup = MAX(ALLBRANDSOH[Section Group])
+			        VAR MainBinGroup = MAX(ALLBRANDSOH[Main Bin Group])
+			
+			        VAR Is_KRG_DKN_Open_Staging =
+			            ( 
+			                SEARCH("KRG-M", ClientValue, 1, 0) > 0 ||
+			                SEARCH("DKN", ClientValue, 1, 0) > 0
+			            ) &&
+			            (
+			                SEARCH("Open Area", SectionGroup, 1, 0) > 0 ||
+			                SEARCH("Staging", SectionGroup, 1, 0) > 0
+			            )
+			
+			        VAR Is_DWC_Selective =
+			            SEARCH("DWC - Multitier", MainBinGroup, 1, 0) > 0 ||
+			            SEARCH("Selective Ground Storage", SectionGroup, 1, 0) > 0 ||
+			            SEARCH("DWC VNA-3 Carton Storage(PF)", SectionGroup, 1, 0) > 0 ||
+			            SEARCH("DWC VNA-3 PALLET STORAGE(3.75m)", SectionGroup, 1, 0) > 0
+			
+			        VAR Is_VNA_Select_Mez =
+			            SEARCH("DWC - VNA 1", MainBinGroup, 1, 0) > 0 ||
+			            SEARCH("DWC - VNA 3", MainBinGroup, 1, 0) > 0 ||
+			            SEARCH("DWC - Selective Aisle", MainBinGroup, 1, 0) > 0 ||
+			            SEARCH("Concreet Mez 1 (Inbound Side, 1m width Racks)", SectionGroup, 1, 0) > 0 ||
+			            SEARCH("Concreet Mez 1 (Inbound Side, 1.8m width Racks)", SectionGroup, 1, 0) > 0
+			
+			        VAR Is_Staging =
+			            SEARCH("Staging", SectionGroup, 1, 0) > 0
+			
+			        RETURN
+			            SWITCH(
+			                TRUE(),
+			                Is_KRG_DKN_Open_Staging, BLANK(),
+			                Is_DWC_Selective, [Occupied BinBay],
+			                Is_VNA_Select_Mez, CALCULATE(DISTINCTCOUNT(ALLBRANDSOH[BIN_NAME])),
+			                Is_Staging, CALCULATE(DISTINCTCOUNT(ALLBRANDSOH[CARTON_BARCODE])),
+			                CALCULATE(DISTINCTCOUNT(ALLBRANDSOH[PALLET_BARCODE]))
+			            )
+			    )
+			)
+			
+			```
+		lineageTag: 9478d28e-d9c7-4c2b-825e-a5a95674e949
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Available Pallets with Pallet ID' =
+			
+			SUM('Capacity'[Bins]) - [Occupied Pallet Count Optimized]
+		formatString: #,0
+		lineageTag: 4f7cb796-6159-464a-b013-673b1d5007d5
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'UOM WISE UTILIZATION' = averagex(VALUES(ALLBRANDSOH[Section Group]),CALCULATE(IFERROR(if(VALUES(ALLBRANDSOH[UOM])="CTN",[CTNS Utilization],IF (VALUES(ALLBRANDSOH[UOM])="PCS", [Utilization (Piece wise)],IF(VALUES(ALLBRANDSOH[UOM])="PLT",[PLTS Utilization],IF(VALUES(ALLBRANDSOH[UOM])="BIN",[Master Bins Occupancy],1)))),BLANK())))
+		formatString: 0%;-0%;0%
+		lineageTag: 85d33222-b5d3-4ce4-b73b-02b36e18e7f3
+
+	measure 'Variance of Bins vs Pallet' =
+			
+			[SOH Pallets] - [Occupied Bin Count]
+		formatString: 0
+		lineageTag: 806aa229-cd6a-4ff2-afad-6ae72eb0503f
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalSubtraction"
+				}
+
+		changedProperty = FormatString
+
+	measure 'Empty Bins' =
+			
+			SUM('Capacity'[Bins]) - [Occupied Bin Count]
+		formatString: #,0
+		lineageTag: f436cab8-2619-44d2-941c-2d2cb4d94e78
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalSubtraction"
+				}
+
+		changedProperty = FormatString
+
+	measure 'UOM WISE UTILIZATION V2' = ```
+			
+			
+			    AVERAGEX (
+			
+			        VALUES ( ALLBRANDSOH[Section Group] ),
+			
+			        IFERROR (
+			
+			            SWITCH (
+			
+			                TRUE (),
+			
+			                MAX ( ALLBRANDSOH[UOM] ) = "CTN", [CTNS Utilization],
+			
+			                MAX ( ALLBRANDSOH[UOM] ) = "PCS", [Utilization (Piece wise)],
+			
+			                MAX ( ALLBRANDSOH[UOM] ) = "PLT", [PLTS Utilization],
+			
+			                MAX ( ALLBRANDSOH[UOM] ) = "BIN", [Bins Occupancy],
+			
+			                1
+			
+			            ),
+			
+			            BLANK ()
+			
+			        )
+			
+			    )
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: a6b645da-3dd0-499c-a07d-cf01669fb119
+
+	measure 'Bins Count' = DISTINCTCOUNT(ALLBRANDSOH[BIN_NAME])
+		formatString: #,0
+		lineageTag: b5873005-1c5a-4047-aabc-19b9fb424ed3
+
+	measure 'Master Bins Occupancy' = DIVIDE([Bins Count], SUM('Capacity'[Bins]))
+		formatString: 0%;-0%;0%
+		lineageTag: 7e41ab21-7bc8-4220-a998-adc9f180edf1
+
+	measure 'UOM WISE SOH QTY' = AVERAGEX(VALUES(ALLBRANDSOH[Section Group]),AVERAGEX(values(ALLBRANDSOH[UOM]),CALCULATE(IFERROR(if(VALUES(ALLBRANDSOH[UOM])="CTN",[SOH Cartons],IF (VALUES(ALLBRANDSOH[UOM])="PCS", [SOH Pcs],IF(VALUES(ALLBRANDSOH[UOM])="PLT",[Occupied Bin Count],IF(VALUES(ALLBRANDSOH[UOM])="BIN",[Bins Count],IF(VALUES(ALLBRANDSOH[UOM])="TOTE",[SOH Pcs],1))))),BLANK()))))
+		lineageTag: b57dfa08-a98e-4138-a735-99f4c60b33e1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'UOM WISE CAPACITY' = averagex(VALUES(ALLBRANDSOH[Section Group]),CALCULATE(IFERROR(if(VALUES(ALLBRANDSOH[UOM])="CTN",'CAPACITY MASTER'[Capacity Cartons],IF (VALUES(ALLBRANDSOH[UOM])="PCS", 'CAPACITY MASTER'[Capacity Pieces],IF(VALUES(ALLBRANDSOH[UOM])="PLT",[Capacity Pallets],IF(VALUES(ALLBRANDSOH[UOM])="BIN",[Capacity Bins],1)))),BLANK())))
+		formatString: #,0
+		lineageTag: 01eb3459-f0b6-4106-9296-6ae6dbace7bb
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Available Pallets with PALLET BARCODE' =
+			
+			SUM('Capacity'[Bins]) - [SOH Pallets]
+		lineageTag: b9493aaa-8216-4a19-9bea-fb2b3d498061
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Occupied CBM' = sumx(values(ALLBRANDSOH[Section Group]),sumx(values(ALLBRANDSOH[BIN_NAME]),calculate([UOM WISE SOH QTY v2] * sum('CAPACITY MASTER'[CBM per UOM v2]))))
+		lineageTag: 7db3a2fb-dc13-448a-ac68-6e74d86cc238
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Occupied %' = [Occupied CBM]/sum('CAPACITY MASTER'[Storing CBM])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5bc4fcb4-b73e-4ecf-9ea6-faf0dca24aa7
+
+	measure 'UOM WISE SOH QTY v2' =
+			SUMX(
+			    VALUES(ALLBRANDSOH[Section Group]),
+			    CALCULATE(
+			        SWITCH(
+			            TRUE(),
+			            SELECTEDVALUE(ALLBRANDSOH[UOM]) = "CTN", [SOH Cartons],
+			            SELECTEDVALUE(ALLBRANDSOH[UOM]) = "PCS", [SOH Pcs],
+			            SELECTEDVALUE(ALLBRANDSOH[UOM]) IN {"PLT", "PLT2"}, [Occupied Pallet Count Optimized],
+			            SELECTEDVALUE(ALLBRANDSOH[UOM]) = "BIN", [Bins Count],
+			            SELECTEDVALUE(ALLBRANDSOH[UOM]) IN {"not defined", "TOTE"}, [SOH Pcs],
+			            SELECTEDVALUE(ALLBRANDSOH[UOM]) = "ITEM CBM", SUM(ALLBRANDSOH[ITEM_CBM]),
+			            SELECTEDVALUE(ALLBRANDSOH[UOM]) = "CTN CBM", SUM(ALLBRANDSOH[CARTON_CBM]),
+			            BLANK()
+			        )
+			    )
+			)
+		formatString: #,0
+		lineageTag: 4eb27c9d-3207-4428-bcb8-bd2c2c9660f3
+
+		changedProperty = FormatString
+
+	measure 'cbm UTI' = ALLBRANDSOH[Occupied CBM]/SUM('CAPACITY MASTER'[Storing CBM])
+		formatString: 0%;-0%;0%
+		lineageTag: 6885e27f-a54a-4dc4-b021-bb383c56b93b
+
+	measure 'UOM Availability' = sumx(values(ALLBRANDSOH[Section Group]),calculate(average('CAPACITY MASTER'[DEFAULT UOM CAPACITY]) - [UOM WISE SOH QTY v2]))
+		formatString: #,0
+		lineageTag: 8a1a0a28-7884-4ad8-bd6b-55ee8b4c6fde
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalSubtraction"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'UOM WISE CAPACITY minus UOM WISE SOH QTY' =
+			
+			[UOM WISE CAPACITY] - [UOM WISE SOH QTY]
+		formatString: #,0
+		lineageTag: 52a9a1ba-e8cd-4ecd-9dba-65c7e1445de9
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalSubtraction"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure DIFF = sum('CAPACITY MASTER'[Total BAY CBM])-sum(ALLBRANDSOH[SToring Type CBM])
+		lineageTag: a1fcae44-519b-4460-9fc4-26403ee92cdf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DIFF %' = (sum('CAPACITY MASTER'[Total BAY CBM])-sum(ALLBRANDSOH[SToring Type CBM]))/sum(ALLBRANDSOH[SToring Type CBM])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 803014a5-053d-4576-a98d-0a1e6c94b11a
+
+	measure 'SToring Type CBM Utilization' =
+			
+			DIVIDE(
+				SUM('ALLBRANDSOH'[SToring Type CBM]),
+				SUM('CAPACITY MASTER'[Storing CBM])
+			)
+		formatString: 0.000%;-0.000%;0.000%
+		lineageTag: d0c7b1fa-1dee-4be0-8d66-8cb3217cde68
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+	measure 'Pcs per Bay' = sum(ALLBRANDSOH[SELLABLE_QTY])/DISTINCTCOUNT(ALLBRANDSOH[Occupied Bays])
+		lineageTag: e022a119-e1fc-406d-8fdd-d2594a471cf2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SELLABLE_QTY divided by DEFAULT UOM CAPACITY' =
+			
+			DIVIDE(
+				SUM('ALLBRANDSOH'[SELLABLE_QTY]),
+				SUM('CAPACITY MASTER'[DEFAULT UOM CAPACITY])
+			)
+		formatString: #,0
+		lineageTag: 3fc849e9-c470-426a-9c22-a99af3f10f27
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MathematicalDivision"
+				}
+
+		changedProperty = FormatString
+
+	measure 'Capacity - SOH' = SUM('CAPACITY MASTER'[Items.Pallet]) - [Bins Count]
+		formatString: 0
+		lineageTag: 6394b60d-d04f-4a27-9e3d-11e3e5060aae
+
+	measure Pallet_count% = [Bins Count]/SUM('CAPACITY MASTER'[Items.Pallet])
+		lineageTag: 27165300-d6a3-4585-99c0-0f36b935991b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Occupied DyCBM' = ```
+			
+			SUMX (
+			    VALUES ( ALLBRANDSOH[Business_Unit] ),
+			    VAR unit = ALLBRANDSOH[Business_Unit]
+			    
+			    VAR mxs_value =
+			        IF(
+			            unit IN {"MXS","DKN","BTG"},
+			            [System CBM] * 1.1,
+			            0
+			        )
+			
+			    VAR Pallet_count = 
+			        CALCULATE(
+			            [Pallet Count (L/9 not)] * 1.824,
+			            FILTER(
+			                ALLBRANDSOH,
+			                ALLBRANDSOH[Business_Unit] = unit &&
+			                (
+			                    (ALLBRANDSOH[BRAND for MG view] = "SKECHERS" && ALLBRANDSOH[DIVISION] = "MERCHANDISING") ||
+			                    (ALLBRANDSOH[BRAND for MG view] = "PME" && ALLBRANDSOH[DIVISION] = "POS") ||
+			                    (ALLBRANDSOH[CLIENT] = "RLC") ||
+			                    (ALLBRANDSOH[BRAND for MG view] = "NON-SKT POS" && ALLBRANDSOH[SKT-RLN Divisions] = "MERCHANDISING")
+			                )
+			            )
+			        )
+			
+			    VAR ABC_clients =
+			        CALCULATE(
+			            [Pallet Count] * 1.824,
+			            FILTER(
+			                ALLBRANDSOH,
+			                ALLBRANDSOH[Business_Unit] = unit &&
+			                ALLBRANDSOH[CLIENT] IN {"KRG"}
+			            )
+			        )
+			
+			    VAR other_brands =
+			        SUMX (
+			            FILTER(
+			                ALLBRANDSOH,
+			                ALLBRANDSOH[Business_Unit] = unit &&
+			                NOT(ALLBRANDSOH[DIVISION] = "MERCHANDISING" && ALLBRANDSOH[BRAND for MG view] = "SKECHERS") &&
+			                NOT(ALLBRANDSOH[DIVISION] = "POS" && ALLBRANDSOH[BRAND for MG view] = "PME") &&
+			                NOT(ALLBRANDSOH[CLIENT] = "RLC") &&
+			                NOT(unit IN {"MXS","DKN","BTG"}) && 
+			                NOT(ALLBRANDSOH[BRAND for MG view] = "NON-SKT POS" && ALLBRANDSOH[SKT-RLN Divisions] = "MERCHANDISING")
+			            ),
+			            ALLBRANDSOH[SELLABLE_QTY] * ALLBRANDSOH[piece cbm]
+			        )
+			
+			    RETURN Pallet_count + mxs_value + ABC_clients + other_brands
+			)
+			
+			```
+		formatString: #,0
+		lineageTag: c5d49afc-d4f2-4b0a-878e-c13688c4b686
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Actual Occupied CBM' = sum(ALLBRANDSOH[SELLABLE_QTY])*average(ALLBRANDSOH[piece cbm])
+		lineageTag: 1e5f9a15-8bf1-4425-b511-da3556b79e04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Dynamic Capacity' = sumx(values('DYN CAP'[Section Group]),calculate( average(ALLBRANDSOH[piece cbm])*average('DYN CAP'[Bins])* average(ALLBRANDSOH[StoringType PC/Bin])))
+		lineageTag: 82f769b8-42b5-41ee-a48f-4221ee5e3fa4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Pcs/SG = ```
+			sum('DYN CAP'[ST Type Pcs/bin])*sum('DYN CAP'[Bins]) 
+			```
+		formatString: 0
+		lineageTag: 191cbce4-3318-4473-b412-44c322faea0c
+
+	measure Storable% = AVERAGEX(values('DYN CAP'[Section Group]),calculate([Net Dynamic Capacity]/average('DYN CAP'[Storing CBM])))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 51269042-c54d-4f34-9fc4-18405e30e281
+
+	measure Occupied_DyCBM_Percentage = ```
+			
+			VAR TotalOccupiedDyCBM = 
+			    CALCULATE(
+			        SUM(ALLBRANDSOH[SELLABLE_QTY]) * AVERAGE(ALLBRANDSOH[piece cbm]),
+			        ALLEXCEPT(ALLBRANDSOH,ALLBRANDSOH[Section Group])
+			    )
+			
+			VAR RowOccupiedDyCBM = 
+			 SUM(ALLBRANDSOH[SELLABLE_QTY]) * AVERAGE(ALLBRANDSOH[piece cbm])
+			
+			RETURN 
+			    DIVIDE(RowOccupiedDyCBM, TotalOccupiedDyCBM)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 782b7563-aca5-45fe-bd61-483af9dbcad9
+
+	measure 'Gross CBM' = average('DYN CAP'[Storing CBM])*[Occupied_DyCBM_Percentage]
+		lineageTag: 9612a128-1105-4f17-b69d-47522c2a71d1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Storable CBM' = [Storable%]*[Gross CBM]
+		lineageTag: 652618e0-8f65-43bd-a46a-b11ef8dd7728
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Space Loss' = [Gross CBM]-[Storable CBM]
+		lineageTag: 230d1a6c-0d45-48c2-8d6a-34b7c1dc1801
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Loss% = [Space Loss]/[Gross CBM]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3a0bd603-ddd3-454e-bf3a-cf2a84c620a4
+
+	measure 'Max Bin Count' = sumx(values('DYN CAP'[Section Group]),average('DYN CAP'[Bins]))
+		lineageTag: 90376c57-6852-4685-82b8-73a6a78c0eb4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dy Occupied%' = IFERROR([Occupied DyCBM]/[Net Dynamic Capacity],blank())
+		formatString: 0%;-0%;0%
+		lineageTag: e8a52c32-64fe-466f-88a2-16ae3f242cb1
+
+	measure System+DyCBM = ```
+			
+			
+			SUMX(VALUES(ALLBRANDSOH[CLIENT]),
+			        IF([System CBM] = 0, 
+			            IF(NOT(ISBLANK([Occupied DyCBM])), [Occupied DyCBM], [Occupied CBM]), 
+			            [System CBM]
+			        ))
+			```
+		lineageTag: 85f3aa56-15c2-4c3e-8521-2c2a02db6ed1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'System CBM' = ```
+			
+			SUMX(
+			    ALLBRANDSOH, 
+			    IF(
+			        ALLBRANDSOH[CLIENT] = "BFL", 
+			        ALLBRANDSOH[ITEM_CBM], 
+			        ALLBRANDSOH[CARTON_CBM]
+			    )
+			)
+			
+			```
+		lineageTag: 31801d78-7bef-4593-8136-fe2f59cb1265
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CBM Utilization% (System+DyCBM)' = DIVIDE([System+DyCBM],[Storing CBM V2],0)
+		formatString: 0%;-0%;0%
+		lineageTag: adc00584-0454-460a-ab16-127bfd2ab998
+
+	measure 'CBM Utilization % (Occupied DyCBM)' = DIVIDE([Occupied DyCBM],[Storing CBM V2],0)
+		formatString: 0%;-0%;0%
+		lineageTag: ff0881bc-f141-49dc-9dcb-48bfc12af231
+
+	measure 'CBM Utilization% (System CBM)' = DIVIDE([System CBM],[Storing CBM V2],0)
+		formatString: 0%;-0%;0%
+		lineageTag: a92ca326-a092-4aa0-94e6-05b669f42a68
+
+	measure 'Occupied Pieces %' = DIVIDE([SOH Pcs],SUM('DEDI CAP'[Capacity Pcs]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: 619d8fb0-7ba9-4ccf-b278-f62247482c69
+
+	measure Split_CBM = ```
+			
+			SUMX(
+			    VALUES(ALLBRANDSOH[Combine Facility_BU]), 
+			    CALCULATE(AVERAGE(ALLBRANDSOH[Split_CBM V2]))
+			)
+			```
+		lineageTag: e9b0ba31-3702-411d-b5b7-78b976a55785
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CBM Utilization % (Split_CBM)' = DIVIDE([Occupied DyCBM],[Split_CBM],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a8e0a9ee-5a9a-447a-862b-6c31d2d4e9d3
+
+	measure 'Occupied DyCBM KNC' =
+			
+			var mxs = (CALCULATE([System CBM],ALLBRANDSOH[Business_Unit] = "MXS"))*1.1
+			var other_brands = CALCULATE(sum(ALLBRANDSOH[SELLABLE_QTY])* average(ALLBRANDSOH[piece cbm]),
+			ALLBRANDSOH[Business_Unit] <> "MXS")
+			
+			Return
+			mxs+other_brands
+		lineageTag: dcda5103-fc3a-4b10-9e1f-9d332085a439
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Occupied DyCBM KNC MXS' = (CALCULATE([System CBM],ALLBRANDSOH[Business_Unit] = "MXS"))*1.1
+		lineageTag: 55fc47c6-24c2-42ec-9e41-6e92c3bda6d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Occupied DyCBM KNC V2' =
+			CALCULATE(sum(ALLBRANDSOH[SELLABLE_QTY])* average(ALLBRANDSOH[piece cbm]),
+			ALLBRANDSOH[Business_Unit] <> "MXS")
+		lineageTag: 901241cf-6fb6-4cf0-a5a0-0e156233516b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CBM Utilization % (Split_CBM) KNC' = DIVIDE([Occupied DyCBM KNC],[Storing CBM V2],0)
+		formatString: 0%;-0%;0%
+		lineageTag: 0d601f2c-acf3-4121-8913-63743ed74b15
+
+	measure 'Split_CBM V2 BDM' =
+			
+			SUM(ALLBRANDSOH[Split_CBM V2])
+		lineageTag: 57a3f082-a8b5-4437-b20e-f71dd21f8fbd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PALLET LOCATIONS' = DISTINCTCOUNT(ALLBRANDSOH[PALLET_BARCODE])
+		formatString: #,0
+		lineageTag: 1648e0d9-9b22-472c-b337-e2f1d2ac33be
+
+	measure 'Available space for Pieces(DYNCAP)' =
+			
+			SUM('DYN CAP'[Capacity Pcs]) - [SOH Pcs]
+		formatString: #,0
+		lineageTag: dc975a24-8771-425c-85f8-ca237230cb20
+
+	measure 'Available space for Pieces(DEDICAP)' =
+			
+			SUM('DEDI CAP'[Capacity Pcs]) - [SOH Pcs]
+		formatString: #,0
+		lineageTag: 28495f49-20d9-4888-84af-f3ca6e0bfe57
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Available space for CBM(DEDICAP)' =
+			
+			SUM('DEDI CAP'[Capacity CBM]) - [Occupied DyCBM]
+		formatString: #,0
+		lineageTag: fdc23841-dae0-4edc-82fe-89ac97a9befe
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Occupied DyCBM(KNC)' =
+			
+			var mxs = [System CBM]*1.1
+			var other_brands = sum(ALLBRANDSOH[SELLABLE_QTY])* average(ALLBRANDSOH[piece cbm])
+			
+			Return
+			IF(CONTAINS(ALLBRANDSOH,ALLBRANDSOH[Business_Unit],"MXS"),mxs,other_brands)
+		formatString: #,0
+		lineageTag: 7d77e888-a0b4-49ac-a2e4-b89dbb031e0e
+
+	measure 'Pallet Count (L/9 not)' = CALCULATE([PALLET LOCATIONS],NOT(LEFT(ALLBRANDSOH[PALLET_BARCODE],1) = "L") && NOT(LEFT(ALLBRANDSOH[PALLET_BARCODE],1) = "9"))
+		formatString: #,0
+		lineageTag: 7b9bfe22-72d5-4ccd-8d23-af7ce45e5cd5
+
+	measure 'Test Occupied DyCBM' = ```
+			
+			SUMX (
+			    VALUES ( ALLBRANDSOH[Business_Unit] ),
+			    VAR unit = ALLBRANDSOH[Business_Unit]
+			    
+			    VAR mxs_value =
+			        IF(
+			            unit IN {"MXS","DKN","BTG"},
+			            [System CBM] * 1.1,
+			            0
+			        )
+			
+			    VAR Pallet_count = 
+			        CALCULATE(
+			            [Pallet Count (L/9 not)] * 1.824,
+			            FILTER(
+			                ALLBRANDSOH,
+			                ALLBRANDSOH[Business_Unit] = unit &&
+			                (
+			                    (ALLBRANDSOH[BRAND for MG view] = "SKECHERS" && ALLBRANDSOH[DIVISION] = "MERCHANDISING") ||
+			                    (ALLBRANDSOH[BRAND for MG view] = "PME" && ALLBRANDSOH[DIVISION] = "POS") ||
+			                    (ALLBRANDSOH[CLIENT] = "RLC") ||
+			                    (ALLBRANDSOH[BRAND for MG view] = "NON-SKT POS" && ALLBRANDSOH[SKT-RLN Divisions] = "MERCHANDISING")
+			                )
+			            )
+			        )
+			
+			    VAR ABC_clients =
+			        CALCULATE(
+			            [Pallet Count] * 1.824,
+			            FILTER(
+			                ALLBRANDSOH,
+			                ALLBRANDSOH[Business_Unit] = unit &&
+			                ALLBRANDSOH[CLIENT] IN {"KRG"}
+			            )
+			        )
+			
+			    VAR other_brands =
+			        SUMX (
+			            FILTER(
+			                ALLBRANDSOH,
+			                ALLBRANDSOH[Business_Unit] = unit &&
+			                NOT(ALLBRANDSOH[DIVISION] = "MERCHANDISING" && ALLBRANDSOH[BRAND for MG view] = "SKECHERS") &&
+			                NOT(ALLBRANDSOH[DIVISION] = "POS" && ALLBRANDSOH[BRAND for MG view] = "PME") &&
+			                NOT(ALLBRANDSOH[CLIENT] = "RLC") &&
+			                NOT(unit IN {"MXS","DKN","BTG"}) && 
+			                NOT(ALLBRANDSOH[BRAND for MG view] = "NON-SKT POS" && ALLBRANDSOH[SKT-RLN Divisions] = "MERCHANDISING")
+			            ),
+			            ALLBRANDSOH[SELLABLE_QTY] * ALLBRANDSOH[piece cbm]
+			        )
+			
+			    RETURN Pallet_count + mxs_value + ABC_clients + other_brands
+			)
+			
+			```
+		formatString: #,0
+		lineageTag: 761b1f3a-d513-407d-ae05-cf2f866e9724
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Measure dyCBM' = ```
+			CALCULATE([Pallet Count (L/9 not)] * 1.824,
+			            FILTER(ALLBRANDSOH, 
+			           (ALLBRANDSOH[BRAND] = "SKECHERS" && ALLBRANDSOH[DIVISION] = "MERCHANDISING" ) ||
+			           (ALLBRANDSOH[Business_Unit] = "PME" && ALLBRANDSOH[DIVISION] = "POS"))
+			        )
+			```
+		lineageTag: cfee0014-c9f9-42c6-9387-c754e5fc746b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'dyCBM mxs_value' =
+			
+			SUMX (
+			            VALUES ( ALLBRANDSOH[Business_Unit] ),
+			            IF(
+			        ALLBRANDSOH[Business_Unit] IN { "MXS", "DKN", "BTG" },[System CBM]*1.1,0
+			)
+			)
+		lineageTag: 4b2ccb63-74fd-4f06-bdb5-5b498ff49385
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'dyCBM Pallet_count' = ```
+			
+			        CALCULATE(
+			            [Pallet Count (L/9 not)] * 1.824,
+			            FILTER(
+			                ALLBRANDSOH,
+			                (
+			                    (ALLBRANDSOH[BRAND for MG view] = "SKECHERS" && ALLBRANDSOH[DIVISION] = "MERCHANDISING") ||
+			                    (ALLBRANDSOH[BRAND for MG view] = "PME" && ALLBRANDSOH[DIVISION] = "POS")
+			                )
+			            )
+			        )
+			```
+		formatString: #,0
+		lineageTag: 1f0b94cf-fa68-42a5-80f9-abc1c442f988
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'dyCBM other_brands' = ```
+			
+			 SUMX (
+			            FILTER(
+			                ALLBRANDSOH,
+			                NOT(ALLBRANDSOH[DIVISION] = "MERCHANDISING" && ALLBRANDSOH[BRAND for MG view] = "SKECHERS") &&
+			                NOT(ALLBRANDSOH[DIVISION] = "POS" && ALLBRANDSOH[BRAND for MG view] = "PME") &&
+			                NOT(ALLBRANDSOH[Business_Unit] IN {"MXS","DKN","BTG"})
+			            ),
+			            ALLBRANDSOH[SELLABLE_QTY] * ALLBRANDSOH[piece cbm]
+			        )
+			
+			
+			```
+		formatString: #,0
+		lineageTag: 9d4f487a-2e2d-41a5-9072-7e84092cfedb
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Avg Capacity CBM' = ```
+			
+			
+			CALCULATE(
+			    SUMX(
+			        FILTER(
+			            'DEDI CAP',
+			            'DEDI CAP'[Merge] IN VALUES('ALLBRANDSOH'[Merge DEDI CAP])
+			        ),
+			        'DEDI CAP'[Capacity CBM]
+			    )
+			)
+			
+			```
+		formatString: #,0
+		lineageTag: 7f8df621-cfed-4fc3-adb7-38cfb5d29aba
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'CBM Utilization %' = DIVIDE([Occupied DyCBM],[Avg Capacity CBM],0)
+		formatString: 0%;-0%;0%
+		lineageTag: 2f6c9d2f-30e1-4699-b38e-92d90ff7fbec
+
+	measure 'SKU Count' = DISTINCTCOUNT(ALLBRANDSOH[ITEM_CODE])
+		formatString: 0
+		lineageTag: 40105b18-5e17-4d0d-abe9-eca23802e53c
+
+	measure 'Article Count' = DISTINCTCOUNT(ALLBRANDSOH[ARTICLE_NO])
+		formatString: 0
+		lineageTag: d0c7d3d8-5a86-4180-a3af-c48c74fdf4bb
+
+	measure 'Carton Count' = DISTINCTCOUNT(ALLBRANDSOH[CARTON_BARCODE])
+		formatString: 0
+		lineageTag: dcd25f38-106b-4247-a6ec-3d898214a9a7
+
+	measure 'Pallet Count' = DISTINCTCOUNT(ALLBRANDSOH[PALLET_BARCODE])
+		formatString: 0
+		lineageTag: 0c5c864e-7a1b-47a9-b890-f5e170dd8138
+
+	column CLIENT
+		dataType: string
+		lineageTag: 0d12d431-f3d1-4321-9732-189944da8ae4
+		summarizeBy: none
+		sourceColumn: CLIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIN_NAME
+		dataType: string
+		lineageTag: 59b926d9-20ff-4820-86a4-01e6c900436e
+		summarizeBy: none
+		sourceColumn: BIN_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PALLET_BARCODE
+		dataType: string
+		lineageTag: b4c02ef4-cf0f-44d5-ba04-12c282a786e2
+		summarizeBy: none
+		sourceColumn: PALLET_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARTON_BARCODE
+		dataType: string
+		lineageTag: 8c4105ac-8d3d-4388-83ea-ee85507d28ac
+		summarizeBy: none
+		sourceColumn: CARTON_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARTICLE_NO
+		dataType: string
+		lineageTag: befc0558-9f07-4257-938d-3b41253944ee
+		summarizeBy: none
+		sourceColumn: ARTICLE_NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SIZE_INDEX
+		dataType: string
+		lineageTag: 45f5868c-de56-4de1-b9f9-0d2ef1fc608a
+		summarizeBy: none
+		sourceColumn: SIZE_INDEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION
+		dataType: string
+		lineageTag: fc0e3541-0470-40cf-9bd0-e90e217ae3e6
+		summarizeBy: none
+		sourceColumn: DIVISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CODE
+		dataType: string
+		lineageTag: 2d70561c-ffcb-4b81-a336-a205924dc852
+		summarizeBy: none
+		sourceColumn: ITEM_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CBM
+		dataType: double
+		formatString: #,0
+		lineageTag: 02a338a2-db54-48b6-bf77-2a93995b02bf
+		summarizeBy: sum
+		sourceColumn: ITEM_CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column CARTON_CBM
+		dataType: double
+		lineageTag: ae71688f-0db1-4ba0-afa8-f619a03d749b
+		summarizeBy: sum
+		sourceColumn: CARTON_CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CARTON_TYPE
+		dataType: string
+		lineageTag: d10b9c73-cdc7-4cf4-9220-d42540622a97
+		summarizeBy: none
+		sourceColumn: CARTON_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COO
+		dataType: string
+		lineageTag: e446cb5b-2c29-4f3b-8fc5-6be54473cb20
+		summarizeBy: none
+		sourceColumn: COO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLABLE_QTY
+		dataType: int64
+		formatString: #,0
+		lineageTag: d73cd3d1-20c9-4054-b09c-c9d751d95fa8
+		summarizeBy: sum
+		sourceColumn: SELLABLE_QTY
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column EXCEPTION_FLAG
+		dataType: string
+		lineageTag: 61645be0-0ccd-452a-9033-707a482b99e0
+		summarizeBy: none
+		sourceColumn: EXCEPTION_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column HS_CODE
+		dataType: int64
+		formatString: 0
+		lineageTag: 90552829-e2ad-4c3f-b37a-be1e9fc5534c
+		summarizeBy: sum
+		sourceColumn: HS_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_LINE_ID
+		dataType: string
+		lineageTag: 8b12b91c-7e8b-4351-8002-9cd0bc205154
+		summarizeBy: none
+		sourceColumn: SHIP_LINE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		dataType: string
+		lineageTag: 6eb884ce-bed5-4f3e-a6d1-4ad7b34c4934
+		summarizeBy: none
+		sourceColumn: Business_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRAND
+		dataType: string
+		lineageTag: 457c6876-403c-440a-b91f-3269adeaf0af
+		summarizeBy: none
+		sourceColumn: BRAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: e98bfb0a-faca-46d9-b844-ede5997b835a
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column RGIN
+		dataType: string
+		lineageTag: 073f99cf-dc7f-4999-8a9d-a264a27acf4c
+		summarizeBy: none
+		sourceColumn: RGIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility
+		dataType: string
+		lineageTag: da4be946-80c9-4fe4-8623-ccf4900c90ac
+		summarizeBy: none
+		sourceColumn: Facility
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BIN GROUP'
+		dataType: string
+		lineageTag: 1163fd65-74da-4e56-9655-9205b4703f0b
+		summarizeBy: none
+		sourceColumn: BIN GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bays Capacity'
+		dataType: string
+		lineageTag: 065fd0f6-6ba5-4504-8a69-0792d8f724ef
+		summarizeBy: none
+		sourceColumn: Bays Capacity
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custom
+		dataType: string
+		lineageTag: 7e7b4d0a-f707-4545-815f-c122800d8c1b
+		summarizeBy: none
+		sourceColumn: Custom
+
+		annotation SummarizationSetBy = Automatic
+
+	column RackType
+		dataType: string
+		lineageTag: 8648b291-c03c-48fa-993e-fd42bb9616ab
+		summarizeBy: none
+		sourceColumn: RackType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Block
+		dataType: string
+		lineageTag: ac5827f2-305e-4f72-8283-67290f36d4e5
+		summarizeBy: none
+		sourceColumn: Block
+
+		annotation SummarizationSetBy = Automatic
+
+	column Floor
+		dataType: string
+		lineageTag: 5a914887-de62-4ab2-aaf0-fa23f3a64ac8
+		summarizeBy: none
+		sourceColumn: Floor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aisle
+		dataType: string
+		lineageTag: c832b184-e0c2-468b-a607-74ca4ed885de
+		summarizeBy: none
+		sourceColumn: Aisle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cosbin
+		dataType: string
+		lineageTag: ac89dbfd-ec09-4b50-a0d3-f16c965b82e4
+		summarizeBy: none
+		sourceColumn: Cosbin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rack
+		dataType: string
+		lineageTag: 67d21cd3-2113-4ce1-b4a5-085e35e1d29e
+		summarizeBy: none
+		sourceColumn: Rack
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level
+		dataType: string
+		lineageTag: e42a085f-f3de-4dc6-b5f3-b7052fdaf592
+		summarizeBy: none
+		sourceColumn: Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: string
+		lineageTag: 01ee4eca-e907-475d-a65d-cc8258911fa7
+		summarizeBy: none
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondry Bin Group' = ```
+			SWITCH(true(),
+			((ALLBRANDSOH[CombinBin] ="1MA0" && ALLBRANDSOH[Floor]="0" )|| (CONTAINSSTRING(ALLBRANDSOH[BIN_NAME], "KRG-RGA-STG") )||(ALLBRANDSOH[CombinBin] ="1XD0")),"Mez G Floor",
+			(ALLBRANDSOH[CombinBin] ="1MA1" && ALLBRANDSOH[Floor]="1"),"Mez 1st Floor", 
+			(ALLBRANDSOH[BIN_NAME]="DAMMAGE0SKT00001"),"RLN Damaged",
+			(ALLBRANDSOH[Facility]="KONCI"),"KONCI",
+			((ALLBRANDSOH[BIN_NAME] ="JACKYS01")),"JACKYS WH",
+			(ALLBRANDSOH[CombinBin] ="1MA2" && ALLBRANDSOH[Floor]="2"),"Mez 2nd Floor",
+			(ALLBRANDSOH[CombinBin] ="1MA3" && ALLBRANDSOH[Floor]="3"),"Mez 3rd Floor",
+			(ALLBRANDSOH[CombinBin] ="1MA4" && ALLBRANDSOH[Floor]="4"),"Mez 4th Floor",
+			(ALLBRANDSOH[CombinBin] ="1MA5" && ALLBRANDSOH[Floor]="5"),"Mez 5th Floor",
+			(ALLBRANDSOH[CombinBin] ="1MB0" && ALLBRANDSOH[Floor]="0"),"DWC MT2 G Floor",
+			(ALLBRANDSOH[CombinBin] ="1MB1" && ALLBRANDSOH[Floor]="1"),"DWC MT2 1st Floor",
+			(ALLBRANDSOH[CombinBin] ="1MB2" && ALLBRANDSOH[Floor]="2"),"DWC MT2 2nd Floor",
+			(ALLBRANDSOH[CombinBin] ="1MB3" && ALLBRANDSOH[Floor]="3"),"DWC MT2 3rd Floor",
+			(ALLBRANDSOH[CombinBin] ="1MB4" && ALLBRANDSOH[Floor]="4"),"DWC MT2 4th Floor",
+			(ALLBRANDSOH[CombinBin] ="1MB5" && ALLBRANDSOH[Floor]="5"),"DWC MT2 5th Floor",
+			
+			
+			(ALLBRANDSOH[CombinBin] ="10SA"),"MCB Selective Aisles",
+			(ALLBRANDSOH[Facility]="TW"),"Transworld",
+			
+			(ALLBRANDSOH[Facility] = "BADAMI" && ALLBRANDSOH[Aisle] >"49"), "VNA Phase 01",
+			(ALLBRANDSOH[Facility] = "BADAMI" && ALLBRANDSOH[Aisle] <"48"), "VNA Phase 02",
+			
+			(ALLBRANDSOH[Facility]="INL"),"INL Selective",
+			
+			(ALLBRANDSOH[Facility]="DEAL"),"Deal",
+			
+			(ALLBRANDSOH[CombinBin] ="1PD0"),"DWC VNA-3 PALLET STORAGE(3.75m)",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[BIN_NAME]="17DMGAB01")),"ATS - Damaged",
+			((ALLBRANDSOH[CombinBin] ="1VA0" || ALLBRANDSOH[CombinBin] ="1PA0")  && ALLBRANDSOH[Level]<="01"),"DWC VNA-1 Ground Level Pallet Storage",
+			((ALLBRANDSOH[CombinBin] ="1VA0" || ALLBRANDSOH[CombinBin] ="1PA0")  && ALLBRANDSOH[Level]>="02"),"DWC VNA-1 Above Ground Level Pallet Storage",
+			((ALLBRANDSOH[CombinBin] ="1VB0" || ALLBRANDSOH[CombinBin] ="1PB0")  && ALLBRANDSOH[Level]<="04"),"DWC VNA-2 Ground Level Carton Storage (PF)",
+			((ALLBRANDSOH[CombinBin] ="1VB0" || ALLBRANDSOH[CombinBin] ="1PB0")  && ALLBRANDSOH[Level]>="05"),"DWC VNA-2 Above Ground Level Pallet Storage",
+			
+			((ALLBRANDSOH[CombinBin] ="1VC0") && ALLBRANDSOH[Aisle]="36" && ALLBRANDSOH[Level]<="05"),"DWC VNA-3 GROUND PALLET STORAGE(PF)", 
+			((ALLBRANDSOH[CombinBin] ="1VC0") && ALLBRANDSOH[Aisle]="37" && ALLBRANDSOH[Level]<="05"),"DWC VNA-3 GROUND PALLET STORAGE(PF)", 
+			((ALLBRANDSOH[CombinBin] ="1VC0") && ALLBRANDSOH[Aisle]="38" && ALLBRANDSOH[Level]<="05"),"DWC VNA-3 GROUND PALLET STORAGE(PF)", 
+			((ALLBRANDSOH[CombinBin] ="1VC0") && ALLBRANDSOH[Aisle]>="39" && ALLBRANDSOH[Level]<="05"),"DWC VNA-3 Carton Storage(PF)", 
+			 
+			(ALLBRANDSOH[CombinBin] ="1VD0" && ALLBRANDSOH[Level]<="05"),"DWC VNA-3 Carton Storage(PF-3.75m)",
+			((ALLBRANDSOH[CombinBin] ="1PC0" ||ALLBRANDSOH[CombinBin] ="1PB0"||ALLBRANDSOH[CombinBin] ="1PF0" ||ALLBRANDSOH[CombinBin] ="1VC0") && ALLBRANDSOH[Level]>="06"),"DWC VNA-3 PALLET STORAGE", 
+			(ALLBRANDSOH[CombinBin] ="1VD0" ||ALLBRANDSOH[CombinBin] ="1PD0"&& ALLBRANDSOH[Level]>="06"),"DWC VNA-3 PALLET STORAGE(3.75m)",
+			((ALLBRANDSOH[CombinBin] ="1GC0" || ALLBRANDSOH[CombinBin] ="1GA0") || (ALLBRANDSOH[BIN_NAME]="1FLR0101")),"Open Area",
+			(ALLBRANDSOH[CombinBin] ="1GD0" || ALLBRANDSOH[CombinBin] ="1MZ0" && (ALLBRANDSOH[Aisle]="07"|| ALLBRANDSOH[Aisle]="08"|| ALLBRANDSOH[Aisle]="09")),"Above Battery Room",
+			
+			(ALLBRANDSOH[CombinBin] ="1MZ0" && (ALLBRANDSOH[Aisle]="01"|| ALLBRANDSOH[Aisle]="02"|| ALLBRANDSOH[Aisle]="03")),"Concreet Mez 1 (Inbound Side)",
+			(ALLBRANDSOH[CombinBin] ="1MW0" ),"Concreet Mez 1 (Inbound Side)",
+			
+			(ALLBRANDSOH[CombinBin] ="1MX0" || ALLBRANDSOH[CombinBin] ="1MY0"),"Concreet Mez 1 (Outbound Side)",
+			((CONTAINSSTRING(ALLBRANDSOH[BIN_NAME],"STG"))||(CONTAINSSTRING(ALLBRANDSOH[BIN_NAME], "WST"))||(CONTAINSSTRING(ALLBRANDSOH[BIN_NAME], "1INLLNF"))||(CONTAINSSTRING(ALLBRANDSOH[BIN_NAME],"2RLNLNF"))||(ALLBRANDSOH[BIN_NAME] ="BUFBIN"||ALLBRANDSOH[BIN_NAME] ="BUF_BIN" || ALLBRANDSOH[BIN_NAME] ="QA003H" || ALLBRANDSOH[BIN_NAME] =" QA001H"||ALLBRANDSOH[BIN_NAME] = "QA002H"||ALLBRANDSOH[BIN_NAME] ="QA003H"|| ALLBRANDSOH[BIN_NAME] =" QA004H"||ALLBRANDSOH[BIN_NAME] ="BTG001"||ALLBRANDSOH[BIN_NAME] ="BTG002"||ALLBRANDSOH[BIN_NAME] ="BTG003" )||(ALLBRANDSOH[BIN_NAME] ="SCR-OUT01" ||ALLBRANDSOH[BIN_NAME] ="1PLLETIZEDCARGO"||ALLBRANDSOH[BIN_NAME] ="BUF_BIN_DWC"||ALLBRANDSOH[BIN_NAME] ="BUF_BIN_HDD"||ALLBRANDSOH[BIN_NAME] ="BUF_BIN_MLH"||ALLBRANDSOH[BIN_NAME] ="BUF_BIN_RLN"||ALLBRANDSOH[BIN_NAME] ="CANCEL_BIN"||ALLBRANDSOH[BIN_NAME] ="COGGROUND01"||ALLBRANDSOH[BIN_NAME] ="ECOM_STK_MOV"||ALLBRANDSOH[BIN_NAME] ="MVIP001"||ALLBRANDSOH[BIN_NAME] ="PERMADJLOC"||ALLBRANDSOH[BIN_NAME] ="PHY_NIL_BIN"||ALLBRANDSOH[BIN_NAME] ="S01"||ALLBRANDSOH[BIN_NAME] ="S19"||ALLBRANDSOH[BIN_NAME] ="SCROUT1"||ALLBRANDSOH[BIN_NAME] ="PND002"||ALLBRANDSOH[BIN_NAME] ="PND004"||ALLBRANDSOH[BIN_NAME] ="SCROUT01"||ALLBRANDSOH[BIN_NAME] ="SCRS01" || ALLBRANDSOH[BIN_NAME] ="BUF_BIN1"||ALLBRANDSOH[BIN_NAME] ="NONSKT01" )),"Staging",
+			(ALLBRANDSOH[Facility]="4PL-GMT" || ALLBRANDSOH[Facility]="4PL-EL"),ALLBRANDSOH[Facility],
+			(CONTAINSSTRING(ALLBRANDSOH[BIN_NAME], "DMG"))||(CONTAINSSTRING(ALLBRANDSOH[BIN_NAME], "DAM")),"Damaged",
+			(CONTAINSSTRING(ALLBRANDSOH[BIN_NAME], "HOLD") ),"HOLD",(CONTAINSSTRING(ALLBRANDSOH[BIN_NAME], "SUS") ),"Suspended",
+			ALLBRANDSOH[BINLEN]="5" || ALLBRANDSOH[BINLEN]="6" ||ALLBRANDSOH[BINLEN]="8"||ALLBRANDSOH[BINLEN]="9","Staging",
+			(ALLBRANDSOH[Facility]="DWC" &&ALLBRANDSOH[RackType]="S" && ALLBRANDSOH[Level]<="02"),"Selective Ground Storage",
+			(ALLBRANDSOH[BIN_NAME] ="NONSKT01"),"RLN - Selective",(ALLBRANDSOH[CombinBin] ="1MG0"),"Temp Controlled PF 01",
+			(ALLBRANDSOH[Facility]="DWC" &&ALLBRANDSOH[RackType]="S" && ALLBRANDSOH[Level]>"02" && ALLBRANDSOH[Level]<"05"),"Selective 117cm",
+			(ALLBRANDSOH[Facility]="DWC" &&ALLBRANDSOH[RackType]="S" && ALLBRANDSOH[Level]>"04"),"Selective 235cm",
+			
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC0")),"RL1 Mez G Floor",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC1")),"RL1 Mez G+1 Floor",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC2")),"RL1 Mez G+2 Floor",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="105"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="105"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="115"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="115"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="133"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="133"),"RL1 Selective Carton Storage",
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="109"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="109"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="111"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="111"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="117"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="117"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="121"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="121"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="125"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="125"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="127"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="127"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="131"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="131"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="135"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="135"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="139"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="139"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="141"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="141"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="145"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="145"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="149"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="149"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="151"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="151"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="155"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="02"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="155"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"  && ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Rack]="157"),"RL1 Selective Carton Storage",
+			
+			
+			
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]="01"),"RL1 Selective Totes Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]<="02"),"RL1 Selective Carton Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]<="03"),"RL1 Selective Pallet Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]<="04"),"RL1 Selective Pallet Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]<="05"),"RL1 Selective Pallet Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]<="06"),"RL1 Selective Pallet Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]<="07"),"RL1 Selective Pallet Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SA0") && ALLBRANDSOH[Level]<="08"),"RL1 Selective Pallet Storage",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2GA0")),"RL2 Packing Area",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2GB0")),"RL2 Packing Area",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2GC0")),"RL2 Packing Area",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2GD0")),"RL2 Packing Area",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2GE0")),"RL2 Packing Area",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2GF0")),"RL2 Packing Area",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2GG0")),"RL2 Packing Area",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MA0")),"RL2 Mez A Block G Floor",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MA1")),"RL2 Mez A Block G+1 Floor",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MA2")),"RL2 Mez A Block G+2 Floor",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MB0")),"RL2 Mez B Block G Floor",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MB1")),"RL2 Mez B Block G+1 Floor",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MB2")),"RL2 Mez B Block G+2 Floor",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2SB0")),"RL2 Selective",
+			
+			
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MA0")),"LALS U6",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MA1")),"LALS U6",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MA2")),"LALS U6",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MA3")),"LALS U6",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MA4")),"LALS U6",
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MB0")),"LALS U7",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MB1")),"LALS U7",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MB2")),"LALS U7",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MB3")),"LALS U7",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MB4")),"LALS U7",
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MC0")),"LALS U8",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MC1")),"LALS U8",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MC2")),"LALS U8",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MC3")),"LALS U8",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MC4")),"LALS U8",
+			
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MD0")&& (ALLBRANDSOH[Aisle] <"09")),"LALS U2",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MD0")&& (ALLBRANDSOH[Aisle] >"08")&& (ALLBRANDSOH[Aisle] <"17")),"LALS U3",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MD0")&& (ALLBRANDSOH[Aisle] >"16")&& (ALLBRANDSOH[Aisle] <"28")),"LALS U4",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MZ1")),"LALS U2",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MZ2")),"LALS U3",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MZ3")),"LALS U4",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MZ4")),"LALS U5",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MZ5")),"LALS U5",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MG5")),"LALS U5",
+			
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7GA0") && (ALLBRANDSOH[Aisle] ="01") ),"LALS U1",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7GA0") && (ALLBRANDSOH[Aisle] ="02") ),"LALS U2",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7GA0") && (ALLBRANDSOH[Aisle] ="03") ),"LALS U3",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7GA0") && (ALLBRANDSOH[Aisle] ="04") ),"LALS U4",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7GA0") && (ALLBRANDSOH[Aisle] ="05") ),"LALS U5",
+			
+			
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[RackType]="M") && (ALLBRANDSOH[Block]="A")),"ATS - Multitier 01",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[RackType]="M") && (ALLBRANDSOH[Block]="B")),"ATS - Multitier 02",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[RackType]="S") && (ALLBRANDSOH[Block]="A")),"ATS - Selective 01",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[RackType]="S") && (ALLBRANDSOH[Block]="B")),"ATS - Selective 02",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[RackType]="G") && (ALLBRANDSOH[Block]="A")),"ATS - Block Storage",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[RackType]="Z") && (ALLBRANDSOH[Block]="A")),"ATS - HV Storage",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[BIN_NAME]="D17DMGAB01")),"ATS - Damaged",
+			
+			
+			
+			(ALLBRANDSOH[CombinBin] ="1MZ0"),"Concreet Mez 1 (Outbound Side)","Others")
+			```
+		lineageTag: c864ec69-3ed6-430c-96d0-c74a3ba5373d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DC
+		dataType: string
+		lineageTag: 547042d4-c725-415b-a7f1-4e0245dfe521
+		summarizeBy: none
+		sourceColumn: DC
+
+		annotation SummarizationSetBy = Automatic
+
+	column CombinBin
+		dataType: string
+		lineageTag: 0229ace8-5e47-47f8-b66d-bdaa2b41b0d1
+		summarizeBy: none
+		sourceColumn: CombinBin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main Bin Group' =
+			SWITCH(true(),
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="Mez G Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="Mez 1st Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="Mez 2nd Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="Mez 3rd Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="Mez 4th Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="Mez 5th Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="Kering Area Phase1&Phase2"||
+			ALLBRANDSOH[Secondry Bin Group] ="Kering Area Phase3"),"DWC - Multitier",
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC MT2 G Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="DWC MT2 1st Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="DWC MT2 2nd Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="DWC MT2 3rd Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="DWC MT2 4th Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="DWC MT2 5th Floor"),"DWC - Multitier 2",
+			
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="Open Area"),"DWC - Ground Open Area ",
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="Concreet Mez 1 (Inbound Side)" ||
+			ALLBRANDSOH[Secondry Bin Group] ="Concreet Mez 1 (Outbound Side)"||
+			ALLBRANDSOH[Secondry Bin Group] ="Concreet Mez 1 (Inbound Side) Spare Parts Area"),"DWC - Mezzanine",
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="Staging"&& ALLBRANDSOH[Facility]="DWC"),"DWC - STAGING",
+			(ALLBRANDSOH[Secondry Bin Group] ="Temp Controlled PF 01"),"DWC - TEMP CONTROLLED",
+			(ALLBRANDSOH[Secondry Bin Group] ="Staging" && ALLBRANDSOH[Facility]="RLN"),"RLN - STAGING",
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="RLN Selective Storage" && ALLBRANDSOH[Facility]="RLN"),"RLN Selective",
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="Selective 117cm"||
+			ALLBRANDSOH[Secondry Bin Group] ="Selective Ground Storage"||
+			ALLBRANDSOH[Secondry Bin Group] ="Selective 235cm"||
+			ALLBRANDSOH[Secondry Bin Group] ="Selective Pallet Storage"),"DWC - Selective Aisle",
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="Damaged"),"DWC Damaged",
+			(ALLBRANDSOH[Secondry Bin Group] ="RLN Damaged"),"RLN Damaged",
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC VNA-1 Above Ground Level Pallet Storage"),"DWC - VNA 1",
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC VNA-1 Ground Level Pallet Storage"),"DWC - VNA 1",
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC VNA-2 Above Ground Level Pallet Storage"),"DWC - VNA 2",
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC VNA-2 Ground Level Carton Storage (PF)"),"DWC - VNA 2",
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC VNA-3 GOH Storage(PF)"),"DWC - VNA 3",
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC VNA-3 GROUND PALLET STORAGE(PF)"),"DWC - VNA 3",
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC VNA-3 Carton Storage(PF)"),"DWC - VNA 3",
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC VNA-3 Carton Storage(PF-3.75m)"),"DWC - VNA 3",
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC VNA-3 PALLET STORAGE"),"DWC - VNA 3",
+			(ALLBRANDSOH[Secondry Bin Group] ="DWC VNA-3 PALLET STORAGE(3.75m)"),"DWC - VNA 3",
+			(ALLBRANDSOH[Secondry Bin Group] ="LALS U1"),"LALS UNIT 1 to UNIT 5",
+			(ALLBRANDSOH[Secondry Bin Group] ="LALS U2"),"LALS UNIT 1 to UNIT 5",
+			(ALLBRANDSOH[Secondry Bin Group] ="LALS U3"),"LALS UNIT 1 to UNIT 5",
+			(ALLBRANDSOH[Secondry Bin Group] ="LALS U4"),"LALS UNIT 1 to UNIT 5",
+			(ALLBRANDSOH[Secondry Bin Group] ="LALS U5"),"LALS UNIT 1 to UNIT 5",
+			(ALLBRANDSOH[Secondry Bin Group] ="LALS U6"),"LALS UNIT 6 to UNIT 8",
+			(ALLBRANDSOH[Secondry Bin Group] ="LALS U7"),"LALS UNIT 6 to UNIT 8",
+			(ALLBRANDSOH[Secondry Bin Group] ="LALS U8"),"LALS UNIT 6 to UNIT 8",
+			(ALLBRANDSOH[Secondry Bin Group] ="LALS Staging"),"LALS UNIT 1 to UNIT 5",
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="RL1 Mez G Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="RL1 Mez G+1 Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="RL1 Mez G+2 Floor"),"RLN - RL1 Multitier",
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="RL1 Selective Carton Storage"||
+			ALLBRANDSOH[Secondry Bin Group] ="RL1 Selective Pallet Storage"||
+			ALLBRANDSOH[Secondry Bin Group] ="RL1 Selective Totes Storage"),"RLN - RL1 Selective",
+			
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="RL2 Mez G Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="RL2 Mez G+1 Floor"||
+			ALLBRANDSOH[Secondry Bin Group] ="RL2 Mez G+2 Floor"),"RLN - RL2 Multitier",
+			
+			(ALLBRANDSOH[Secondry Bin Group] ="RL2 Packing Area"),"RLN - RL2 OPEN AREA",
+			(ALLBRANDSOH[Secondry Bin Group] ="RL2 Selective"),"RLN - RL2 Selective",
+			(ALLBRANDSOH[Secondry Bin Group] ="Suspended"),"Suspended",
+			(ALLBRANDSOH[Secondry Bin Group] ="HOLD"),"HOLD",
+			
+			(ALLBRANDSOH[Facility]="DEAL"),"Deal",
+			(ALLBRANDSOH[Facility]="BADAMI"),"Badami",
+			(ALLBRANDSOH[Facility]="INL"),"INL",
+			
+			(ALLBRANDSOH[Facility]="TW"),"Transworld",
+			(ALLBRANDSOH[Facility]="KONCI"),"KONCI", ALLBRANDSOH[Facility])
+		lineageTag: 9142f64a-c4c8-4ac8-ae1c-fd25eee4523d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIN_CODE
+		dataType: string
+		lineageTag: 12b72f40-dd66-41fd-a173-32e3a1174070
+		summarizeBy: none
+		sourceColumn: BIN_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BINLEN = LEN(ALLBRANDSOH[BIN_NAME])
+		dataType: string
+		lineageTag: e78675bb-0363-47b5-bb4a-717f4f61b08e
+		summarizeBy: none
+
+		changedProperty = FormatString
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column WH = IF((ALLBRANDSOH[Secondry Bin Group]="Concreet Mez 1 (Inbound Side)" ||ALLBRANDSOH[Secondry Bin Group]="Damaged"),"DWC",IF((ALLBRANDSOH[BIN_NAME]="DAMMAGE0SKT00001" ||[BIN_NAME]="1TRLN01"||ALLBRANDSOH[Secondry Bin Group]="RLN Damaged"),"RLN",ALLBRANDSOH[Facility]))
+		lineageTag: 03dc387a-f214-40e5-94c9-500866d4b0ae
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Occupied Bays'
+		dataType: string
+		lineageTag: 2a9c24f0-1f9e-48cc-aaf5-da78f96f2b43
+		summarizeBy: none
+		sourceColumn: Occupied Bays
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton Qty Type' = lookupvalue(SOH[Carton Qty],SOH[Combine1],combinevalues(not(blank()),ALLBRANDSOH[CLIENT],ALLBRANDSOH[Business_Unit],ALLBRANDSOH[CARTON_BARCODE]))
+		lineageTag: 2b99e3fd-16b4-455c-97d4-e70e5330fabc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Occupied Bin/Bay' = switch(true(),(ALLBRANDSOH[Main Bin Group]="DWC - Multitier"||ALLBRANDSOH[Section Group]="Selective Ground Storage"||ALLBRANDSOH[Section Group]="DWC VNA-3 Carton Storage(PF)"),[BIN_NAME],(ALLBRANDSOH[CLIENT]="KRG-M"|| (ALLBRANDSOH[CLIENT]="DKN" && (ALLBRANDSOH[Section Group]="Open Area" ||ALLBRANDSOH[Section Group]="Staging"))),blank(),(ALLBRANDSOH[Section Group]="DWC VNA-3 PALLET STORAGE(3.75m)"),blank(),(ALLBRANDSOH[Main Bin Group]="DWC - VNA 1" || ALLBRANDSOH[Main Bin Group]="DWC - VNA 3"||ALLBRANDSOH[Main Bin Group]="DWC - Selective Aisle"||ALLBRANDSOH[Section Group]="Concreet Mez 1 (Inbound Side, 1m width Racks)"||ALLBRANDSOH[Section Group]="Concreet Mez 1 (Inbound Side, 1.8m width Racks)"),ALLBRANDSOH[BIN_NAME],( ALLBRANDSOH[Section Group]="Staging"),ALLBRANDSOH[CARTON_BARCODE],ALLBRANDSOH[Bins])
+		lineageTag: 53fcca0b-1b9f-45ee-b7f9-51b9e486edc7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Section Group' = ```
+			SWITCH(true(),
+			
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && (ALLBRANDSOH[Even_CHK]="TRUE" && ALLBRANDSOH[Aisle]="26")),"Mez 1st Floor Over flow Safety Mesh Side",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && (ALLBRANDSOH[Even_CHK]="TRUE" && ALLBRANDSOH[Aisle]="26")),"Mez 2nd Floor Over flow Safety Mesh Side",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor" && (ALLBRANDSOH[Even_CHK]="TRUE" && ALLBRANDSOH[Aisle]="26")),"Mez 4th Floor Over flow Safety Mesh Side",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor" && (ALLBRANDSOH[Even_CHK]="TRUE" && ALLBRANDSOH[Aisle]="26")),"Mez 5th Floor Over flow Safety Mesh Side",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez G Floor" && (ALLBRANDSOH[Rack]>"124" && ALLBRANDSOH[Rack]<"127")),"Mez G Floor Over flow Section 1",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez G Floor" && (ALLBRANDSOH[Rack]>"148" && ALLBRANDSOH[Rack]<"155")),"Mez G Floor Over flow Section 2",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez G Floor" && (ALLBRANDSOH[Rack]>"176" && ALLBRANDSOH[Rack]<"179")),"Mez G Floor Over flow Section 3",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez G Floor" && (ALLBRANDSOH[Rack]>"200" && ALLBRANDSOH[Rack]<"210")),"Mez G Floor Over flow Section 4",
+			
+			
+			(ALLBRANDSOH[CombinBin]="2SA0" && (ALLBRANDSOH[Wave Bin]="W")), "SKT Wave Area",
+			
+			
+			
+			
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && (ALLBRANDSOH[Rack]>"124" && ALLBRANDSOH[Rack]<"127")),"Mez 1st Floor Over flow Section 1",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && (ALLBRANDSOH[Rack]>"148" && ALLBRANDSOH[Rack]<"155")),"Mez 1st Floor Over flow Section 2",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && (ALLBRANDSOH[Rack]>"176" && ALLBRANDSOH[Rack]<"179")),"Mez 1st Floor Over flow Section 3",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && (ALLBRANDSOH[Rack]>"200" && ALLBRANDSOH[Rack]<"210")),"Mez 1st Floor Over flow Section 4",
+			
+			
+			
+			(ALLBRANDSOH[CombinBin] ="1MW0" ),"Concreet Mez 1 (Inbound Side) Spare Parts Area",
+			
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="FALSE" && (ALLBRANDSOH[Rack]>"100" && ALLBRANDSOH[Rack]<"201")),
+			"Mez 2nd Floor Aisle 1 Carton Storage",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="TRUE" && (ALLBRANDSOH[Rack]>"100" && ALLBRANDSOH[Rack]<"127")),
+			"Mez 2nd Floor Section 1 Ecom (MARKET PLACE & LLC)",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && (ALLBRANDSOH[Aisle]>"01" && ALLBRANDSOH[Aisle]<"04") && (ALLBRANDSOH[Rack]>"100" && ALLBRANDSOH[Rack]<"127")),
+			"Mez 2nd Floor Section 1 Ecom (MARKET PLACE & LLC)",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="TRUE" && (ALLBRANDSOH[Rack]>"126" && ALLBRANDSOH[Rack]<"149")),
+			"Mez 2nd Floor Section 2 Ecom HW",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="TRUE" && (ALLBRANDSOH[Rack]>"154" && ALLBRANDSOH[Rack]<"177")),
+			"Mez 2nd Floor Section 3 Ecom AP",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="TRUE" && (ALLBRANDSOH[Rack]>"178" && ALLBRANDSOH[Rack]<"201")),
+			"Mez 2nd Floor Section 4 Ecom FW",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor"&& ALLBRANDSOH[Aisle]="04" && (ALLBRANDSOH[Even_CHK]="FALSE" && (ALLBRANDSOH[Rack]>"100"&&ALLBRANDSOH[Rack]<"127"))),
+			"Mez 2nd Floor Section 1 Ecom (MARKET PLACE & LLC)",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor"&& ALLBRANDSOH[Aisle]="04" && ALLBRANDSOH[Even_CHK]="TRUE" && (ALLBRANDSOH[Rack]>"100"&&ALLBRANDSOH[Rack]<"127")),
+			"Mez 2nd Floor Section 1 Ecom (MARKET PLACE & LLC)",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor"&& (ALLBRANDSOH[Aisle]>"04" && ALLBRANDSOH[Aisle]<"07") &&(ALLBRANDSOH[Rack]>"100" && ALLBRANDSOH[Rack] <"127")),
+			"Mez 2nd Floor Section 1 Ecom (MARKET PLACE & LLC)",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor"&& ALLBRANDSOH[Aisle]="07" &&(ALLBRANDSOH[Rack]>"100"&&ALLBRANDSOH[Rack]<"127")),"Mez 2nd Floor Section 1 Ecom (MARKET PLACE & LLC)",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor"&& ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Even_CHK]="FALSE" &&(ALLBRANDSOH[Rack]>"100"&&ALLBRANDSOH[Rack]<"127")),
+			"Mez 2nd Floor Section 1 Ecom (MARKET PLACE & LLC)",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor"&& ALLBRANDSOH[Aisle]="08" && ALLBRANDSOH[Even_CHK]="TRUE" &&(ALLBRANDSOH[Rack]>"100"&&ALLBRANDSOH[Rack]<"127")),
+			"Mez 2nd Floor Section 1 FZE (FW)",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor"&& ALLBRANDSOH[Aisle]>"08" &&(ALLBRANDSOH[Rack]>"100"&&ALLBRANDSOH[Rack]<"127")),
+			"Mez 2nd Floor Section 1 FZE (FW)",
+			( ALLBRANDSOH[CombinBin]="1MA2" &&ALLBRANDSOH[Rack]>"800"),"Mez 2nd Floor Section 1 FZE (FW)",
+			
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez G Floor" && (ALLBRANDSOH[Rack]>"178" && ALLBRANDSOH[Rack]<"201")),"Mez G Floor Section 4", 
+			(ALLBRANDSOH[Secondry Bin Group]="Mez G Floor" && (ALLBRANDSOH[Rack]>"154" && ALLBRANDSOH[Rack]<"177")),"Mez G Floor Section 3",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez G Floor" && (ALLBRANDSOH[Rack]>"126"&& ALLBRANDSOH[Rack]<"149")),"Mez G Floor Section 2",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez G Floor" && (ALLBRANDSOH[Rack]>"100" && ALLBRANDSOH[Rack]<"125") ||( ALLBRANDSOH[CombinBin]="1MA0" &&ALLBRANDSOH[Rack]>"800")),"Mez G Floor Section 1",
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && (ALLBRANDSOH[Rack]>"154" && ALLBRANDSOH[Rack]<"177")),"Mez 1st Floor Section 3",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && (ALLBRANDSOH[Rack]>"126"&& ALLBRANDSOH[Rack]<"149")),"Mez 1st Floor Section 2",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && (ALLBRANDSOH[Rack]>"100" && ALLBRANDSOH[Rack]<"125") ||( ALLBRANDSOH[CombinBin]="1MA1" &&ALLBRANDSOH[Rack]>"800")),"Mez 1st Floor Section 1",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && ((ALLBRANDSOH[Rack]>"178" && ALLBRANDSOH[Rack]<"194") && (ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="FALSE")) || ( ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && (ALLBRANDSOH[Rack]>"179" &&ALLBRANDSOH[Rack]<"201") && ALLBRANDSOH[Aisle]="15" && ALLBRANDSOH[Even_CHK]="TRUE")),"Mez 1st Floor Section 4 Cartons",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 1st Floor" && (((ALLBRANDSOH[Rack]>"179" && ALLBRANDSOH[Rack]<"201") && (ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="TRUE")) || ((ALLBRANDSOH[Rack]>"178" &&ALLBRANDSOH[Rack]<"200") && ALLBRANDSOH[Aisle]="15" && ALLBRANDSOH[Even_CHK]="FALSE")) || (ALLBRANDSOH[CombinBin]="1MA1" && ALLBRANDSOH[Rack]>"178" && ALLBRANDSOH[Rack]<"201")),"Mez 1st Floor Section 4 Totes",
+			
+			
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && (ALLBRANDSOH[Rack]>"124" && ALLBRANDSOH[Rack]<"127")),"Mez 2nd Floor Over flow Section 1",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && (ALLBRANDSOH[Rack]>"148" && ALLBRANDSOH[Rack]<"155")),"Mez 2nd Floor Over flow Section 2",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && (ALLBRANDSOH[Rack]>"176" && ALLBRANDSOH[Rack]<"179")),"Mez 2nd Floor Over flow Section 3",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && (ALLBRANDSOH[Rack]>"200" && ALLBRANDSOH[Rack]<"210")),"Mez 2nd Floor Over flow Section 4",
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"155" && ALLBRANDSOH[Rack]<"177") && (ALLBRANDSOH[Aisle]="21") && ALLBRANDSOH[Even_CHK]="TRUE"),"Mez 3rd Floor Section 3 Totes",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"128" && ALLBRANDSOH[Rack]<"148") && (ALLBRANDSOH[Aisle]="22") && ALLBRANDSOH[Even_CHK]="FALSE"),"Mez 3rd Floor Section 2 Totes",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"154" && ALLBRANDSOH[Rack]<"177") && (ALLBRANDSOH[Aisle]>"21" && ALLBRANDSOH[Aisle]<"26") ),"Mez 3rd Floor Section 3 Totes",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"154" && ALLBRANDSOH[Rack]<"176") && (ALLBRANDSOH[Aisle]="26") && ALLBRANDSOH[Even_CHK]="FALSE"),"Mez 3rd Floor Section 3 Totes",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"179" && ALLBRANDSOH[Rack]<"201") && (ALLBRANDSOH[Aisle]="21") && ALLBRANDSOH[Even_CHK]="TRUE"),"Mez 3rd Floor Section 4 Totes",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"178" && ALLBRANDSOH[Rack]<"201") && (ALLBRANDSOH[Aisle]>"22" && ALLBRANDSOH[Aisle]<"26")),"Mez 3rd Floor Section 4 Totes",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"178" && ALLBRANDSOH[Rack]<"200") && (ALLBRANDSOH[Aisle]="26") && ALLBRANDSOH[Even_CHK]="FALSE"),"Mez 3rd Floor Section 4 Totes",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Even_CHK]="TRUE" && ALLBRANDSOH[Aisle]="26")),"Mez 3rd Floor Over flow Safety Mesh Side",
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"124" && ALLBRANDSOH[Rack]<"127")),"Mez 3rd Floor Over flow Section 1",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"148" && ALLBRANDSOH[Rack]<"155")),"Mez 3rd Floor Over flow Section 2",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"176" && ALLBRANDSOH[Rack]<"179")),"Mez 3rd Floor Over flow Section 3",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor" && (ALLBRANDSOH[Rack]>"200" && ALLBRANDSOH[Rack]<"210")),"Mez 3rd Floor Over flow Section 4",
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor"&& (ALLBRANDSOH[Rack]>"178"&&ALLBRANDSOH[Rack]<"201")),"Mez 3rd Floor Section 4",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor"&& (ALLBRANDSOH[Rack]>"154"&&ALLBRANDSOH[Rack]<"177")),"Mez 3rd Floor Section 3",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor"&& (ALLBRANDSOH[Rack]>"126"&&ALLBRANDSOH[Rack]<"149")),"Mez 3rd Floor Section 2",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 3rd Floor"&& (ALLBRANDSOH[Rack]>"100"&&ALLBRANDSOH[Rack]<"125")|| ( ALLBRANDSOH[CombinBin]="1MA3" &&ALLBRANDSOH[Rack]>"800")),"Mez 3rd Floor Section 1",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor" && (ALLBRANDSOH[Rack]>"155" && ALLBRANDSOH[Rack]<"177") && (ALLBRANDSOH[Aisle]="21") && ALLBRANDSOH[Even_CHK]="TRUE"),"Mez 4th Floor Section 3 Totes",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor" && (ALLBRANDSOH[Rack]>"154" && ALLBRANDSOH[Rack]<"177") && (ALLBRANDSOH[Aisle]>"21" && ALLBRANDSOH[Aisle]<"26") ),"Mez 4th Floor Section 3 Totes",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor" && (ALLBRANDSOH[Rack]>"154" && ALLBRANDSOH[Rack]<"176") && (ALLBRANDSOH[Aisle]="26") && ALLBRANDSOH[Even_CHK]="FALSE"),"Mez 4th Floor Section 3 Totes",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor" && (ALLBRANDSOH[Rack]>"124" && ALLBRANDSOH[Rack]<"127")),"Mez 4th Floor Over flow Section 1",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor" && (ALLBRANDSOH[Rack]>"148" && ALLBRANDSOH[Rack]<"155")),"Mez 4th Floor Over flow Section 2",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor" && (ALLBRANDSOH[Rack]>"176" && ALLBRANDSOH[Rack]<"179")),"Mez 4th Floor Over flow Section 3",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor" && (ALLBRANDSOH[Rack]>"200" && ALLBRANDSOH[Rack]<"210")),"Mez 4th Floor Over flow Section 4",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor" && (ALLBRANDSOH[Rack]>"124" && ALLBRANDSOH[Rack]<"127")),"Mez 5th Floor Over flow Section 1",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor" && (ALLBRANDSOH[Rack]>"148" && ALLBRANDSOH[Rack]<"155")),"Mez 5th Floor Over flow Section 2",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor" && (ALLBRANDSOH[Rack]>"176" && ALLBRANDSOH[Rack]<"179")),"Mez 5th Floor Over flow Section 3",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor" && (ALLBRANDSOH[Rack]>"200" && ALLBRANDSOH[Rack]<"210")),"Mez 5th Floor Over flow Section 4",
+			
+			
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor" && (ALLBRANDSOH[Rack]>"178"&&ALLBRANDSOH[Rack]<"201")),"Mez 2nd Floor Section 4 Ecom FW",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor"&& (ALLBRANDSOH[Rack]>"154"&&ALLBRANDSOH[Rack]<"177")),"Mez 2nd Floor Section 3 Ecom AP",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor"&& ALLBRANDSOH[Aisle]<"08" &&(ALLBRANDSOH[Rack]>"126"&&ALLBRANDSOH[Rack]<"149")),"Mez 2nd Floor Section 2 Ecom HW",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 2nd Floor"&& ALLBRANDSOH[Aisle]>"07" &&(ALLBRANDSOH[Rack]>"126"&&ALLBRANDSOH[Rack]<"149")),"Mez 2nd Floor Section 2 Ecom FW",
+			
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor"&& (ALLBRANDSOH[Rack]>"178"&&ALLBRANDSOH[Rack]<"201")),"Mez 4th Floor Section 4",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor"&& (ALLBRANDSOH[Rack]>"154"&&ALLBRANDSOH[Rack]<"177")),"Mez 4th Floor Section 3",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor"&& (ALLBRANDSOH[Rack]>"126"&&ALLBRANDSOH[Rack]<"149")),"Mez 4th Floor Section 2",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 4th Floor"&& (ALLBRANDSOH[Rack]>"100"&&ALLBRANDSOH[Rack]<"125")|| ( ALLBRANDSOH[CombinBin]="1MA4" &&ALLBRANDSOH[Rack]>"800")),"Mez 4th Floor Section 1",
+			
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor"&& (((ALLBRANDSOH[Rack]>"108"&&ALLBRANDSOH[Rack]<"126")&& ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="FALSE")) || (ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor"&& ALLBRANDSOH[Aisle]="99")),"Mez 5th Floor Section 1 Cartons",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor"&& (ALLBRANDSOH[Rack]>"126"&&ALLBRANDSOH[Rack]<"148"))&& ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="FALSE","Mez 5th Floor Section 2 Cartons",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor"&& (ALLBRANDSOH[Rack]>"154"&&ALLBRANDSOH[Rack]<"177")),"Mez 5th Floor Section 3 Cartons",
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor"&& (ALLBRANDSOH[Rack]>"178"&&ALLBRANDSOH[Rack]<"201")),"Mez 5th Floor Section 4 Cartons",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor"&& ((ALLBRANDSOH[Rack]>"109"&&ALLBRANDSOH[Rack]<"125")&& ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="TRUE") || ( ALLBRANDSOH[CombinBin]= "1MA5" && ALLBRANDSOH[Aisle]>"01"&&ALLBRANDSOH[Aisle]<"28" && ALLBRANDSOH[Rack]>"102"&&ALLBRANDSOH[Rack]<"125")),"Mez 5th Floor Section 1 Totes",
+			
+			(ALLBRANDSOH[Secondry Bin Group]="Mez 5th Floor"&& ((ALLBRANDSOH[Rack]>"127"&&ALLBRANDSOH[Rack]<"143") && ALLBRANDSOH[Aisle]="01" && ALLBRANDSOH[Even_CHK]="TRUE") || (ALLBRANDSOH[CombinBin]= "1MA5" &&  ALLBRANDSOH[Aisle]>"01"&&ALLBRANDSOH[Aisle]<"28" &&ALLBRANDSOH[Rack]>"126"&& ALLBRANDSOH[Rack]<"149")),"Mez 5th Floor Section 2 Totes",
+			
+			
+			(ALLBRANDSOH[Main Bin Group] ="KONCI"&& ( ALLBRANDSOH[Level]="01" )),"KONCI G Level",
+			(ALLBRANDSOH[Main Bin Group] ="KONCI"&& ( ALLBRANDSOH[Level]="02" )),"KONCI G+1 Level",
+			(ALLBRANDSOH[Main Bin Group] ="KONCI"&& ( ALLBRANDSOH[Level]="03" )),"KONCI G+2 Level",
+			(ALLBRANDSOH[Main Bin Group] ="KONCI"&& ( ALLBRANDSOH[Level]="04" )),"KONCI G+3 Level",
+			(ALLBRANDSOH[Main Bin Group] ="KONCI"&& ( ALLBRANDSOH[Level]="05" )),"KONCI G+4 Level",
+			(ALLBRANDSOH[Main Bin Group] ="KONCI"&& ( ALLBRANDSOH[Level]="06" )),"KONCI Top Level",
+			(ALLBRANDSOH[Main Bin Group] ="KONCI"&& ( ALLBRANDSOH[BINLEN]<"9")),"Konci Staging",
+			
+			(ALLBRANDSOH[Facility]="TW"),"Transworld",
+			
+			(ALLBRANDSOH[Facility]="INL"),"INL Selective",
+			
+			(ALLBRANDSOH[Facility]="DEAL"),"Deal Ground Pallet Storage",
+			
+			(ALLBRANDSOH[CombinBin] ="TRAL"),"LALS Staging",
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MA0")),"LALS U6 Mez G Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MA1")),"LALS U6 Mez G+1 (First) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MA2")),"LALS U6 Mez G+2 (Second) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MA3")),"LALS U6 Mez G+3 (Third) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MA4")),"LALS U6 Mez G+4 (Fourth) Floor",
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MB0")),"LALS U7 Mez G Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MB1")),"LALS U7 Mez G+1 (First) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MB2")),"LALS U7 Mez G+2 (Second) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MB3")),"LALS U7 Mez G+3 (Third) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MB4")),"LALS U7 Mez G+4 (Fourth) Floor",
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MC0")),"LALS U8 Mez G Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MC1")),"LALS U8 Mez G+1 (First) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MC2")),"LALS U8 Mez G+2 (Second) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MC3")),"LALS U8 Mez G+3 (Third) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MC4")),"LALS U8 Mez G+4 (Fourth) Floor",
+			
+			
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MD0")&& (ALLBRANDSOH[Aisle] <"09")),"LALS U2 G+1 (First) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MD0")&& (ALLBRANDSOH[Aisle] >"08")&& (ALLBRANDSOH[Aisle] <"17")),"LALS U3 G+1 (First) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MD0")&& (ALLBRANDSOH[Aisle] >"16")&& (ALLBRANDSOH[Aisle] <"28")),"LALS U4 G+1 (First) Floor",
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MZ1")),"LALS U2 G+1 (First) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MZ2")),"LALS U3 G+1 (First) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MZ3")),"LALS U4 G+1 (First) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MZ4")),"LALS U5 G+1 (First) Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MZ5")),"LALS U5 G+1 (First) Floor",
+			
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7GA0") && (ALLBRANDSOH[Aisle] ="01") ),"LALS U1 G Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7GA0") && (ALLBRANDSOH[Aisle] ="02") ),"LALS U2 G Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7GA0") && (ALLBRANDSOH[Aisle] ="03") ),"LALS U3 G Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7GA0") && (ALLBRANDSOH[Aisle] ="04") ),"LALS U4 G Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7GA0") && (ALLBRANDSOH[Aisle] ="05") ),"LALS U5 G Floor",
+			(ALLBRANDSOH[Facility]="LALS" && (ALLBRANDSOH[CombinBin] ="7MG5") ),"LALS U5 G Floor",
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC0") && ((ALLBRANDSOH[Rack] ="116")||(ALLBRANDSOH[Rack] ="115")) ),"RL1 Mez G Floor - Overflow Area",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC1") && ((ALLBRANDSOH[Rack] ="116")||(ALLBRANDSOH[Rack] ="115")) ),"RL1 Mez G+1 Floor - Overflow Area",
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC2") && ((ALLBRANDSOH[Rack] ="116")||(ALLBRANDSOH[Rack] ="115")) ),"RL1 Mez G+2 Floor - Overflow Area",
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC0")
+			 && ((ALLBRANDSOH[Aisle] >"01")&& (ALLBRANDSOH[Aisle] <"36")
+			 )),
+			 "RL1 Mez G Floor - Totes Storage",
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC0")
+			 && ((ALLBRANDSOH[Aisle] ="01")
+			 && ((ALLBRANDSOH[Rack] ="104")||(ALLBRANDSOH[Rack] ="106")||(ALLBRANDSOH[Rack] ="108")||(ALLBRANDSOH[Rack] ="110")||(ALLBRANDSOH[Rack] ="112")||(ALLBRANDSOH[Rack] ="114")) )),
+			 "RL1 Mez G Floor - Totes Storage",
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC0")
+			 && (ALLBRANDSOH[Aisle] ="36") 
+			 && ((ALLBRANDSOH[Rack] ="104")||(ALLBRANDSOH[Rack] ="106")||(ALLBRANDSOH[Rack] ="108")||(ALLBRANDSOH[Rack] ="110")||(ALLBRANDSOH[Rack] ="112")||(ALLBRANDSOH[Rack] ="114")||(ALLBRANDSOH[Rack] ="103") )),
+			 "RL1 Mez G Floor - Totes Storage",
+			
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC1")
+			 && ((ALLBRANDSOH[Aisle] >"01")&& (ALLBRANDSOH[Aisle] <"36")
+			 )),
+			 "RL1 Mez G+1 Floor - Totes Storage",
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC1")
+			 && ((ALLBRANDSOH[Aisle] ="01")
+			 && ((ALLBRANDSOH[Rack] ="104")||(ALLBRANDSOH[Rack] ="106")||(ALLBRANDSOH[Rack] ="108")||(ALLBRANDSOH[Rack] ="110")||(ALLBRANDSOH[Rack] ="112")||(ALLBRANDSOH[Rack] ="114")) )),
+			 "RL1 Mez G+1 Floor - Totes Storage",
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC1")
+			 && (ALLBRANDSOH[Aisle] ="36") 
+			 && ((ALLBRANDSOH[Rack] ="104")||(ALLBRANDSOH[Rack] ="106")||(ALLBRANDSOH[Rack] ="108")||(ALLBRANDSOH[Rack] ="110")||(ALLBRANDSOH[Rack] ="112")||(ALLBRANDSOH[Rack] ="114")||(ALLBRANDSOH[Rack] ="103") )),
+			 "RL1 Mez G+1 Floor - Totes Storage",
+			
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC2")
+			 && ((ALLBRANDSOH[Aisle] >"01")&& (ALLBRANDSOH[Aisle] <"36")
+			 )),
+			 "RL1 Mez G+2 Floor - Totes Storage",
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC2")
+			 && ((ALLBRANDSOH[Aisle] ="01")
+			 && ((ALLBRANDSOH[Rack] ="104")||(ALLBRANDSOH[Rack] ="106")||(ALLBRANDSOH[Rack] ="108")||(ALLBRANDSOH[Rack] ="110")||(ALLBRANDSOH[Rack] ="112")||(ALLBRANDSOH[Rack] ="114")) )),
+			 "RL1 Mez G+2 Floor - Totes Storage",
+			
+			(ALLBRANDSOH[Facility]="RLN" && (ALLBRANDSOH[CombinBin] ="2MC2")
+			 && (ALLBRANDSOH[Aisle] ="36") 
+			 && ((ALLBRANDSOH[Rack] ="104")||(ALLBRANDSOH[Rack] ="106")||(ALLBRANDSOH[Rack] ="108")||(ALLBRANDSOH[Rack] ="110")||(ALLBRANDSOH[Rack] ="112")||(ALLBRANDSOH[Rack] ="114")||(ALLBRANDSOH[Rack] ="103") )),
+			 "RL1 Mez G+2 Floor - Totes Storage",
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			(ALLBRANDSOH[Facility] = "BADAMI" && (ALLBRANDSOH[Secondry Bin Group] = "VNA Phase 01" && (ALLBRANDSOH[Level] = "0"))), "P1 Ground Level",
+			(ALLBRANDSOH[Facility] = "BADAMI" && (ALLBRANDSOH[Secondry Bin Group] = "VNA Phase 02" && (ALLBRANDSOH[Level] = "0"))), "P2 Ground Level",
+			(ALLBRANDSOH[Facility] = "BADAMI") && (ALLBRANDSOH[Secondry Bin Group] = "VNA Phase 01") && (ALLBRANDSOH[Aisle] >"69") && (ALLBRANDSOH[Level] > "0") && (ALLBRANDSOH[Level] < "6" ) || (ALLBRANDSOH[Facility] = "BADAMI") && (ALLBRANDSOH[Secondry Bin Group] = "VNA Phase 01") && (ALLBRANDSOH[Aisle] <"70") && (ALLBRANDSOH[Level] > "0") && (ALLBRANDSOH[Level] < "7" ) , "P1 G+1 to G+6 Levels",
+			(ALLBRANDSOH[Facility] = "BADAMI") && (ALLBRANDSOH[Secondry Bin Group] = "VNA Phase 02") && (ALLBRANDSOH[Aisle] >"39") && (ALLBRANDSOH[Level] > "0") && (ALLBRANDSOH[Level] < "6" ) || (ALLBRANDSOH[Facility] = "BADAMI") && (ALLBRANDSOH[Secondry Bin Group] = "VNA Phase 02") && (ALLBRANDSOH[Aisle] <"40") && (ALLBRANDSOH[Level] > "0") && (ALLBRANDSOH[Level] < "7" ) , "P2 G+1 to G+6 Levels",
+			(ALLBRANDSOH[Facility] = "BADAMI") && (ALLBRANDSOH[Secondry Bin Group] = "VNA Phase 02") && (ALLBRANDSOH[Aisle] >"39") && (ALLBRANDSOH[Level] = "6")  || (ALLBRANDSOH[Facility] = "BADAMI") && (ALLBRANDSOH[Secondry Bin Group] = "VNA Phase 02") && (ALLBRANDSOH[Aisle] <"40") &&  (ALLBRANDSOH[Level] = "7" ) , "P2 Top Level",
+			(ALLBRANDSOH[Facility] = "BADAMI") && (ALLBRANDSOH[Secondry Bin Group] = "VNA Phase 01") && (ALLBRANDSOH[Aisle] >"69") && (ALLBRANDSOH[Level] = "6" ) || (ALLBRANDSOH[Facility] = "BADAMI") && (ALLBRANDSOH[Secondry Bin Group] = "VNA Phase 01") && (ALLBRANDSOH[Aisle] <"70") && (ALLBRANDSOH[Level] = "7" ) , "P1 Top Level",
+			
+			
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7ZA0")), "ATS HV Storage",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7WA1")), "ATS Wave Storage",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7DMG")), "ATS DMG Storage",
+			
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7MA0")), "ATS MEZ 01 - G Floor",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7MA1")), "ATS MEZ 01 - G+1 Floor",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7MA2")), "ATS MEZ 01 - G+2 Floor",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7MA3")), "ATS MEZ 01 - G+3 Floor",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7MA4")), "ATS MEZ 01 - G+4 Floor",
+			
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7MB0")), "ATS MEZ 02 - G Floor",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7MB1")), "ATS MEZ 02 - G+1 Floor",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7MB2")), "ATS MEZ 02 - G+2 Floor",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7MB3")), "ATS MEZ 02 - G+3 Floor",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7MB4")), "ATS MEZ 02 - G+4 Floor",
+			
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7SA0")), "ATS Selective 01",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7SB0")), "ATS Selective 02",
+			(ALLBRANDSOH[Facility]="ATS" && (ALLBRANDSOH[CombinBin]="7GA0")), "ATS Block Storage",
+			
+			
+			
+			((ALLBRANDSOH[Secondry Bin Group]="Concreet Mez 1 (Inbound Side)") && (ALLBRANDSOH[custom]="6" || ALLBRANDSOH[custom]="9") && (ALLBRANDSOH[CombinBin]=Blank())),"Concreet Mez 1 (Inbound Side, 1m width Racks)",
+			((ALLBRANDSOH[Secondry Bin Group]="Concreet Mez 1 (Inbound Side)") && (ALLBRANDSOH[CombinBin] ="1MZ0")),"Concreet Mez 1 (Inbound Side, 2.7m width Racks)",
+			((ALLBRANDSOH[BIN_NAME] ="BOXCO001")),"BOXCO WH",
+			((ALLBRANDSOH[BIN_NAME] ="RPLDRP01")),"RLN DROP BIN FOR REPLEN",
+			((ALLBRANDSOH[Secondry Bin Group]="Concreet Mez 1 (Inbound Side)") &&(ALLBRANDSOH[custom]<>"6" || ALLBRANDSOH[custom]<>"9")&&(ALLBRANDSOH[CombinBin]=Blank())),"Concreet Mez 1 (Inbound Side, 1.8m width Racks)",ALLBRANDSOH[Secondry Bin Group])
+			```
+		lineageTag: 22edf1b6-d7eb-488e-b13e-ccc19d560a87
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target.1 Piece In Bay (Totes)'
+		dataType: double
+		lineageTag: d8f38c2c-3964-4879-9c08-039e58ad610b
+		summarizeBy: sum
+		sourceColumn: Target.1 Piece In Bay (Totes)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Target.1 Piece in Bay(CTN)'
+		dataType: double
+		lineageTag: ec772ff0-dda7-4cf5-b8c6-7948cf095607
+		summarizeBy: sum
+		sourceColumn: Target.1 Piece in Bay(CTN)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Calculated Bay'
+		dataType: string
+		lineageTag: 66ba5c4c-42a1-4eb5-985b-ed25bd50d653
+		summarizeBy: none
+		sourceColumn: Calculated Bay
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combine = CONCATENATE(ALLBRANDSOH[Facility],ALLBRANDSOH[Section Group])
+		lineageTag: 1782ecdf-8439-49d5-a1ed-96b8465195e8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column FACILITY_1 = (ALLBRANDSOH[Facility])
+		lineageTag: aebf6068-bcd5-4a02-8883-66cbaf7e00a1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bins
+		dataType: string
+		lineageTag: adaf3586-854c-4716-8999-0241d3b2b0db
+		summarizeBy: none
+		sourceColumn: Bins
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combination1 = CONCATENATE(ALLBRANDSOH[Business_Unit],ALLBRANDSOH[Combine])
+		lineageTag: 821d53fc-c0af-41d8-8893-1a1e08aca9e8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column dedicated = ```
+			lookupvalue('Dedicated Capacity'[Dedicated Bay/Bin],'Dedicated Capacity'[Combination],ALLBRANDSOH[Combination1]) 
+			```
+		formatString: 0
+		lineageTag: 95a07514-e266-47f7-837a-7e44508a2fc5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column WAREHOUSE_CODE
+		dataType: int64
+		formatString: 0
+		lineageTag: b51aa1ff-9c1e-4993-a538-723d74be8b0c
+		summarizeBy: sum
+		sourceColumn: WAREHOUSE_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DKN_PLT_CNT = if(ALLBRANDSOH[CLIENT]="DKN" && (ALLBRANDSOH[Section Group]="Staging"||ALLBRANDSOH[Section Group]="Open Area") && left(ALLBRANDSOH[PALLET_BARCODE],1)="V",[PALLET_BARCODE],blank())
+		lineageTag: 3e7271dc-0626-4987-9516-6f5498590d08
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column UOM = IF((LOOKUPVALUE('CAPACITY MASTER'[UOM],'CAPACITY MASTER'[Section Group],ALLBRANDSOH[Section Group]))=BLANK(),"not defined",(LOOKUPVALUE('CAPACITY MASTER'[UOM],'CAPACITY MASTER'[Section Group],ALLBRANDSOH[Section Group])))
+		lineageTag: 12dd1860-d5a8-4afb-93dd-e753613675ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rack_Evn_Chk
+		dataType: int64
+		formatString: 0
+		lineageTag: a62d3289-19f3-4901-a28b-247d116528b4
+		summarizeBy: sum
+		sourceColumn: Rack_Evn_Chk
+
+		annotation SummarizationSetBy = Automatic
+
+	column Even_CHK = ISEVEN(ALLBRANDSOH[Rack_Evn_Chk])
+		dataType: string
+		lineageTag: 645b873d-c745-4e19-b3dd-8cb13e51bc3f
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Occupied Pallet' = switch(true(),(ALLBRANDSOH[CLIENT]="KRG-M"|| (ALLBRANDSOH[CLIENT]="DKN" && (ALLBRANDSOH[Section Group]="Open Area" ||ALLBRANDSOH[Section Group]="Staging"))),blank(),(ALLBRANDSOH[Main Bin Group]="DWC - Multitier"||ALLBRANDSOH[Section Group]="Selective Ground Storage"||ALLBRANDSOH[Section Group]="DWC VNA-3 Carton Storage(PF)"||ALLBRANDSOH[Section Group]="DWC VNA-3 PALLET STORAGE(3.75m)"),ALLBRANDSOH[Occupied Bays],(ALLBRANDSOH[Main Bin Group]="DWC - VNA 1" || ALLBRANDSOH[Main Bin Group]="DWC - VNA 3"||ALLBRANDSOH[Main Bin Group]="DWC - Selective Aisle"||ALLBRANDSOH[Section Group]="Concreet Mez 1 (Inbound Side, 1m width Racks)"||ALLBRANDSOH[Section Group]="Concreet Mez 1 (Inbound Side, 1.8m width Racks)"),ALLBRANDSOH[BIN_NAME],( ALLBRANDSOH[Section Group]="Staging"),ALLBRANDSOH[CARTON_BARCODE],ALLBRANDSOH[PALLET_BARCODE])
+		lineageTag: d8c99870-9064-4029-ae27-853ee3e58bc5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMBINSOH =
+			IF(ALLBRANDSOH[CLIENT] = "KRG","KRG KRG  ",
+			IF(ALLBRANDSOH[CUSTOMER_NAME] = "ABM" || ALLBRANDSOH[CUSTOMER_NAME] = "SDQ",
+			COMBINEVALUES(" ",ALLBRANDSOH[CUSTOMER_NAME],ALLBRANDSOH[Business_Unit],"",""),
+			COMBINEVALUES(" ",ALLBRANDSOH[CUSTOMER_NAME],ALLBRANDSOH[Business_Unit],ALLBRANDSOH[BRAND],ALLBRANDSOH[DIVISION]) ))
+		lineageTag: d308c271-a60a-4d78-bdfa-fba5233be988
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerListPCs/Ctn = LOOKUPVALUE('Customer List'[Pcs per Ctn],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+		formatString: 0
+		lineageTag: 910b4a55-b27e-40cd-b322-cfda6a6285f5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ST TYpe' = LOOKUPVALUE('CAPACITY MASTER'[Items.StoringType],'CAPACITY MASTER'[Section Group],ALLBRANDSOH[Section Group])
+		lineageTag: 68b60675-186a-48a1-ad54-5a6ffe3c05fd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STTYPE UNIT CBM' =
+			
+			if(ALLBRANDSOH[ST TYpe]="PFTOL5",LOOKUPVALUE('Customer List'[PFTOL5],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+			,if(ALLBRANDSOH[ST TYpe]="PFCTL2",LOOKUPVALUE('Customer List'[PFCTL2],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+			,if(ALLBRANDSOH[ST TYpe]="PFTOL3",LOOKUPVALUE('Customer List'[PFTOL3],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+			,if(ALLBRANDSOH[ST TYpe]="PFCTL5",LOOKUPVALUE('Customer List'[PFCTL5],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+			,if(ALLBRANDSOH[ST TYpe]="RCCTL1",LOOKUPVALUE('Customer List'[RCCTL1],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+			,if(ALLBRANDSOH[ST TYpe]="RCCTL2",LOOKUPVALUE('Customer List'[RCCTL2],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+			,if(ALLBRANDSOH[ST TYpe]="RCCTL3",LOOKUPVALUE('Customer List'[RCCTL3],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+			,if(ALLBRANDSOH[ST TYpe]="PFCTL6",LOOKUPVALUE('Customer List'[PFCTL6],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+			,if(ALLBRANDSOH[ST TYpe]="PFCTL52.5W",LOOKUPVALUE('Customer List'[PFCTL52.5W],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+			,if(ALLBRANDSOH[ST TYpe]="PFCTL56.5W",LOOKUPVALUE('Customer List'[PFCTL62.5W],'Customer List'[Combine],ALLBRANDSOH[COMBINSOH])
+			,if(ALLBRANDSOH[ST TYpe]="KNC",0.0144876207935564
+			,if(ALLBRANDSOH[ST TYpe]="TW",0.0124209342236645
+			,if(ALLBRANDSOH[ST TYpe]="BDM",0.0153516819571865
+			,if(ALLBRANDSOH[ST TYpe]="INL",0.0128556764813409
+			)
+			)
+			)
+			)))))))))))
+		lineageTag: 9cc13377-d409-4b5f-95fb-c95c828e4ed2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SToring Type CBM' = ALLBRANDSOH[SELLABLE_QTY]*ALLBRANDSOH[STTYPE UNIT CBM]
+		formatString: #,0.00000
+		lineageTag: 334f835d-5c08-4dad-bd51-b9cefd5571c7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Wave Bin'
+		dataType: string
+		lineageTag: 2702cfb9-1b8f-430b-9945-93eae6930b64
+		summarizeBy: none
+		sourceColumn: Wave Bin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = ALLBRANDSOH[RECEIVED_DATE].[Month]
+		lineageTag: ad2dcb01-96b4-44e5-9a8b-b81a6ce33a7d
+		summarizeBy: none
+		sortByColumn: 'Month Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column RECEIVED_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f002b1d1-def8-4a7d-ad0b-f31df340cdd5
+		summarizeBy: none
+		sourceColumn: RECEIVED_DATE
+
+		variation Variation
+			isDefault
+			relationship: 32268d9c-9d62-44d2-89b7-de24840a380d
+			defaultHierarchy: LocalDateTable_9fd89744-c277-4b8a-bd52-6db4e9dfd927.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year = ALLBRANDSOH[RECEIVED_DATE].[Year]
+		formatString: 0
+		lineageTag: 1a741f28-ad5e-4bdd-85a3-5117313a88b9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Sort' = ALLBRANDSOH[RECEIVED_DATE].[MonthNo]
+		formatString: 0
+		lineageTag: 4813d9e0-8f30-4d91-a08e-b3b89ab3c3df
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ageing Days' = DATEDIFF('ALLBRANDSOH'[RECEIVED_DATE], TODAY(), DAY)
+		formatString: 0
+		lineageTag: d1583b1a-ad07-4468-9c34-29c4f3cc3cc9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton/Pallet Group' = ```
+			
+			    lookupvalue('Carton/Pallet Group'[Carton Grp],'Carton/Pallet Group'[Combine],combinevalues(not(blank()),ALLBRANDSOH[BRAND],ALLBRANDSOH[Business_Unit],ALLBRANDSOH[PALLET_BARCODE]))
+			```
+		lineageTag: fcd70318-dac4-45b3-915d-c26e4122fb9a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton/BIN Group' = ```
+			
+			    lookupvalue('Carton/BIN Group'[Carton Grp],'Carton/BIN Group'[Combine],combinevalues(not(blank()),ALLBRANDSOH[BRAND],ALLBRANDSOH[Business_Unit],ALLBRANDSOH[BIN_NAME]))
+			```
+		lineageTag: 6d8bdbd3-7a0f-465d-b8f8-e01d51fd844b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'piece cbm' = LOOKUPVALUE('DynCust Log'[AVG PC CBM],'DynCust Log'[COMBINDYCP],ALLBRANDSOH[COMBINSOH])
+		formatString: #,0.0000
+		lineageTag: d3d61324-439a-46e6-bca5-300d320fdfbc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CombineSec = COMBINEVALUES(" ",ALLBRANDSOH[COMBINSOH],ALLBRANDSOH[Section Group])
+		lineageTag: a7117892-fc55-4fcd-98d1-841c20e62ff6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'StoringType PC/Bin' = LOOKUPVALUE('Table'[ST Type],'Table'[Combine],ALLBRANDSOH[CombineSec])
+		formatString: 0
+		lineageTag: 0ae81e6a-1a7c-44ee-93d1-f8c0a93b4e3f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton Qty Type for BFL&PME' = lookupvalue(SOH[Carton Qty for BFL & PME],SOH[Combine1],combinevalues(not(blank()),ALLBRANDSOH[CLIENT],ALLBRANDSOH[Business_Unit],ALLBRANDSOH[CARTON_BARCODE]))
+		lineageTag: 85656e70-1942-4582-a567-ec925f049d19
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Name of BIN for BFL&PME(Consoli.)' = ```
+			LEFT('ALLBRANDSOH'[BIN_NAME], 5)
+			
+			```
+		lineageTag: 53ea4241-9744-4de2-a54b-c87ecc4fa989
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code of BIN for BFL&PME(Consoli.)' = ```
+			RIGHT('ALLBRANDSOH'[BIN_NAME], 4)
+			
+			```
+		lineageTag: 29712070-e32a-4938-aa56-2a90b94fd8a9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BFL-SKT Consolidation Section Group' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ALLBRANDSOH[Facility] = "ATS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"17SA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103"}, "ATS GROUND",
+			    ALLBRANDSOH[Facility] = "ATS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"17SB0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103"}, "ATS GROUND",
+			    ALLBRANDSOH[Facility] = "ATS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"17MA4") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0201", "0301","0401"}, "ATS MEZZ",
+			    ALLBRANDSOH[Facility] = "ATS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "17MB4") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0201", "0301","0401"}, "ATS MEZZ",
+			    ALLBRANDSOH[Facility] = "ATS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "17SA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0201", "0202", "0203","0301","0302","0303","0401","0402","0403","0501","0502","0503","0601","0602","0603","0701","0702","0703"}, "ATS UPPER",
+			    ALLBRANDSOH[Facility] = "BADAMI" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)], "1A1A") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0100", "0200", "0300", "0400", "0500", "0600", "0700", "0800", "0900",  "1000", "1100", "1200", "1300", "1400", "1500", "1600", "1700", "1800",  "1900", "2000", "2100", "2200", "2300", "2400", "2500", "2600", "2700",  "2800", "2900", "3000", "3100"}, "BDM GROUND",
+			    ALLBRANDSOH[Facility] = "BADAMI" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "1A1A") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103", "0104", "0105", "0106", "0107",  "0201", "0202", "0203", "0204", "0205", "0206", "0207",  "0301", "0302", "0303", "0304", "0305", "0306", "0307",  "0401", "0402", "0403", "0404", "0405", "0406", "0407",  "0501", "0502", "0503", "0504", "0505", "0506", "0507", "0601", "0602", "0603", "0604", "0605", "0606", "0607",  "0701", "0702", "0703", "0704", "0705", "0706", "0707", "0801", "0802", "0803", "0804", "0805", "0806", "0807",  "0901", "0902", "0903", "0904", "0905", "0906", "0907",  "1001", "1002", "1003", "1004", "1005", "1006", "1007",  "1101", "1102", "1103", "1104", "1105", "1106", "1107",  "1201", "1202", "1203", "1204", "1205", "1206", "1207",  "1301", "1302", "1303", "1304", "1305", "1306", "1307",  "1401", "1402", "1403", "1404", "1405", "1406", "1407",  "1501", "1502", "1503", "1504", "1505", "1506", "1507",  "1601", "1602", "1603", "1604", "1605", "1606", "1607",  "1701", "1702", "1703", "1704", "1705", "1706", "1707",  "1801", "1802", "1803", "1804", "1805", "1806", "1807",  "1901", "1902", "1903", "1904", "1905", "1906", "1907",  "2001", "2002", "2003", "2004", "2005", "2006", "2007",  "2101", "2102", "2103", "2104", "2105", "2106", "2107",  "2201", "2202", "2203", "2204", "2205", "2206", "2207",  "2301", "2302", "2303", "2304", "2305", "2306", "2307",  "2401", "2402", "2403", "2404", "2405", "2406", "2407",  "2501", "2502", "2503", "2504", "2505", "2506", "2507", "2601", "2602", "2603", "2604", "2605", "2606", "2607",  "2701", "2702", "2703", "2704", "2705", "2706", "2707", "2801", "2802", "2803", "2804", "2805", "2806", "2807",  "2901", "2902", "2903", "2904", "2905", "2906", "2907",  "3001", "3002", "3003", "3004", "3005", "3006", "3007",  "3101", "3102", "3103", "3104", "3105", "3106", "3107"}, 
+			    "BDM UPPER",
+			    ALLBRANDSOH[Facility] = "DWC" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"1VC0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0102", "0202", "0302","0501", "0502", "0503"}, "DWC GROUND",
+			    ALLBRANDSOH[Facility] = "DWC" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"1MB4") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0105", "0205", "0305","0405", "0505", "0605"}, "DWC MEZZ",
+			    ALLBRANDSOH[Facility] = "DWC" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"1MB5") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0105", "0205", "0305","0405", "0505", "0605"}, "DWC MEZZ",
+			    ALLBRANDSOH[Facility] = "DWC" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "1VC0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0601", "0602", "0603",  "1101", "1102", "1103",  "1601", "1602", "1603",  "2101", "2102", "2103",  "2601", "2602", "2603",  "3101", "3102", "3103",  "3601", "3602", "3603"}, "DWC UPPER",
+			    ALLBRANDSOH[Facility] = "INL" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"18SA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103","0104", "02D1", "10C1","17C1"}, "INL GROUND",
+			    ALLBRANDSOH[Facility] = "INL" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "R2202") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103","0104", "02D1", "10C1","17C1"}, "INL GROUND",
+			    ALLBRANDSOH[Facility] = "INL" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"R4517") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103","0104", "02D1", "10C1","17C1"}, "INL GROUND",
+			    ALLBRANDSOH[Facility] = "INL" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"R5110") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103","0104", "02D1", "10C1","17C1"}, "INL GROUND",
+			    ALLBRANDSOH[Facility] = "INL" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "18SA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0201", "0202", "0301","0302", "0401", "0402","0501","0502","0601","0602"}, "INL UPPER",
+			    ALLBRANDSOH[Facility] = "KONCI" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"6VB0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101","0102","0103","0201", "0202", "0203"}, "KNC GROUND",
+			    ALLBRANDSOH[Facility] = "KONCI" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"6VB0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0301","0302","0303","0401", "0402", "0403","0501","0502","0503","0601", "0602", "0603"}, "KNC UPPER",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2SA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103", "0104", "0105", "0106", "0107", "0108",  "0201", "0202", "0203", "0204", "0205", "0206", "0207", "0208"}, "RL-1 SELECTIVE GROUND",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2SA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0301", "0302", "0303", "0401", "0402", "0403", "0501", "0502", "0503"}, "RL-1 SELECTIVE UPPER",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "2SB0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103"}, "RL-2 SELECTIVE GROUND",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2SB0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0201", "0202", "0203", "0301", "0302", "0303"}, "RL-2 SELECTIVE UPPER",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MC0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0105","0205","0305","0405","0505"}, "RL-1 MEZZ GROUND",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MC1") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0105","0205","0305","0405","0505"}, "RL-1 MEZZ G+1",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "2MC2") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0105","0205","0305","0405","0505"}, "RL-1 MEZZ G+2",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101","0201","0301","0401","0501"}, "RL-2 MEZZ GROUND",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MA1") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101","0201","0205","0301","0305","0401","0501"}, "RL-2 MEZZ G+1",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MA2") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101","0201","0205","0301","0305","0401","0501"}, "RL-2 MEZZ G+2",BLANK() 
+			)
+			
+			```
+		lineageTag: ff3ce537-e3b4-4d74-b15d-5b6c9ef9610e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BFL-Non SKT Consolidation Section Group' =
+			
+			SWITCH(
+			    TRUE(),
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7GA0"), "LALS GROUND",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MA0"), "7MA G MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MA1"), "7MA G+1 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MA2"), "7MA G+2 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MA3"), "7MA G+3 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MB0"), "7MB G MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MB1"), "7MB G+1 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MB2"), "7MB G+2 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MB3"), "7MB G+3 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MC0"), "7MC G MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MC1"), "7MC G+1 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MC2"), "7MC G+2 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MC3"), "7MC G+3 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MD0"), "7MD0 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MZ2"), "7MZ2 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MZ3"), "7MZ3 MEZZ",
+			    ALLBRANDSOH[Facility] = "LALS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"7MZ5"), "7MZ5 MEZZ",
+			    ALLBRANDSOH[Facility] = "ATS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"17SA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103"}, "ATS GROUND",
+			    ALLBRANDSOH[Facility] = "ATS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"17SB0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103"}, "ATS GROUND",
+			    ALLBRANDSOH[Facility] = "ATS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"17MA4") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0201", "0301","0401"}, "ATS MEZZ",
+			    ALLBRANDSOH[Facility] = "ATS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "17MB4") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0201", "0301","0401"}, "ATS MEZZ",
+			    ALLBRANDSOH[Facility] = "ATS" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "17SA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0201", "0202", "0203","0301","0302","0303","0401","0402","0403","0501","0502","0503","0601","0602","0603","0701","0702","0703"}, "ATS UPPER",
+			    ALLBRANDSOH[Facility] = "KONCI" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"6VB0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101","0102","0103","0201", "0202", "0203"}, "KNC GROUND",
+			    ALLBRANDSOH[Facility] = "KONCI" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"6VB0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0301","0302","0303","0401", "0402", "0403","0501","0502","0503","0601", "0602", "0603"}, "KNC UPPER",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2SA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103", "0104", "0105", "0106", "0107", "0108",  "0201", "0202", "0203", "0204", "0205", "0206", "0207", "0208"}, "RL-1 SELECTIVE GROUND",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2SA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0301", "0302", "0303", "0401", "0402", "0403", "0501", "0502", "0503"}, "RL-1 SELECTIVE UPPER",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "2SB0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101", "0102", "0103"}, "RL-2 SELECTIVE GROUND",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2SB0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0201", "0202", "0203", "0301", "0302", "0303"}, "RL-2 SELECTIVE UPPER",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MC0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0105","0205","0305","0405","0505"}, "RL-1 MEZZ GROUND",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MC1") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0105","0205","0305","0405","0505"}, "RL-1 MEZZ G+1",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] , "2MC2") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0105","0205","0305","0405","0505"}, "RL-1 MEZZ G+2",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MA0") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101","0201","0301","0401","0501"}, "RL-2 MEZZ GROUND",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MA1") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101","0201","0205","0301","0305","0401","0501"}, "RL-2 MEZZ G+1",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MA2") &&
+			    ALLBRANDSOH[Code of BIN for BFL&PME(Consoli.)] IN {"0101","0201","0205","0301","0305","0401","0501"}, "RL-2 MEZZ G+2",
+			    BLANK())
+		lineageTag: 0366cb07-8af3-47f4-ace0-363500f781a0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SKU Count Lookup(SOH)' = LOOKUPVALUE(SOH[SKU Count], SOH[Combine1], COMBINEVALUES(NOT(BLANK()),ALLBRANDSOH[CLIENT],ALLBRANDSOH[Business_Unit],ALLBRANDSOH[CARTON_BARCODE]))
+		lineageTag: 926dcd51-f9b2-43d7-a636-b70321faea60
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PME Consolidation Section Group' =
+			
+			SWITCH(
+			    TRUE(),
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MA0"), "2MA G Floor",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MA1"), "2MA G+1 Floor",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MA2"), "2MA G+2 Floor",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MB0"), "2MB G Floor",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MB1"), "2MB G+1 Floor",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2MB2"), "2MB G+2 Floor",
+			    ALLBRANDSOH[Facility] = "RLN" &&
+			    CONTAINSSTRING(ALLBRANDSOH[Name of BIN for BFL&PME(Consoli.)] ,"2SB0"), "2SB Selective",
+			    BLANK())
+		lineageTag: 2e8a94d7-d3e2-4100-b83c-050ff81f7dbd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DynCap Business_Unit' = LOOKUPVALUE('DYN CAP'[Business_Unit],'DYN CAP'[Combine Dyn Cap SOH],ALLBRANDSOH[Combine Dyn Cap])
+		lineageTag: f7c6ab24-680e-49d7-af96-fee365402ad5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Combine Dyn Cap' = COMBINEVALUES(" ",ALLBRANDSOH[Facility],ALLBRANDSOH[Section Group],ALLBRANDSOH[Business_Unit])
+		lineageTag: 344039e1-8979-402c-9be2-21801cab45d8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Combine Facility_BU' = COMBINEVALUES(" ",ALLBRANDSOH[Facility],ALLBRANDSOH[Section Group],ALLBRANDSOH[Business_Unit])
+		lineageTag: 61989ab8-bbf0-4344-92b9-f21d8710e798
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Split_CBM V2' = LOOKUPVALUE('Table 2'[Split_CBM],'Table 2'[Combine SOH],ALLBRANDSOH[Combine Facility_BU])
+		lineageTag: 6d9266c1-0009-4f85-b000-5fb0d4e15d90
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BFL-SKT Consolidation Location Group' = ```
+			
+			VAR SectionGroup = 'ALLBRANDSOH'[BFL-SKT Consolidation Section Group]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    SectionGroup IN {"ATS GROUND","BDM GROUND","DWC GROUND","INL GROUND","KNC GROUND","RL-1 SELECTIVE GROUND","RL-2 SELECTIVE GROUND"}, "GROUND",
+			    SectionGroup IN {"ATS MEZZ","DWC MEZZ","RL-1 MEZZ GROUND","RL-1 MEZZ G+1","RL-1 MEZZ G+2","RL-2 MEZZ GROUND","RL-2 MEZZ G+1","RL-2 MEZZ G+2"}, "MEZZ",
+			    SectionGroup IN {"ATS UPPER","BDM UPPER","DWC UPPER","INL UPPER","KNC UPPER","RL-1 SELECTIVE UPPER","RL-2 SELECTIVE UPPER"}, "UPPER",
+			    "Other"
+			)
+			
+			```
+		lineageTag: 7efae54e-73a8-4aaa-b339-be98f4ebffe3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BFL-Non SKT Consolidation Location Group' = ```
+			
+			VAR SectionGroup = 'ALLBRANDSOH'[BFL-Non SKT Consolidation Section Group]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    SectionGroup IN {"7MA G MEZZ","7MA G+1 MEZZ","7MA G+2 MEZZ","7MA G+3 MEZZ"}, "7MA",
+			    SectionGroup IN {"7MB G MEZZ","7MB G+1 MEZZ","7MB G+2 MEZZ","7MB G+3 MEZZ"}, "7MB",
+			    SectionGroup IN {"7MC G MEZZ","7MC G+1 MEZZ","7MC G+2 MEZZ","7MC G+3 MEZZ"}, "7MC",
+			    SectionGroup IN {"7MD0 MEZZ"}, "7MD",
+			    SectionGroup IN {"7MZ2 MEZZ","7MZ3 MEZZ","7MZ5 MEZZ"}, "7MZ",
+			    SectionGroup IN {"LALS GROUND","ATS GROUND","KNC GROUND","RL-1 SELECTIVE GROUND","RL-2 SELECTIVE GROUND"}, "GROUND",
+			    SectionGroup IN {"ATS MEZZ","RL-1 MEZZ GROUND","RL-1 MEZZ G+1","RL-1 MEZZ G+2","RL-2 MEZZ GROUND","RL-2 MEZZ G+1","RL-2 MEZZ G+2"}, "MEZZ",
+			    SectionGroup IN {"ATS UPPER","KNC UPPER","RL-1 SELECTIVE UPPER","RL-2 SELECTIVE UPPER"}, "UPPER",
+			    "Other"
+			)
+			
+			```
+		lineageTag: c9e907d7-ecb6-4837-9dba-3ed6ac275f4c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BRAND for MG view' = ```
+			
+			IF(ALLBRANDSOH[CLIENT] = "KRG","KRG",
+			IF( 
+			    ALLBRANDSOH[BRAND] = BLANK(),ALLBRANDSOH[Business_Unit],
+			    IF(
+			        ALLBRANDSOH[BRAND] = "NEW BRAND","NON-SKT POS",
+			        ALLBRANDSOH[BRAND])
+			    )
+			)
+			```
+		lineageTag: 2ffcbed3-0f95-4782-b3cd-6827a997cf3e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Merge DEDI CAP' = ```
+			
+			IF(ALLBRANDSOH[CLIENT] = "RLC",
+			'ALLBRANDSOH'[Facility] & " - " & 
+			ALLBRANDSOH[Dedi_Cap Business_Unit]  & " - " & 
+			ALLBRANDSOH[Dedi_Cap Business_Unit]  & " - " & 
+			ALLBRANDSOH[Dedi_Cap Business_Unit],
+			IF(
+			    (ALLBRANDSOH[Facility] = "DWC" && ALLBRANDSOH[BRAND for MG view] = "KRG"),
+			    'ALLBRANDSOH'[Facility] & " - " & 
+			    "KRG" & " - " &
+			    ALLBRANDSOH[BRAND for MG view] & " - " ,
+			IF(
+			    (ALLBRANDSOH[Facility] = "ATS" && ALLBRANDSOH[Business_Unit] = "ABM") ||
+			    (ALLBRANDSOH[Facility] = "LALs" && ALLBRANDSOH[Business_Unit] = "DKN") ||
+			    (ALLBRANDSOH[Facility] = "DWC" && (ALLBRANDSOH[Business_Unit] = "PRN" || ALLBRANDSOH[Business_Unit] = "SDQ")) ||
+			    ALLBRANDSOH[Business_Unit] = "SVD-E",
+			    'ALLBRANDSOH'[Facility] & " - " & 
+			    'ALLBRANDSOH'[Business_Unit] & " - " &
+			    ALLBRANDSOH[Business_Unit] & " - " ,
+			
+			'ALLBRANDSOH'[Facility] & " - " & 
+			'ALLBRANDSOH'[Business_Unit] & " - " & 
+			'ALLBRANDSOH'[BRAND for MG view] & " - " & 
+			'ALLBRANDSOH'[SKT-RLN Divisions]
+			)))
+			```
+		lineageTag: 9c3c3442-d132-4424-80f1-8228ee33888f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SKT-RLN Divisions' =
+			
+			IF(
+			    ALLBRANDSOH[BRAND for MG view] = "NON-SKT POS" && ALLBRANDSOH[DIVISION] = "ACCESSORIES",
+			    "MERCHANDISING",
+			    IF(
+			        AND(
+			        'ALLBRANDSOH'[CUSTOMER_NAME] = "BRANDFOLIO",
+			        NOT(ALLBRANDSOH[DIVISION] IN {"FOOTWEAR","MERCHANDISING","SHP-SOCKS"})
+			        ),
+			    "Others",
+			    'ALLBRANDSOH'[DIVISION]
+			))
+		lineageTag: 0b4bf727-29e2-468c-a167-d0d376508e34
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dedi_Cap Capacity CBM' = LOOKUPVALUE('DEDI CAP'[Capacity CBM],'DEDI CAP'[Merge],ALLBRANDSOH[Merge DEDI CAP])
+		lineageTag: f15a8408-aa61-444b-bd15-b1241c6bfac4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dedi Capa Flag' =
+			
+			VAR MergedRank = LOOKUPVALUE(
+			    'DEDI CAP'[Merged Rank],
+			    'DEDI CAP'[Merge],
+			    ALLBRANDSOH[Merge DEDI CAP]
+			)
+			RETURN
+			IF(NOT ISBLANK(MergedRank) && MergedRank > 0, "Yes", "No")
+		lineageTag: daa2507a-72fd-46f9-8f71-f567d5a3b526
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BUSINESS_UNIT 2'
+		dataType: string
+		lineageTag: c7416193-13f0-4bcb-81e1-cff2627001e4
+		summarizeBy: none
+		sourceColumn: BUSINESS_UNIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOCATION_STATUS
+		dataType: string
+		lineageTag: 5bdd8b71-9e2d-49c4-b760-090b19a04319
+		summarizeBy: none
+		sourceColumn: LOCATION_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column BOOKED_QTY
+		dataType: string
+		lineageTag: 7a47c32d-6c16-45f6-9cec-f35c7140b57a
+		summarizeBy: none
+		sourceColumn: BOOKED_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dedi_Cap Business_Unit' = ```
+			
+			IF(
+			    ALLBRANDSOH[CLIENT] = "RLC" && 
+			    (ALLBRANDSOH[CUSTOMER_NAME] = "ADIDAS EMERGING MARKETS" || ALLBRANDSOH[CUSTOMER_NAME] = "ADIDAS EMERGING MARKETS LLC" ||
+			      ALLBRANDSOH[CUSTOMER_NAME] = "ECOM") , "ADS_RLC",
+			      IF(
+			        ALLBRANDSOH[CLIENT] = "RLC" && 
+			        (ALLBRANDSOH[CUSTOMER_NAME] = "SVD" || ALLBRANDSOH[CUSTOMER_NAME] = "SVD-E"),"SVD_RLC",
+			        IF(ALLBRANDSOH[CLIENT] = "RLC" && ALLBRANDSOH[CUSTOMER_NAME] = "COTTON ON" , "SRE_RLC",
+			        IF(ALLBRANDSOH[CLIENT] = "RLC" && ALLBRANDSOH[CUSTOMER_NAME] = "FOREVER 21" , "F21_RLC",
+			        IF(ALLBRANDSOH[CLIENT] = "RLC" && ALLBRANDSOH[CUSTOMER_NAME] = "On Cloud" , "SDQ_RLC",
+			        ALLBRANDSOH[Business_Unit]
+			        )))))
+			```
+		lineageTag: 68ef74ed-ffd6-4c95-88b2-5ad7eeb6129d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CTN_OPEN_STATUS
+		dataType: string
+		lineageTag: 6fdc9d2e-dd15-46c1-b9df-6984dc71c88e
+		summarizeBy: none
+		sourceColumn: CTN_OPEN_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Client_KRG_DKN = ```
+			
+			IF(
+			    CONTAINSSTRING([CLIENT], "KRG-M") || CONTAINSSTRING([CLIENT], "DKN"),
+			    TRUE(),
+			    FALSE()
+			)
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6d5dff4b-b377-41fe-9ebd-823ee5cba545
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Section_OpenOrStaging = ```
+			
+			IF(
+			    CONTAINSSTRING([Section Group], "Open Area") || CONTAINSSTRING([Section Group], "Staging"),
+			    TRUE(),
+			    FALSE()
+			)
+			
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 33054e0d-0685-4da3-b598-b9188dabd444
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Selective_Type = ```
+			
+			IF(
+			    CONTAINSSTRING([Main Bin Group], "DWC - Multitier") || 
+			    CONTAINSSTRING([Section Group], "Selective Ground Storage") ||
+			    CONTAINSSTRING([Section Group], "DWC VNA-3 Carton Storage(PF)") || 
+			    CONTAINSSTRING([Section Group], "DWC VNA-3 PALLET STORAGE(3.75m)"),
+			    TRUE(),
+			    FALSE()
+			)
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 59e474af-e446-4520-bbf3-f5f8238fded3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_VNA_Type = ```
+			
+			IF(
+			    CONTAINSSTRING([Main Bin Group], "DWC - VNA 1") ||
+			    CONTAINSSTRING([Main Bin Group], "DWC - VNA 3") ||
+			    CONTAINSSTRING([Main Bin Group], "DWC - Selective Aisle") ||
+			    CONTAINSSTRING([Section Group], "Concreet Mez 1 (Inbound Side, 1m width Racks)") ||
+			    CONTAINSSTRING([Section Group], "Concreet Mez 1 (Inbound Side, 1.8m width Racks)"),
+			    TRUE(),
+			    FALSE()
+			)
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 88c806d8-b208-425c-a4c9-41bd2f29e006
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ALLBRANDSOH-9782f702-3f7f-4bde-b154-95dc786c4aa2 = m
+		mode: import
+		source = ```
+				let
+				    Source = Table.Combine({jda_brands, adidas, adidas_despatch}),
+				    #"Appended Query" = Table.Combine({Source, #"Manual SOH"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Appended Query","BFL","BRANDFOLIO",Replacer.ReplaceValue,{"CUSTOMER_NAME"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Replaced Value10",null,"ND",Replacer.ReplaceValue,{"BIN_NAME"}),
+				    #"Added Conditional Column" = Table.AddColumn(
+				    #"Replaced Value",
+				    "Facility",
+				    each 
+				        if Text.Length([BIN_NAME]) = 7 
+					   and Text.Select(Text.Start([BIN_NAME], 1), {"0".."9"}) <> ""
+				           and Text.Select(Text.End([BIN_NAME], 1), {"A".."Z","a".."z"}) <> "" 
+				        then "4PL-EL"
+				    else if Text.StartsWith([BIN_NAME], "10") then "MCB"
+				    else if Text.StartsWith([BIN_NAME], "11") then "HELLMANN"
+				    else if Text.StartsWith([BIN_NAME], "17") then "ATS"
+				    else if Text.StartsWith([BIN_NAME], "18") then "INL"
+				    else if Text.StartsWith([BIN_NAME], "12") then "TW"
+				    else if Text.StartsWith([BIN_NAME], "14") then "DEAL"
+				    else if Text.StartsWith([BIN_NAME], "15") then "RSA"
+				    else if Text.StartsWith([BIN_NAME], "1A1") then "BADAMI"
+				    else if Text.StartsWith([BIN_NAME], "1") then "DWC"
+				    else if Text.StartsWith([BIN_NAME], "6") then "KONCI"
+				    else if Text.StartsWith([BIN_NAME], "2") then "RLN"
+				    else if Text.StartsWith([BIN_NAME], "W2") then "RLN"
+				    else if Text.StartsWith([BIN_NAME], "3") then "RLS"
+				    else if Text.StartsWith([BIN_NAME], "4A") then "TW"
+				    else if Text.StartsWith([BIN_NAME], "4") then "HDD"
+				    else if Text.StartsWith([BIN_NAME], "5") then "SSF"
+				    else if Text.StartsWith([BIN_NAME], "9") then "EL"
+				    else if Text.StartsWith([BIN_NAME], "7") then "LALS"
+				    else if Text.StartsWith([BIN_NAME], "RLN") then "RLN"
+				    else if Text.StartsWith([BIN_NAME], "RH") then "DWC"
+				    else if Text.StartsWith([BIN_NAME], "RL") then "RLN"
+				    else if Text.StartsWith([BIN_NAME], "RSTG") then "DWC"
+				    else if [BIN_NAME] = "RNSSTG01" then "RLN"
+				    else if [BIN_NAME] = "RSTG001" then "RLN"
+				    else if [BIN_NAME] = "RSTG008" then "DWC"
+				    else if Text.StartsWith([BIN_NAME], "18") then "INL"
+				    else if [BIN_NAME] = "TWORLDRGS01" then "BOXCO WH"
+				    else if [BIN_NAME] = "BOXCO001" then "BOXCO WH"
+				    else if [BIN_NAME] = "BUFBIN" then "DWC"
+				    else if [BIN_NAME] = "CANCEL_BIN" then "DWC"
+				    else if [BIN_NAME] = "DSTG_ECOM" then "DWC"
+				    else if [BIN_NAME] = "ECOM_STK_MOV" then "DWC"
+				    else if [BIN_NAME] = "BUF_BIN_DWC" then "DWC"
+				    else if [BIN_NAME] = "BUF_BIN" then "RLN"
+				    else if [BIN_NAME] = "BUF_BIN_RLN" then "RLN"
+				    else if [BIN_NAME] = "DAMMAGE0SKT00001" then "RLN"
+				    else if [BIN_NAME] = "NONSKT01" then "RLN"
+				    else if [BIN_NAME] = "JACKYS01" then "JACKYS WH"
+				    else if [BIN_NAME] = "NONSKT01" then "RLN"
+				    else if [BIN_NAME] = "TRALALS01" then "LALS"
+				    else if [BIN_NAME] = "TRALALS02" then "LALS"
+				    else if [BIN_NAME] = "TRALALS03" then "LALS"
+				    else if [BIN_NAME] = "TRALALS04" then "LALS"
+				    else if [BIN_NAME] = "TRALALS05" then "LALS"
+				    else if [BIN_NAME] = "TRALALS06" then "LALS"
+				    else if [BIN_NAME] = "TRALALS07" then "LALS"
+				    else if [BIN_NAME] = "PHY_NIL_BIN" then "RLN"
+				    else if (Text.Length([BIN_NAME]) = 7 or  Text.Length([BIN_NAME]) = 8)
+				           and Text.Select(Text.Start([BIN_NAME], 1), {"A".."Z","a".."z"}) <> "" 
+					       and Text.Select(Text.End([BIN_NAME], 1), {"0".."9"}) <> ""
+				           and not (Text.Contains([BIN_NAME], "STG") or Text.Contains([BIN_NAME], "PCK"))
+				        then "4PL-GMT"
+				    else "Other"
+				),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"CLIENT", type text}, {"BIN_CODE", type text}, {"PALLET_BARCODE", type text}, {"CARTON_BARCODE", type text}, {"ARTICLE_NO", type text}, {"SIZE_INDEX", type any}, {"DIVISION", type text}, {"ITEM_CODE", type text}, {"ITEM_CBM", type number}, {"CARTON_CBM", type number}, {"CARTON_TYPE", type text}, {"COO", type text}, {"SELLABLE_QTY", Int64.Type}, {"EXCEPTION_FLAG", type text}, {"RECEIVED_DATE", type datetime}, {"HS_CODE", Int64.Type}, {"SHIP_LINE_ID", type text}, {"WAREHOUSE_CODE", Int64.Type}, {"Business_Unit", type text}, {"BRAND", type text}, {"CUSTOMER_NAME", type text}, {"Cosbin", type text}, {"BIN_NAME", type text}, {"RGIN", type text}, {"BUSINESS_UNIT", type text}, {"LOCATION_STATUS", type text}, {"BOOKED_QTY", type any}, {"Facility", type text}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Changed Type", "BIN GROUP", each if [BIN_NAME] = "MA0" then "MEZ G" else if Text.Contains([BIN_NAME], "MA1") then "MEZ 1" else if Text.Contains([BIN_NAME], "MA2") then "MEZ 2" else if Text.Contains([BIN_NAME], "MA3") then "MEZ 3" else if Text.Contains([BIN_NAME], "MA4") then "MEZ 4" else if Text.Contains([BIN_NAME], "MA5") then "MEZ 5" else if Text.Contains([BIN_NAME], "SA") then "SA" else if Text.Contains([BIN_NAME], "VA") then "VNA G" else if Text.Contains([BIN_NAME], "DSTG") then "STAGING" else if Text.Contains([BIN_NAME], "RSTG") then "RCV STAGING" else if Text.Contains([BIN_NAME], "PA") then "PA" else if Text.Contains([BIN_NAME], "SB") then "SB" else if Text.Contains([BIN_NAME], "VC") then "VNA C" else if Text.Contains([BIN_NAME], "VD") then "VNA D" else if Text.Contains([BIN_NAME], "CANCEL") then "CANCEL BIN" else "ND"),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Added Conditional Column1", "ACTIVE BIN CAPACITY", each if [BIN GROUP] = "MEZ G" then 1802 else if Text.Contains([BIN GROUP], "MEZ 4") then 2200 else if Text.Contains([BIN GROUP], "MEZ 1") then 1802 else if Text.Contains([BIN GROUP], "MEZ 5") then 2200 else if Text.Contains([BIN GROUP], "MEZ 2") then 2068 else if Text.Contains([BIN GROUP], "MEZ 3") then 2200 else 0),
+				    #"Added Custom" = Table.AddColumn(#"Added Conditional Column2", "Custom", each Text.Length([BIN_NAME])),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "BIN LEN 17", each if [Custom] =13 or [Custom] = 10 or [Custom] = 17 then [BIN_NAME] else if  [Custom]=18 then Text.RemoveRange([BIN_NAME],0,1) else [Cosbin]),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Added Custom1","-","",Replacer.ReplaceText,{"BIN LEN 17"}),
+				    #"Added Custom8" = Table.AddColumn(#"Replaced Value1", "Wave Bin", each if Text.StartsWith([BIN_CODE], "W2SA") then "W" else null),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom8",{{"Wave Bin", type text}}),
+				    #"Split Column by Positions" = Table.SplitColumn(#"Changed Type2", "BIN LEN 17", Splitter.SplitTextByPositions({0, 1, 2, 3, 4, 6, 9, 11}), {"BIN LEN 17.1", "BIN LEN 17.2", "BIN LEN 17.3", "BIN LEN 17.4", "BIN LEN 17.5", "BIN LEN 17.6", "BIN LEN 17.7", "BIN LEN 17.8"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Split Column by Positions",{{"BIN LEN 17.8", "Position"}, {"BIN LEN 17.7", "Level"}, {"BIN LEN 17.6", "Rack"}, {"BIN LEN 17.5", "Aisle"}, {"BIN LEN 17.4", "Floor"}, {"BIN LEN 17.3", "Block"}, {"BIN LEN 17.2", "RackType"}}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Renamed Columns",null,"ND",Replacer.ReplaceValue,{"Position"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2",null,"ND",Replacer.ReplaceValue,{"Level"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3",null,"ND",Replacer.ReplaceValue,{"Rack"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4",null,"ND",Replacer.ReplaceValue,{"Aisle"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5",null,"ND",Replacer.ReplaceValue,{"Floor"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6",null,"ND",Replacer.ReplaceValue,{"Block"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7",null,"ND",Replacer.ReplaceValue,{"RackType"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Replaced Value8",{{"BIN LEN 17.1", "DC"}}),
+				    #"Added Custom2" = Table.AddColumn(#"Renamed Columns1", "CombinBin", each [DC]&[RackType]&[Block]&[Floor]),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Added Custom2","-","",Replacer.ReplaceText,{"BIN_NAME"}),
+				    #"Added Custom3" = Table.AddColumn(#"Replaced Value9", "Custom.1", each [DC]& [RackType] & [Block] & [Floor] & [Aisle]&[Rack]),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Added Custom3",{{"Custom.1", "Occupied Bays"}, {"ACTIVE BIN CAPACITY", "Bays Capacity"}}),
+				    #"Added Custom5" = Table.AddColumn(#"Renamed Columns2", "Bins", each [DC]&[RackType]&[Block]&[Floor]&[Aisle]&[Rack]&[Level]),
+				    #"Merged Queries" = Table.NestedJoin(#"Added Custom5", {"Business_Unit", "DIVISION"}, Target, {"Business Unit", "DIVISION"}, "Target", JoinKind.LeftOuter),
+				    #"Expanded Target" = Table.ExpandTableColumn(#"Merged Queries", "Target", {"1 Piece In Bay (Totes)", "1 Piece in Bay(CTN)"}, {"Target.1 Piece In Bay (Totes)", "Target.1 Piece in Bay(CTN)"}),
+				    #"Added Custom4" = Table.AddColumn(#"Expanded Target", "Calculated Bay", each if [Business_Unit]="ADS-ECOM" then ([#"Target.1 Piece In Bay (Totes)"]*[SELLABLE_QTY]) else if ([Business_Unit]="ADS_FZE" or [Business_Unit]="ADS_LLC") then ([#"Target.1 Piece in Bay(CTN)"]*[SELLABLE_QTY]) else 0),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Added Custom4", "Rack", "Rack - Copy"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Duplicated Column",{{"Rack - Copy", Int64.Type}, {"Bins", type text}, {"Occupied Bays", type text}}),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type1", {{"Rack - Copy", 999999}}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Replaced Errors",{{"Rack - Copy", "Rack_Evn_Chk"}}),
+				    #"Replaced Value35" = Table.ReplaceValue(#"Renamed Columns3","SKT001","SKECHERS",Replacer.ReplaceText,{"BRAND"}),
+				    #"Kept First Rows" = Table.FirstN(#"Replaced Value35",#"Refresh-ALLBRANDSOH"),
+				    Result = if #"Refresh-ALLBRANDSOH" > 0 then #"Kept First Rows" else #"Replaced Value35"  
+				in
+				    Result
+				```
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

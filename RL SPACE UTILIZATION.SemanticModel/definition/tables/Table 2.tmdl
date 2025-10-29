@@ -1,0 +1,72 @@
+table 'Table 2'
+	lineageTag: 2ab51586-e45e-414b-8f7e-61df9ada0c65
+
+	column Facility
+		lineageTag: 7e95acf0-8692-488f-994e-398e58ad0139
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DYN CAP[Facility]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Section Group'
+		lineageTag: 93bf4d1e-280a-4420-8e93-dd2d5fc82c8a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DYN CAP[Section Group]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		lineageTag: b232c987-dd91-4f6c-97a1-ef32520863d9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DYN CAP[Business_Unit]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Split
+		formatString: 0
+		lineageTag: b393190a-7e98-4c6e-bd6c-58cee246f082
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DYN CAP[Split]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Storing CBM'
+		lineageTag: 5ded3b6d-aa00-44e2-bf61-784c6d402c52
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Storing CBM]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Split_CBM = ('Table 2'[Split]/100) * 'Table 2'[Storing CBM]
+		lineageTag: fcde507e-0f49-41fc-9612-63de961b472d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Combine SOH' = COMBINEVALUES(" ",'Table 2'[Facility],'Table 2'[Section Group],'Table 2'[Business_Unit])
+		lineageTag: b2483769-587a-410f-b7a4-487ed852c93a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combine_Facility_BU = COMBINEVALUES(" ",'Table 2'[Facility],'Table 2'[Section Group],'Table 2'[Business_Unit])
+		lineageTag: dd7e478f-0622-4761-aa27-c86b533b6635
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Table 2' = calculated
+		mode: import
+		source = SUMMARIZE('DYN CAP','DYN CAP'[Facility],'DYN CAP'[Section Group],'DYN CAP'[Business_Unit],'DYN CAP'[Split],"Storing CBM",[Storing CBM V2])
+
+	annotation PBI_Id = caed6bfdfe43454c9486ec36a76f3d5e
+

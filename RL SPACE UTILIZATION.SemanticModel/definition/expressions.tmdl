@@ -1,0 +1,315 @@
+expression 'Sample File' =
+		let
+		    Source = Folder.Files("\\172.17.231.5\shared_with_jda\all_brands_soh\jda_brands"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 291d4173-c982-460c-8e41-77b8b7df83a0
+	queryGroup: 'Transform File from jda_brands\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter1 = #"Sample File" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: ccb2a140-5caf-4dfd-8ffc-50135fcdce15
+	queryGroup: 'Transform File from jda_brands\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File' =
+		let
+		    Source = Csv.Document(Parameter1,[Delimiter=",", Columns=18, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: bba875b7-be92-4e8b-9024-b9c35ba0e84d
+	queryGroup: 'Transform File from jda_brands'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File' =
+		let
+		    Source = (Parameter1 as binary) => let
+		    Source = Csv.Document(Parameter1,[Delimiter=",", Columns=18, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File""}" ]
+	lineageTag: dc2dc9f8-687d-4370-8907-542b5357d56f
+	queryGroup: 'Transform File from jda_brands\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression Parameter3 = #"Sample File (3)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (3)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 4e87a53a-14c9-4ba8-bf10-d3727ae3ab60
+	queryGroup: 'Transform File from adidas (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (3)' =
+		let
+		    Source = Excel.Workbook(Parameter3, null, true),
+		    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: b5e94971-debe-4b49-ad3a-29959a71f37a
+	queryGroup: 'Transform File from adidas (2)'
+
+expression 'Sample File (3)' =
+		let
+		    Source = Folder.Files("\\172.17.231.5\shared_with_jda\all_brands_soh\adidas"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: f974bc16-f50f-497e-a9ae-9bdce4069ca6
+	queryGroup: 'Transform File from adidas (2)\Helper Queries'
+
+expression 'Transform File (3)' =
+		let
+		    Source = (Parameter3 as binary) => let
+		    Source = Excel.Workbook(Parameter3, null, true),
+		    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (3)""}" ]
+	lineageTag: 15a0d2c4-e8c7-4864-87a7-5f8bfc2930e0
+	queryGroup: 'Transform File from adidas (2)\Helper Queries'
+
+	annotation PBI_ResultType = Exception
+
+expression Parameter2 = #"Sample File (2)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (2)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 28835bc4-c6f8-4d77-b8d6-ddeaf98e8d72
+	queryGroup: 'Transform File from skechers\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Sample File (2)' =
+		let
+		    Source = Folder.Files("\\172.17.231.5\shared_with_jda\all_brands_soh\skechers"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 7ff26881-ad8f-44df-8b5b-794c7a8e67e8
+	queryGroup: 'Transform File from skechers\Helper Queries'
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'Transform File (2)' =
+		let
+		    Source = (Parameter2) => let
+		        Source = Excel.Workbook(Parameter2, null, true),
+		        Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+		        #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true])
+		    in
+		        #"Promoted Headers"
+		in
+		    Source
+	lineageTag: 2dcfc30c-d5d7-490e-bc34-f80be3b71ed3
+	queryGroup: 'Transform File from skechers\Helper Queries'
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'Sample File (4)' =
+		let
+		    Source = Folder.Files("\\172.17.231.5\shared_with_jda\all_brands_soh\jda_brands"),
+		    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+		    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+		    Navigation1 = #"Invoke Custom Function1"{0}[Content]
+		in
+		    Navigation1
+	lineageTag: d0d5eca3-bc63-4507-8d86-17037ab01369
+	queryGroup: 'Transform File from jda_brands (2)\Helper Queries'
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression Parameter4 = #"Sample File (4)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (4)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: d1ea332e-3c5d-4804-a421-832fddc89d30
+	queryGroup: 'Transform File from jda_brands (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (2)' =
+		let
+		    Source = Csv.Document(Parameter4,[Delimiter=",", Columns=19, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 0680df0c-a278-4aae-95af-6ad8689d0b92
+	queryGroup: 'Transform File from jda_brands (2)'
+
+expression 'Transform File (4)' =
+		let
+		    Source = (Parameter4 as binary) => let
+		    Source = Csv.Document(Parameter4,[Delimiter=",", Columns=19, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (2)""}" ]
+	lineageTag: f1f36659-fef6-415c-a1fe-4e0dad6a72aa
+	queryGroup: 'Transform File from jda_brands (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression Parameter5 = #"Sample File (5)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (5)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: a40502e2-920b-4d5c-844d-5e467b4f7260
+	queryGroup: 'Transform File from Manual SOH\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (4)' =
+		let
+		    Source = Excel.Workbook(Parameter5, null, true),
+		    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: bfdd16d2-127e-40d9-9021-3a7d27c4f970
+	queryGroup: 'Transform File from Manual SOH'
+
+expression 'Sample File (5)' =
+		let
+		    Source = Folder.Files("\\172.17.231.5\shared_with_jda\all_brands_soh\Manual SOH"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 51e31c66-3a1d-411d-8ab3-55b9f6e84ad6
+	queryGroup: 'Transform File from Manual SOH\Helper Queries'
+
+expression 'Transform File (5)' =
+		let
+		    Source = (Parameter5 as binary) => let
+		    Source = Excel.Workbook(Parameter5, null, true),
+		    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (4)""}" ]
+	lineageTag: 6cb3853d-854e-4a35-aa28-058efc02896d
+	queryGroup: 'Transform File from Manual SOH\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (6)' =
+		let
+		    Source = Folder.Files("\\172.17.231.5\shared_with_jda\all_brands_soh\jda_brands"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 69cb66bf-ff13-4be7-a42b-06e58e846bd0
+	queryGroup: 'Transform File from jda_brands (3)\Helper Queries'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter6 = #"Sample File (6)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (6)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 63af8125-1ea1-4c0e-8a2d-a16e9425537f
+	queryGroup: 'Transform File from jda_brands (3)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (5)' =
+		let
+		    Source = Csv.Document(Parameter6,[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None])
+		in
+		    Source
+	lineageTag: b56d6a5f-d8c6-4e09-8b79-6b575d637860
+	queryGroup: 'Transform File from jda_brands (3)'
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'Transform File (6)' =
+		let
+		    Source = (Parameter6 as binary) => let
+		    Source = Csv.Document(Parameter6,[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None])
+		in
+		    Source
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (5)""}" ]
+	lineageTag: d7484e1b-0e66-4dc4-ab3b-e150bb37c728
+	queryGroup: 'Transform File from jda_brands (3)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'Sample File (7)' =
+		let
+		    Source = Folder.Files("\\172.17.231.5\shared_with_jda\all_brands_soh\jda_brands"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: f5452e2b-4c9b-4eac-be6a-66f5a7e41f2e
+	queryGroup: 'Transform File from jda_brands (4)\Helper Queries'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter7 = #"Sample File (7)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (7)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: a3194ad9-a0ba-48a4-838e-7bb98fc4acb4
+	queryGroup: 'Transform File from jda_brands (4)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (6)' =
+		let
+		    Source = Csv.Document(Parameter7,[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None])
+		in
+		    Source
+	lineageTag: 2d072141-c686-48db-a920-4ccf09e0f2d0
+	queryGroup: 'Transform File from jda_brands (4)'
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'Transform File (7)' =
+		let
+		    Source = (Parameter7 as binary) => let
+		    Source = Csv.Document(Parameter7,[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None])
+		in
+		    Source
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (6)""}" ]
+	lineageTag: c615d96f-e300-43e0-bf2c-1bc441a5adf2
+	queryGroup: 'Transform File from jda_brands (4)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'Refresh_JDA brands' = 0 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: ca3bce8b-5bc9-47cc-a1bc-2fc49429b43d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+
+expression Refresh-ALLBRANDSOH = 0 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 6517d33b-bc50-4534-a9bb-53666733dd4a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+
+expression Optimize-SOH = 0 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: ea161cc9-45bb-4e4d-ab40-1f8cb13c5867
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+

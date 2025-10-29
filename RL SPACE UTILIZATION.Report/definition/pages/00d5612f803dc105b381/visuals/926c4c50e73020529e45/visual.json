@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "926c4c50e73020529e45",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 9000,
+    "height": 719.23809523809518,
+    "width": 315.38461538461536,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Side Menu View",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

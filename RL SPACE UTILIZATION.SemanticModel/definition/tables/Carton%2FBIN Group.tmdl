@@ -1,0 +1,73 @@
+table 'Carton/BIN Group'
+	lineageTag: 83ee3776-1956-4455-ad9b-1f98399a290e
+
+	column BRAND
+		lineageTag: 456a7133-35e8-404d-894e-68546a81092d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: ALLBRANDSOH[BRAND]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		lineageTag: c0373514-467a-42b5-8723-3bf6078c6f05
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: ALLBRANDSOH[Business_Unit]
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIN_NAME
+		lineageTag: 312cbb30-3632-4ac3-8117-fdfa4f59a805
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: ALLBRANDSOH[BIN_NAME]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton Count'
+		formatString: 0
+		lineageTag: 656bfa59-3cd0-4a8c-9bf7-f30c154f3271
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Carton Count]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton Grp' = ```
+			
+			    SWITCH(TRUE(),
+			            'Carton/BIN Group'[Carton Count] = 1,"01 Carton",
+			            'Carton/BIN Group'[Carton Count] >= 2 && 'Carton/BIN Group'[Carton Count] <= 3,"02-03 Cartons",
+			            'Carton/BIN Group'[Carton Count] >= 4 && 'Carton/BIN Group'[Carton Count] <= 6,"04-06 Cartons",
+			            'Carton/BIN Group'[Carton Count] >= 7 && 'Carton/BIN Group'[Carton Count] <= 9,"07-09 Cartons",
+			            'Carton/BIN Group'[Carton Count] >= 10 && 'Carton/BIN Group'[Carton Count] <= 12,"10-12 Cartons",
+			            'Carton/BIN Group'[Carton Count] = 13,"13 Cartons",
+			            'Carton/BIN Group'[Carton Count] = 14,"14 Cartons",
+			            'Carton/BIN Group'[Carton Count] = 15,"15 Cartons",
+			            'Carton/BIN Group'[Carton Count] = 16,"16 Cartons",
+			            'Carton/BIN Group'[Carton Count] = 17,"17 Cartons",
+			            'Carton/BIN Group'[Carton Count] = 18,"18 Cartons",
+			            'Carton/BIN Group'[Carton Count] = 19,"19 Cartons",
+			            'Carton/BIN Group'[Carton Count] = 20,"20 Cartons",
+			            'Carton/BIN Group'[Carton Count] >= 21 && 'Carton/BIN Group'[Carton Count] <= 25,"21-25 Cartons",
+			            'Carton/BIN Group'[Carton Count] > 25,"25+ Cartons"
+			    )
+			```
+		lineageTag: 60d76209-842c-4197-89c6-36c5c3d20733
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combine = combinevalues(not(blank()),'Carton/BIN Group'[BRAND],'Carton/BIN Group'[Business_Unit],'Carton/BIN Group'[BIN_NAME])
+		lineageTag: be9d28ab-1b5a-42c0-9fb6-2e83a0786843
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Carton/BIN Group' = calculated
+		mode: import
+		source = SUMMARIZE(FILTER(ALLBRANDSOH,ALLBRANDSOH[BIN_NAME] <> BLANK()),ALLBRANDSOH[BRAND],ALLBRANDSOH[Business_Unit],ALLBRANDSOH[BIN_NAME],"Carton Count",DISTINCTCOUNT(ALLBRANDSOH[CARTON_BARCODE]))
+
+	annotation PBI_Id = 00238f5465414744af86fedf81ad9761
+

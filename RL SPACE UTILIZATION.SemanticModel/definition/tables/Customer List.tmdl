@@ -1,0 +1,259 @@
+table 'Customer List'
+	lineageTag: b0880282-f026-4b9c-be01-a68da18600e5
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 3839f9d5-c833-4aeb-8926-0a0003af420b
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: 40220eab-55f6-40a2-9429-948ba55e63f9
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 5ac226ec-3012-4651-9e6b-11c1c0721673
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: 3687e80f-f69b-4177-b6b2-4e88206ca3dc
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ctn Type'
+		dataType: int64
+		formatString: 0
+		lineageTag: d783b33e-8dad-4a35-a1a8-30bd1739b9e6
+		summarizeBy: sum
+		sourceColumn: Ctn Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pcs per Ctn'
+		dataType: int64
+		formatString: 0
+		lineageTag: 99d0058e-1ac5-44b6-a573-53fa57aacfcd
+		summarizeBy: sum
+		sourceColumn: Pcs per Ctn
+
+		annotation SummarizationSetBy = Automatic
+
+	column PFTOL5
+		dataType: double
+		lineageTag: c0d17db4-062d-4da0-948d-aa80b8f787a5
+		summarizeBy: sum
+		sourceColumn: PFTOL5
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PFCTL2
+		dataType: double
+		formatString: 0.0000000000
+		lineageTag: 225072bd-fcc0-49dc-ab02-8fd06dc2e719
+		summarizeBy: sum
+		sourceColumn: PFCTL2
+
+		annotation SummarizationSetBy = Automatic
+
+	column PFCTL5
+		dataType: double
+		formatString: 0.0000000000
+		lineageTag: d11b0d9c-503f-4bab-9b5c-f1dd2c31c7f5
+		summarizeBy: sum
+		sourceColumn: PFCTL5
+
+		annotation SummarizationSetBy = Automatic
+
+	column RCCTL1
+		dataType: double
+		formatString: 0.0000000000
+		lineageTag: 96a1f71a-dc1b-4396-b11a-34802dcd6643
+		summarizeBy: sum
+		sourceColumn: RCCTL1
+
+		annotation SummarizationSetBy = Automatic
+
+	column CtnsperBay
+		dataType: string
+		lineageTag: 9753091f-54e5-4e39-a97f-7f01cb59ac89
+		summarizeBy: none
+		sourceColumn: CtnsperBay
+
+		annotation SummarizationSetBy = Automatic
+
+	column TO/LE
+		dataType: string
+		lineageTag: f34d52b2-d088-4011-8c27-0a13798a3dfa
+		summarizeBy: none
+		sourceColumn: TO/LE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CT/LE
+		dataType: string
+		lineageTag: c691f810-a952-450c-82a3-33789904ae60
+		summarizeBy: none
+		sourceColumn: CT/LE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 8cc43d6f-9d09-432e-ad7b-69e9979c49fd
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column TO2-PC/BAY
+		dataType: string
+		lineageTag: ed5f149c-2df0-4fcd-bfba-5fc91228a0c8
+		summarizeBy: none
+		sourceColumn: TO2-PC/BAY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PFTOL3
+		dataType: double
+		lineageTag: dcc39301-ca44-47f5-bd70-e87e50916c5a
+		summarizeBy: sum
+		sourceColumn: PFTOL3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Combine = ```
+			COMBINEVALUES(" ",'Customer List'[Customer Name],'Customer List'[Business Unit],'Customer List'[Brand],'Customer List'[Division]) 
+			```
+		lineageTag: ad61c6d5-3f13-4db9-94c3-978a2912331d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column RCCTL2
+		dataType: double
+		lineageTag: 1ab718d3-03e3-4df0-bd60-0fa123b3eada
+		summarizeBy: sum
+		sourceColumn: RCCTL2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RCCTL3
+		dataType: double
+		lineageTag: e32fbf21-9012-48f9-afe3-8839bc493e89
+		summarizeBy: sum
+		sourceColumn: RCCTL3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RCCTL2(PLT2-PC/BAY)
+		dataType: double
+		lineageTag: 38724e51-6370-4df5-b037-f126c5a92c2d
+		summarizeBy: sum
+		sourceColumn: RCCTL2(PLT2-PC/BAY)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RCCTL3(PLT3-PC/BAY)
+		dataType: double
+		lineageTag: f799427b-301c-4264-a91f-b3049fe5b0e2
+		summarizeBy: sum
+		sourceColumn: RCCTL3(PLT3-PC/BAY)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PFCTL6
+		dataType: double
+		lineageTag: e03e872d-5be8-4440-b33e-3a9bbb810f07
+		summarizeBy: sum
+		sourceColumn: PFCTL6
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PFCTL6(CTNL6-PC/BAY)
+		dataType: double
+		lineageTag: bd9c56ba-e79e-4521-a5cc-185c2ec25842
+		summarizeBy: sum
+		sourceColumn: PFCTL6(CTNL6-PC/BAY)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PFCTL52.5W'
+		dataType: double
+		lineageTag: e78c404e-78de-4b4e-9c00-8403b4e6d4d7
+		summarizeBy: sum
+		sourceColumn: PFCTL52.5W
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PFCTL62.5W'
+		dataType: double
+		lineageTag: d7e6bd18-2fab-48f5-8621-f5c8d18fced8
+		summarizeBy: sum
+		sourceColumn: PFCTL62.5W
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Customer List' = m
+		mode: import
+		source =
+				let
+				    Source = SharePoint.Tables("https://retaildxb-my.sharepoint.com/personal/biadmin_retaillogis_com", [Implementation=null, ApiVersion="Auto"]),
+				    #"45fa3c5e-7ae0-4c21-97b2-77afa7f9fc24" = Source{[Id="45fa3c5e-7ae0-4c21-97b2-77afa7f9fc24"]}[Items],
+				    #"Renamed Columns" = Table.RenameColumns(#"45fa3c5e-7ae0-4c21-97b2-77afa7f9fc24",{{"ID", "ID.1"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"FileSystemObjectType", "Id", "ServerRedirectedEmbedUri", "ServerRedirectedEmbedUrl", "ContentTypeId", "OData__ColorTag", "ComplianceAssetId", "Modified", "Created", "AuthorId", "EditorId", "OData__UIVersionString", "Attachments", "GUID", "FirstUniqueAncestorSecurableObject", "RoleAssignments", "AttachmentFiles", "ContentType", "GetDlpPolicyTip", "FieldValuesAsHtml", "FieldValuesAsText", "FieldValuesForEdit", "File", "Folder", "LikedByInformation", "ParentList", "Properties", "Versions", "Author", "Editor", "ID.1"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"Title", "Customer Name"}, {"field_1", "Business Unit"}, {"field_2", "Brand"}, {"field_3", "Division"}, {"field_4", "Ctn Type"}, {"field_5", "Pcs per Ctn"}, {"REQCBMperStoringPCinPFTOTEforINV", "PFTOL5"}, {"REQCBMperStoringPCinPFCTNforINV", "PFCTL2"}, {"REQCBMperStoringPCinPLTforINV", "PFCTL5"}, {"REQCBMperStoringPCinPLTforRG", "RCCTL1"}, {"Sample", "PFTOL3"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns1",{{"Ctn Type", Int64.Type}, {"Pcs per Ctn", Int64.Type},{"RCCTL1", type number}, {"PFCTL5", type number}, {"PFCTL2", type number}, {"PFTOL5", type number}, {"PFTOL3", type number}}),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type", {{"RCCTL2", 0}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Replaced Errors",null,0,Replacer.ReplaceValue,{"RCCTL2"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value",null,0,Replacer.ReplaceValue,{"RCCTL3"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1",null,0,Replacer.ReplaceValue,{"RCCTL2(PLT2-PC_x002f"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2",null,0,Replacer.ReplaceValue,{"RCCTL3(PLT3-PC_x002f"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value3",{{"PFCTL6", type number}}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Changed Type1",null,0,Replacer.ReplaceValue,{"PFCTL6"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Replaced Value4",{{"RCCTL2", type number}, {"RCCTL3", type number}, {"RCCTL2(PLT2-PC_x002f", type number}, {"RCCTL3(PLT3-PC_x002f", type number}, {"PFCTL6(CTNL6-PC_x002", type number}}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Changed Type2",null,0,Replacer.ReplaceValue,{"PFCTL6(CTNL6-PC_x002"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Replaced Value5",{{"RCCTL2(PLT2-PC_x002f", "RCCTL2(PLT2-PC/BAY)"}, {"RCCTL3(PLT3-PC_x002f", "RCCTL3(PLT3-PC/BAY)"}, {"PFCTL6(CTNL6-PC_x002", "PFCTL6(CTNL6-PC/BAY)"}}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Renamed Columns2",null,0,Replacer.ReplaceValue,{"PFCTL52.5W"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6",null,0,Replacer.ReplaceValue,{"PFCTL62.5W"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Replaced Value7",{{"PFCTL52.5W", type number}, {"PFCTL62.5W", type number}}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Changed Type3","ADS-ECOM","ADS_ECOM",Replacer.ReplaceText,{"Business Unit"})
+				in
+				    #"Replaced Value8"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,349 @@
+table jda_brands
+	lineageTag: c83ee1a7-e775-4bc1-be5a-b41f2557b48b
+
+	measure CARTON_COUNT = DISTINCTCOUNT(jda_brands[CARTON_BARCODE])
+		formatString: #,0
+		lineageTag: 34d53da8-7643-4d8e-a91b-e1ce1dc0f6ac
+
+		changedProperty = FormatString
+
+	measure ITEM_COUNT = DISTINCTCOUNT(jda_brands[ITEM_CODE])
+		formatString: #,0
+		lineageTag: fefe1893-a3c1-4373-8958-7d76656987cc
+
+		changedProperty = FormatString
+
+	measure PALLET_COUNT = DISTINCTCOUNT(jda_brands[PALLET_BARCODE])
+		formatString: #,0
+		lineageTag: e25af520-6572-4e49-9fb0-834fbb0b6414
+
+		changedProperty = FormatString
+
+	measure 'SOH BINS' = DISTINCTCOUNT(jda_brands[BIN_CODE])
+		formatString: #,0
+		lineageTag: 6b79f825-7901-4730-bf4c-1dbdccc18029
+
+		changedProperty = FormatString
+
+	measure UNITS/CARTON = sumx(values(jda_brands[CUSTOMER_NAME]),calculate(sum(jda_brands[SELLABLE_QTY])/DISTINCTCOUNT(jda_brands[CARTON_BARCODE]) ))
+		formatString: #,0.00
+		lineageTag: 32464ad6-0b9e-441d-9402-c92c6873c41a
+
+		changedProperty = FormatString
+
+	column CLIENT
+		dataType: string
+		lineageTag: 61d903b9-1fad-44cc-8e8a-a2746a05b9f8
+		summarizeBy: none
+		sourceColumn: CLIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIN_CODE
+		dataType: string
+		lineageTag: 8eca2840-7f1f-4b58-ad26-1fb231a5bdc2
+		summarizeBy: none
+		sourceColumn: BIN_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PALLET_BARCODE
+		dataType: string
+		lineageTag: d34022ed-63d6-41da-bab7-2e0f5221ba40
+		summarizeBy: none
+		sourceColumn: PALLET_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARTON_BARCODE
+		dataType: string
+		lineageTag: 15c0e2df-0bb4-46a0-8607-efa2f8863247
+		summarizeBy: none
+		sourceColumn: CARTON_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARTICLE_NO
+		dataType: string
+		lineageTag: c7810698-41b6-4394-86fa-d936e1c5cf08
+		summarizeBy: none
+		sourceColumn: ARTICLE_NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SIZE_INDEX
+		dataType: string
+		lineageTag: c329dabf-2e1c-4c0a-8a29-0368aaaa97a3
+		summarizeBy: none
+		sourceColumn: SIZE_INDEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION
+		dataType: string
+		lineageTag: d3197202-0b9e-4acb-a9a9-8e6665b70564
+		summarizeBy: none
+		sourceColumn: DIVISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CODE
+		dataType: string
+		lineageTag: 648070dc-b444-444c-9287-d5bec92a4ecb
+		summarizeBy: none
+		sourceColumn: ITEM_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CBM
+		dataType: double
+		lineageTag: 7244dc27-b4a8-44e3-b71e-6082e341b299
+		summarizeBy: sum
+		sourceColumn: ITEM_CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CARTON_CBM
+		dataType: double
+		lineageTag: 65b93268-c632-4749-807f-5cf65dcc5084
+		summarizeBy: sum
+		sourceColumn: CARTON_CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CARTON_TYPE
+		dataType: string
+		lineageTag: 682b41c9-7df1-4d86-9616-1ce2f17d7a0b
+		summarizeBy: none
+		sourceColumn: CARTON_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COO
+		dataType: string
+		lineageTag: f3a51cb6-62ec-42b9-ab05-68b73169593f
+		summarizeBy: none
+		sourceColumn: COO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLABLE_QTY
+		dataType: int64
+		formatString: #,0
+		lineageTag: 63882546-28b7-45cc-ac86-bf8d87eb481f
+		summarizeBy: sum
+		sourceColumn: SELLABLE_QTY
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column EXCEPTION_FLAG
+		dataType: string
+		lineageTag: 63bbc796-488e-404e-b42b-d0bdde4cfcc8
+		summarizeBy: none
+		sourceColumn: EXCEPTION_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column HS_CODE
+		dataType: string
+		lineageTag: b7980cca-1ec8-49ab-82b3-cc6f978a172d
+		summarizeBy: none
+		sourceColumn: HS_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_LINE_ID
+		dataType: string
+		lineageTag: e02ecd94-1776-48d6-8034-faa4fd3723d4
+		summarizeBy: none
+		sourceColumn: SHIP_LINE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WAREHOUSE_CODE
+		dataType: string
+		lineageTag: f78128a3-6ab4-4d52-a70a-fe90d836849f
+		summarizeBy: none
+		sourceColumn: WAREHOUSE_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		dataType: string
+		lineageTag: 36029474-29e9-4364-9fea-4c451f083766
+		summarizeBy: none
+		sourceColumn: Business_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRAND
+		dataType: string
+		lineageTag: 367e4334-8b1b-4d48-88c2-5b264da68e8c
+		summarizeBy: none
+		sourceColumn: BRAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: d426278f-82eb-42d2-91c8-dcc051dda18e
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cosbin
+		dataType: string
+		lineageTag: 377ee34f-5ae4-40e7-bf76-b69e86385849
+		summarizeBy: none
+		sourceColumn: Cosbin
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIN_NAME
+		dataType: string
+		lineageTag: 6187583f-4a71-4570-87c5-c457e9f604e0
+		summarizeBy: none
+		sourceColumn: BIN_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column RGIN
+		dataType: string
+		lineageTag: fe9f4033-f568-4482-a91c-faa417f0baa1
+		summarizeBy: none
+		sourceColumn: RGIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column RECEIVED_DATE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 81ac185a-83d3-4c27-9607-9f5c131d5931
+		summarizeBy: none
+		sourceColumn: RECEIVED_DATE
+
+		variation Variation
+			isDefault
+			relationship: aea4df57-c3b5-4e5c-aad5-92eb183c71a1
+			defaultHierarchy: LocalDateTable_555abd88-0951-4823-975a-e6a2b859d98e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CTN_OPEN_STATUS
+		dataType: string
+		lineageTag: 86271953-1381-495f-bd9e-5a91ee3bbb2c
+		summarizeBy: none
+		sourceColumn: CTN_OPEN_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition jda_brands-99960756-89c1-4672-83d9-c9fbd07fc5be = m
+		mode: import
+		source = ```
+				let
+				    Source = Folder.Files("\\172.17.231.5\shared_with_jda\all_brands_soh\jda_brands"),
+				    #"Filtered Hidden Files3" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function3" = Table.AddColumn(#"Filtered Hidden Files3", "Transform File (7)", each #"Transform File (7)"([Content])),
+				    #"Renamed Columns6" = Table.RenameColumns(#"Invoke Custom Function3", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns6", {"Transform File (7)"}),
+				    #"Expanded Table Column2" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (7)", Table.ColumnNames(#"Transform File (7)"(#"Sample File (7)"))),
+				    #"Changed Type8" = Table.TransformColumnTypes(#"Expanded Table Column2",{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}, {"Column13", type text}, {"Column14", type text}, {"Column15", type text}, {"Column16", type text}, {"Column17", type text}, {"Column18", type text}, {"Column19", type text}, {"Column20", type text}}),
+				    #"Filtered Hidden Files1" = Table.SelectRows(#"Changed Type8", each [Attributes]?[Hidden]? <> true),
+				    #"Filtered Hidden Files2" = Table.SelectRows(#"Filtered Hidden Files1", each [Attributes]?[Hidden]? <> true),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Filtered Hidden Files2", [PromoteAllScalars=true]),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Promoted Headers",{{"CLIENT", type text}, {"BRAND", type any}, {"Business_Unit", type text}, {"BIN_NAME", type any}, {"PALLET_BARCODE", type text}, {"CARTON_BARCODE", type text}, {"ARTICLE_NO", type text}, {"SIZE_INDEX", type text}, {"DIVISION", type text}, {"ITEM_CODE", type text}, {"ITEM_CBM", type any}, {"CARTON_CBM", type any}, {"CARTON_TYPE", type any}, {"COO", type text}, {"SELLABLE_QTY", Int64.Type}, {"EXCEPTION_FLAG", type any}, {"RECEIVED_DATE", type text}, {"HS_CODE", type text}, {"SHIP_LINE_ID", type any}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type4", each ([CLIENT] <> "CLIENT")),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"CLIENT", type text}, {"BRAND", type any}, {"Business_Unit", type text}, {"BIN_NAME", type text}, {"PALLET_BARCODE", type text}, {"CARTON_BARCODE", type text}, {"ARTICLE_NO", type text}, {"SIZE_INDEX", type any}, {"DIVISION", type text}, {"ITEM_CODE", type text}, {"ITEM_CBM", type any}, {"CARTON_CBM", type any}, {"CARTON_TYPE", type any}, {"COO", type text}, {"SELLABLE_QTY", Int64.Type}, {"EXCEPTION_FLAG", type any}, {"RECEIVED_DATE", type text}, {"HS_CODE", Int64.Type}}),
+				    #"Duplicated Column" = Table.AddColumn(#"Changed Type", "CLIENT - Copy", each if [CLIENT]="RLC" then [Business_Unit] else[CLIENT]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"CLIENT - Copy", "CUSTOMER_NAME"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns","ADS-E","ADIDAS EMERGING MARKETS",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Adidas","ADIDAS EMERGING MARKETS",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value1",{{"HS_CODE", type any}}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Changed Type1","default","ADS ECOM",Replacer.ReplaceText,{"Business_Unit"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","uae","ADS_ECOM",Replacer.ReplaceText,{"Business_Unit"}),
+				    #"Replaced Value57" = Table.ReplaceValue(#"Replaced Value4","SCR","SACOOR BROTHERS",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Replaced Value58" = Table.ReplaceValue(#"Replaced Value57","KRG","KERING GROUP",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Replaced Value59" = Table.ReplaceValue(#"Replaced Value58","F21","FOREVER 21",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Replaced Value60" = Table.ReplaceValue(#"Replaced Value59","PRN","PRINCE SPORTS",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Replaced Value61" = Table.ReplaceValue(#"Replaced Value60","SRE","COTTON ON",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Replaced Value62" = Table.ReplaceValue(#"Replaced Value61","DKN","DAIKIN AIRCONDITIONING LLC",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Replaced Value63" = Table.ReplaceValue(#"Replaced Value62","COS","COSENTINO S.A",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Replaced Value63",{{"ITEM_CBM", type number}, {"CARTON_CBM", type number}}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Changed Type2","ADS-G","ADIDAS EMERGING MARKETS",Replacer.ReplaceText,{"CUSTOMER_NAME"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Replaced Value5",{{"EXCEPTION_FLAG", type text}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type3", {{"RECEIVED_DATE", type datetime}}, "en-GB"),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type with Locale", {{"HS_CODE", null}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Replaced Errors",{{"Business_Unit", "Business_Unit_1"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns2", "Custom", each if [CLIENT] = "ADS-E" then "ADS_ECOM" 
+				else if [CLIENT] = "ADS-G" then "ADS_ECOM" 
+				else if [CLIENT] = "SRE" then "COTTON ON" 
+				else if [CLIENT] = "F21" then "FOREVER 21" 
+				else if [BRAND] = "POLLINO" then "SCR ONLINE" 
+				else if [BRAND] = "ONLINE MIDDLE EAST" then "SCR ONLINE" else if [BRAND] = "WORLDTEX" then "SCR OFFLINE" 
+				else if [BRAND] = "NEWTIME" then "SCR OFFLINE" 
+				else if [BRAND] = "ZORION" then "SCR OFFLINE" 
+				else if ([CLIENT]="KRG" or [CLIENT]="KRG-M") then [BRAND] 
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "Adidas_FZE" then "ADS_FZE"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "Adidas_LLC" then "ADS_LLC"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "ECOM" then "ADS_ECOM"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "F21" then "FOREVER 21"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "SRE" then "COTTON ON"
+				else if [CLIENT] = "RLC" and ([Business_Unit_1] = "SVD" or [Business_Unit_1] = "SVD-E") then "SVD-E"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "AHU-RAW-M" then "DKN"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "DAIKIN" then "DKN"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "DAIKIN FZE" then "DKN"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "DAIKIN-MFZ" then "DKN"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "DAIKINMFZE" then "DKN"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "FZE FILES" then "DKN"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "FZE-TEEJA" then "DKN"
+				else if [CLIENT] = "RLC" and [Business_Unit_1] = "READYGOODS" then "DKN"
+				else if [CLIENT] = "DKN" and [Business_Unit_1] = "AHU-RAW-M" then "DKN"
+				else if [CLIENT] = "DKN" and [Business_Unit_1] = "DAIKIN" then "DKN"
+				else if [CLIENT] = "DKN" and [Business_Unit_1] = "DAIKIN FZE" then "DKN"
+				else if [CLIENT] = "DKN" and [Business_Unit_1] = "DAIKIN-MFZ" then "DKN"
+				else if [CLIENT] = "DKN" and [Business_Unit_1] = "DAIKINMFZE" then "DKN"
+				else if [CLIENT] = "DKN" and [Business_Unit_1] = "FZE FILES" then "DKN"
+				else if [CLIENT] = "DKN" and [Business_Unit_1] = "FZE-TEEJA" then "DKN"
+				else if [CLIENT] = "DKN" and [Business_Unit_1] = "READYGOODS" then "DKN"
+				else if [CLIENT] = "SVD-E" and [Business_Unit_1] = "SVD-E" then "SVD-E"
+				
+				 else [CLIENT]),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Added Conditional Column",{{"Custom", "Business_Unit"}, {"BRAND", "BRAND_1"}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Renamed Columns3", "BRAND", each if [CLIENT] ="ADS-E" and ([Business_Unit_1]="ADS_ECOM" or [Business_Unit_1]="ADS ECOM") then "Marketplace" else if [CLIENT] = "ADS-G" then "Commercelite" else if [CLIENT] = "BTG" then "BTG" else if [CLIENT] = "COS" then "COS" else if [CLIENT] = "DKN" then "DKN" else if [CLIENT] = "LG" then "LG" else if [CLIENT] = "PRN" then "PRN" else if [CLIENT] = "F21" then "F21" else if [CLIENT] = "SRE" then "COG"  else if ([CLIENT]="KRG" and [WAREHOUSE_CODE]="91PK") then "GUCCI Packaging" else if ([CLIENT]="KRG" and [WAREHOUSE_CODE]="91S1" or [WAREHOUSE_CODE]="91SN") then "GUCCI Inventory" else if ([CLIENT]="KRG" and [WAREHOUSE_CODE]="91UN") then "GUCCI Uniforms" else if ([CLIENT]="KRG" and [WAREHOUSE_CODE]="91CD") then "GUCCI Cross-Dock"  else if ([CLIENT]="KRG" and [WAREHOUSE_CODE]="97S1" or [WAREHOUSE_CODE]="97SN") then "BAL Inventory" else if ([CLIENT]="KRG" and [WAREHOUSE_CODE]="97CD") then "BAL Cross-Dock"  else if [CLIENT]="RLC" then "RLC" else [BRAND_1]),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Added Conditional Column1",{{"CUSTOMER_NAME", "CUSTOMER_NAME_1"}}),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Renamed Columns4", "Customer_Name", each if [CLIENT] = "F21" then "Sharaf Retail" else if [CLIENT] = "SRE" then "Sharaf Retail" else if [CLIENT] = "FOREVER 21" then "Sharaf Retail" else if [CLIENT] = "COTTON ON" then "Sharaf Retail" else if [CLIENT] = "ECOM" then "ADIDAS EMERGING MARKETS" else if [CUSTOMER_NAME_1]="ADIDAS EMERGING MARKETS FZE" then "ADIDAS EMERGING MARKETS" else if [CLIENT] = "RLC" and [Business_Unit_1] = "DKN" then "DAIKIN AIRCONDITIONING LLC" else [CUSTOMER_NAME_1]),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Added Conditional Column2",{{"Customer_Name", "CUSTOMER_NAME"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns5",{"CUSTOMER_NAME_1", "BRAND_1"}),
+				    #"Replaced Errors1" = Table.ReplaceErrorValues(#"Removed Columns", {{"CARTON_CBM", null}}),
+				    #"Replaced Errors2" = Table.ReplaceErrorValues(#"Replaced Errors1", {{"RECEIVED_DATE", null}}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Errors2","",null,Replacer.ReplaceValue,{"SHIP_LINE_ID"}),
+				    #"Added Custom" = Table.AddColumn(#"Replaced Value2", "COSBin", each if [CLIENT] = "COS" and Text.Length([BIN_NAME]) = 16 then [BIN_NAME] else null),
+				    #"Split Column by Positions" = Table.SplitColumn(Table.TransformColumnTypes(#"Added Custom", {{"COSBin", type text}}, "en-GB"), "COSBin", Splitter.SplitTextByPositions({0, 3}), {"COSBin.1", "COSBin.2"}),
+				    #"Added Custom1" = Table.AddColumn(#"Split Column by Positions", "Cosbin", each [COSBin.1] & "0" & [COSBin.2]),
+				    #"Removed Columns3" = Table.RemoveColumns(#"Added Custom1",{"COSBin.2", "COSBin.1"}),
+				    #"Changed Type6" = Table.TransformColumnTypes(#"Removed Columns3",{{"Cosbin", type text}}),
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type6", "Custom", each if  [Cosbin] <> null then [Cosbin] else [BIN_NAME]),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Custom2",{{"BIN_NAME", "BIN_CODE"}, {"Custom", "BIN_NAME"}}),
+				    #"Changed Type7" = Table.TransformColumnTypes(#"Renamed Columns1",{{"BIN_NAME", type text}}),
+				    #"Added Conditional Column3" = Table.AddColumn(#"Changed Type7", "RGIN", each if [BRAND] = "RLC" then "Consumables" else if [SHIP_LINE_ID] = null then "Inventory" else "Ready Goods"),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Added Conditional Column3",{"Business_Unit_1"}),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Removed Columns1",{{"Business_Unit", type text}, {"BRAND", type text}, {"CUSTOMER_NAME", type text}, {"RGIN", type text}, {"SIZE_INDEX", type text}}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Changed Type5",null,0,Replacer.ReplaceValue,{"ITEM_CBM"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6",null,0,Replacer.ReplaceValue,{"CARTON_CBM"}),
+				    #"Kept First Rows" = Table.FirstN(#"Replaced Value7",#"Refresh_JDA brands"),
+				    Result = if #"Refresh_JDA brands" > 0 then #"Kept First Rows" else #"Replaced Value7"  
+				in
+				    Result
+				```
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

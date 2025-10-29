@@ -1,0 +1,73 @@
+table 'Carton/Pallet Group'
+	lineageTag: c43851f1-b487-4e28-81f5-69b01508ca7e
+
+	column BRAND
+		lineageTag: 26915834-3e11-4b6e-b09d-6883ebca3a8a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: ALLBRANDSOH[BRAND]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		lineageTag: eb535e6f-9bcf-48e9-bcc1-5dafef73eaae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: ALLBRANDSOH[Business_Unit]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PALLET_BARCODE
+		lineageTag: d35d8643-b8c2-4041-bd67-99a262925841
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: ALLBRANDSOH[PALLET_BARCODE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton Count'
+		formatString: 0
+		lineageTag: dc27a4ca-6d06-4eca-ab92-a4cfb1b74251
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Carton Count]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton Grp' = ```
+			
+			    SWITCH(TRUE(),
+			            'Carton/Pallet Group'[Carton Count] = 1,"01 Carton",
+			            'Carton/Pallet Group'[Carton Count] >= 2 && 'Carton/Pallet Group'[Carton Count] <= 3,"02-03 Cartons",
+			            'Carton/Pallet Group'[Carton Count] >= 4 && 'Carton/Pallet Group'[Carton Count] <= 6,"04-06 Cartons",
+			            'Carton/Pallet Group'[Carton Count] >= 7 && 'Carton/Pallet Group'[Carton Count] <= 9,"07-09 Cartons",
+			            'Carton/Pallet Group'[Carton Count] >= 10 && 'Carton/Pallet Group'[Carton Count] <= 12,"10-12 Cartons",
+			            'Carton/Pallet Group'[Carton Count] = 13,"13 Cartons",
+			            'Carton/Pallet Group'[Carton Count] = 14,"14 Cartons",
+			            'Carton/Pallet Group'[Carton Count] = 15,"15 Cartons",
+			            'Carton/Pallet Group'[Carton Count] = 16,"16 Cartons",
+			            'Carton/Pallet Group'[Carton Count] = 17,"17 Cartons",
+			            'Carton/Pallet Group'[Carton Count] = 18,"18 Cartons",
+			            'Carton/Pallet Group'[Carton Count] = 19,"19 Cartons",
+			            'Carton/Pallet Group'[Carton Count] = 20,"20 Cartons",
+			            'Carton/Pallet Group'[Carton Count] >= 21 && 'Carton/Pallet Group'[Carton Count] <= 25,"21-25 Cartons",
+			            'Carton/Pallet Group'[Carton Count] > 25,"25+ Cartons"
+			    )
+			```
+		lineageTag: 0dc80065-a62f-4204-a7b7-bb17d94c371c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combine = combinevalues(not(blank()),'Carton/Pallet Group'[BRAND],'Carton/Pallet Group'[Business_Unit],'Carton/Pallet Group'[PALLET_BARCODE])
+		lineageTag: 279f1289-d3dc-48e6-a716-0b3febeb776f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Carton/Pallet Group' = calculated
+		mode: import
+		source = SUMMARIZE(FILTER(ALLBRANDSOH,ALLBRANDSOH[PALLET_BARCODE] <> BLANK()),ALLBRANDSOH[BRAND],ALLBRANDSOH[Business_Unit],ALLBRANDSOH[PALLET_BARCODE],"Carton Count",DISTINCTCOUNT(ALLBRANDSOH[CARTON_BARCODE]))
+
+	annotation PBI_Id = 8adef7d44bfe47cabd38dcb0919f39c0
+

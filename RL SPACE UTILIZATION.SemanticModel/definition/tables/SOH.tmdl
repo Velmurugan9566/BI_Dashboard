@@ -1,0 +1,126 @@
+table SOH
+	lineageTag: ee893580-3f11-4884-8499-6998bb9c9f75
+
+	column CLIENT
+		dataType: string
+		lineageTag: ed1b9693-5136-48c7-830e-99f68fcf1c8b
+		summarizeBy: none
+		sourceColumn: CLIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		dataType: string
+		lineageTag: 926e4fc1-cc5e-4e06-ad0e-9a539224de9d
+		summarizeBy: none
+		sourceColumn: Business_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARTON_BARCODE
+		dataType: string
+		lineageTag: 7e3273eb-c5fc-4c1c-872c-6ddbb2f3227d
+		summarizeBy: none
+		sourceColumn: CARTON_BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		lineageTag: 383ad9ce-0ce4-4202-8bb0-d67e5f4677f8
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Carton Qty'
+		dataType: string
+		lineageTag: 9e8c4f69-221d-4485-8769-e6db64d85421
+		summarizeBy: none
+		sourceColumn: Carton Qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combine1 = combinevalues(not(blank()),SOH[CLIENT],SOH[Business_Unit],SOH[CARTON_BARCODE])
+		lineageTag: 4009bca9-f24e-4d64-b4d8-94b31f1b12bf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Count'
+		dataType: double
+		lineageTag: c86639f9-e9f9-4d4f-a9ae-bb19cb1069ad
+		summarizeBy: sum
+		sourceColumn: Item Count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SKU Count'
+		dataType: string
+		lineageTag: 664415a5-9e90-441b-9ed5-49eaf05034b2
+		summarizeBy: none
+		sourceColumn: SKU Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carton Qty for BFL & PME' =
+			
+			IF([Quantity] < 2, "01 piece",
+			    IF([Quantity] < 6, "02 to 05 pieces",
+			        IF([Quantity] < 8, "06 to 07 pieces",
+			            IF([Quantity] < 10, "08 to 09 pieces",
+			                IF([Quantity] = 10, "10 pieces",
+			                    IF([Quantity] = 11, "11 pieces",
+			                        IF([Quantity] = 12, "12 pieces",
+			                            IF([Quantity] < 21, "13 to 20 pieces",
+			                                                "20+ pieces"
+			                                                )
+			                                            )
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )
+			                    )
+		lineageTag: 87fad46d-da82-48f9-ae55-5830a3019064
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SOH-4d7059ab-3164-4950-9e24-e7c301abf649 = m
+		mode: import
+		source = ```
+				let
+				    Source = Table.Combine({jda_brands, adidas, adidas_despatch}),
+				    #"Replaced Value" = Table.ReplaceValue(Source,null,"NotDefined",Replacer.ReplaceValue,{"CARTON_BARCODE"}),
+				    #"Added Custom1" = Table.AddColumn(#"Replaced Value", "Item Count", each 1),
+				    #"Grouped Rows" = Table.Group(#"Added Custom1", {"CLIENT", "Business_Unit", "CARTON_BARCODE"}, {{"Quantity", each List.Sum([SELLABLE_QTY]), type nullable number}, {"Item Count", each List.Sum([Item Count]), type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Grouped Rows", "Carton Qty", each if [Quantity]<2  then "01 piece" 
+				else if ([Quantity]<6 and [Quantity]>=2) then  "02 to 05 pieces" 
+				else if ([Quantity]<8 and [Quantity]>=6) then "06 to 07 pieces"
+				else if ([Quantity]<10 and [Quantity]>=8) then "08 to 09 pieces"
+				else if ([Quantity]=10) then "10 pieces"
+				else if ([Quantity]=11) then "11 pieces"
+				else if ([Quantity]=12) then "12 pieces" 
+				else if ([Quantity]<21 and [Quantity]>=13) then "13 to 20 pieces" 
+				else if ([Quantity]<31 and [Quantity]>=21) then "21 to 30 pieces" 
+				else if ([Quantity]<41 and [Quantity]>=31) then "31 to 40 pieces" 
+				else if ([Quantity]<51 and [Quantity]>=41) then "41 to 50 pieces"  
+				else if ([Quantity]<76 and [Quantity]>=51) then "51 to 75 pieces" 
+				else if ([Quantity]<101 and [Quantity]>=76) then "76 to 100 pieces" else "Above 100 pieces"),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Added Custom", {{"Carton Qty", null}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Replaced Errors", "SKU Count", each if [Item Count] = 1 then "Single SKU" else "Multi SKU"),
+				    #"Kept First Rows" = Table.FirstN(#"Added Conditional Column",#"Optimize-SOH"),
+				    Result = if #"Optimize-SOH" > 0 then #"Kept First Rows" else #"Added Conditional Column"  
+				in
+				    Result
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

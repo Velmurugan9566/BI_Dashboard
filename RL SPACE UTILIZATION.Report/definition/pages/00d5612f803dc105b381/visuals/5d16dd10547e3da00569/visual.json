@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "5d16dd10547e3da00569",
+  "position": {
+    "x": 317.35505690346241,
+    "y": 331.18442453926377,
+    "z": 2000,
+    "height": 343.36507936507934,
+    "width": 256,
+    "tabOrder": 11000
+  },
+  "visualGroup": {
+    "displayName": "Detail Category View",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

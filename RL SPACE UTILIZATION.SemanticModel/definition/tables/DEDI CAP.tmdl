@@ -1,0 +1,245 @@
+table 'DEDI CAP'
+	lineageTag: 3000d6c9-e1d5-464d-855c-69643fc80cd6
+
+	measure 'CBM Utilization % (Occupied DyCBM) RLN' = ```
+			
+			DIVIDE([Occupied DyCBM], SUM('DEDI CAP'[Capacity CBM]), 0)
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 389c7e8a-c7ba-4ec7-9155-915149074247
+
+	measure 'Occupied Pieces % RLN' = DIVIDE([SOH Pcs],SUM('DEDI CAP'[Capacity Pcs]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: 48826842-cca5-438f-a7b4-cfdb8e1d5c0d
+
+	measure 'Capacity CBM(DWC)' = ```
+			SUMX('DEDI CAP',SUM('DEDI CAP'[Capacity CBM])) 
+			```
+		lineageTag: 93bbcd12-a955-4aae-8503-89601757f861
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Occupied Pcs %' = DIVIDE([SOH Pcs],SUM('DEDI CAP'[Capacity Pcs]),0)
+		formatString: 0%;-0%;0%
+		lineageTag: 0c2a1762-f84c-4b98-b5fc-b74e4357d64f
+
+	measure 'Occupied DyCBM V2' = ```
+			
+			SUMX (
+			    VALUES ( ALLBRANDSOH[Business_Unit] ),
+			    VAR unit = ALLBRANDSOH[Business_Unit]
+			    VAR mxs_value =
+			        IF(unit IN {"MXS","DKN","BTG"},
+			            [System CBM] * 1.1,0)
+			
+			    VAR Pallet_count = 
+			        CALCULATE(
+			            [Pallet Count (L/9 not)] * 1.824,
+			            FILTER(
+			                ALLBRANDSOH,
+			                ALLBRANDSOH[Business_Unit] = unit &&
+			                (
+			                    (ALLBRANDSOH[BRAND for MG view] = "SKECHERS" && ALLBRANDSOH[DIVISION] = "MERCHANDISING") ||
+			                    (ALLBRANDSOH[BRAND for MG view] = "PME" && ALLBRANDSOH[DIVISION] = "POS")
+			                )
+			            )
+			        )
+			
+			    VAR other_brands =
+			        SUMX (
+			            FILTER(
+			                ALLBRANDSOH,
+			                ALLBRANDSOH[Business_Unit] = unit &&
+			                NOT(ALLBRANDSOH[DIVISION] = "MERCHANDISING" && ALLBRANDSOH[BRAND for MG view] = "SKECHERS") &&
+			                NOT(ALLBRANDSOH[DIVISION] = "POS" && ALLBRANDSOH[BRAND for MG view] = "PME") &&
+			                NOT(unit IN {"MXS","DKN","BTG"})
+			            ),
+			            ALLBRANDSOH[SELLABLE_QTY] * ALLBRANDSOH[piece cbm]
+			        )
+			
+			    RETURN Pallet_count + mxs_value + other_brands
+			)
+			
+			```
+		lineageTag: f0556511-b4ab-47d1-9f74-198c3824444f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Facility
+		dataType: string
+		lineageTag: 6920f93a-fa73-4b14-a47c-626588b9901b
+		summarizeBy: none
+		sourceColumn: Facility
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Unit
+		dataType: string
+		lineageTag: 1b26db3a-a8d0-4669-a0cc-bdeeafdb77f7
+		summarizeBy: none
+		sourceColumn: Business_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: a28a1215-ca97-4ca7-ad44-8622e4e4f044
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: f2f5f6a5-354d-4c8d-b1fd-e2fbcd0bfd45
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Capacity Pcs'
+		dataType: double
+		formatString: #,0
+		lineageTag: cb22337a-56e3-4cad-81a4-3a1116f0b99d
+		summarizeBy: sum
+		sourceColumn: Capacity Pcs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Capacity Ctns'
+		dataType: string
+		lineageTag: 30e7cfae-e339-42be-9c05-9d63d1c8c0c1
+		summarizeBy: none
+		sourceColumn: Capacity Ctns
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Capacity Pallets'
+		dataType: string
+		lineageTag: bb84bc74-891d-4838-b7a4-5d5ec6cbcbeb
+		summarizeBy: none
+		sourceColumn: Capacity Pallets
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Capacity CBM'
+		dataType: double
+		formatString: #,0
+		lineageTag: 06d18b7f-b579-471d-8be3-e8283009c9c3
+		summarizeBy: sum
+		sourceColumn: Capacity CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Occupied ByCBM' = ```
+			
+			CALCULATE(
+			    [Occupied DyCBM],
+			    TREATAS(VALUES(ALLBRANDSOH[Business_Unit]), 'DEDI CAP'[Business_Unit])
+			)
+			
+			```
+		lineageTag: f943f07b-b922-4406-9fa6-6de83f275909
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Merge = ```
+			
+			'DEDI CAP'[Facility] & " - " & 
+			'DEDI CAP'[Business_Unit] & " - " & 
+			'DEDI CAP'[BRAND for RL-MG view] & " - " & 
+			'DEDI CAP'[Division]
+			
+			```
+		lineageTag: 6289e0af-b7ff-491d-b5b6-d0b6d9dc69f2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BRAND for RL-MG view' = IF('DEDI CAP'[Brand] = BLANK(),'DEDI CAP'[Business_Unit],'DEDI CAP'[Brand])
+		lineageTag: dfa7226c-00b4-48ee-9270-4bfeddba795a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Merged Rank' = ```
+			
+			RANKX(
+			    DISTINCT('DEDI CAP'[Merge]),
+			    'DEDI CAP'[Merge],
+			    ,
+			    ASC,
+			    DENSE
+			)
+			
+			```
+		formatString: 0
+		lineageTag: a75e4c8e-dd35-4bb2-b718-4106a56088a5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name' = ```
+			
+			SWITCH(
+			    'DEDI CAP'[Business_Unit],
+			     "ADS_ECOM","ADIDAS",
+			     "ADS_FZE","ADIDAS",
+			     "ADS_LLC","ADIDAS",
+			     "ADS_RLC","ADIDAS",
+			     "BTG","OTHER",
+			     "CFH","OTHER",
+			     "COTTON ON","OTHER",
+			     "F21_RLC","OTHER",
+			     "MXS","OTHER",
+			     "PRN","OTHER",
+			     "SRE_RLC","OTHER",
+			     "PTZ","OTHER",
+			     "SVD_RLC","OTHER",
+			     "SVD-E","OTHER",
+			     "BFL","BRANDFOLIO",
+			     "KRG","KERING",
+			     "DKN","DAIKIN",
+			     "PME","PUMA",
+			     "SDQ","ON CLOUD",
+			
+			     'DEDI CAP'[Business_Unit])
+			
+			```
+		lineageTag: cd4f284a-3062-482a-b16f-62e0a02d8765
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Piece CBM'
+		dataType: string
+		lineageTag: 6dd4250c-d7cb-4059-88ac-920e39e60b24
+		summarizeBy: none
+		sourceColumn: Piece CBM
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DEDI CAP' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("\\172.17.231.5\shared_with_jda\all_brands_soh\Dedicated Capacity.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Facility", type text}, {"Division", type text}, {"Capacity Pcs", type number}, {"Capacity Ctns", type text}, {"Capacity Pallets", type text}, {"Capacity CBM", type number}, {"Brand", type text}, {"Business_Unit", type text}}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Removed Blank Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

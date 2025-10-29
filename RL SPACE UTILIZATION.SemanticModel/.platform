@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RL SPACE UTILIZATION"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9a8580a9-b98d-4b0a-a2b8-e0e06dc43ef6"
+  }
+}

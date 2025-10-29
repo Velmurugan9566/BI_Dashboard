@@ -1,0 +1,80 @@
+table Target
+	lineageTag: a4e99712-3cb0-43c8-b4bf-dcd197ba3840
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: a441a867-3a4a-414a-bf48-f10e94d6c025
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIVISION
+		dataType: string
+		lineageTag: 30604515-1ad9-4716-a27a-905e773e7891
+		summarizeBy: none
+		sourceColumn: DIVISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PC''s/Bay(Totes)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c81ca4f-73f3-45c7-8a8a-5b6c9ec4f876
+		summarizeBy: sum
+		sourceColumn: PC's/Bay(Totes)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PC''s/Bay(CTN)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b3a2f9a-a1b4-4c95-9093-a4ea9c6cf688
+		summarizeBy: sum
+		sourceColumn: PC's/Bay(CTN)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'INV Target'
+		dataType: string
+		lineageTag: 2547b3a5-a99e-43f3-baf5-c4cc008ae9b2
+		summarizeBy: none
+		sourceColumn: INV Target
+
+		annotation SummarizationSetBy = Automatic
+
+	column '1 Piece In Bay (Totes)'
+		dataType: double
+		lineageTag: 5b302a46-644e-41ee-932a-863a7653f16e
+		summarizeBy: sum
+		sourceColumn: 1 Piece In Bay (Totes)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '1 Piece in Bay(CTN)'
+		dataType: double
+		lineageTag: f8dc9717-11e2-4d39-96a3-0406d6b339f1
+		summarizeBy: sum
+		sourceColumn: 1 Piece in Bay(CTN)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Target-9be61a9e-ce7c-4146-ab46-0dd259d187c5 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcnQJjneLclXSUXLLzy8pT00sAjKNTQ2ApImRBZBUitVBVuVYUJBYlJoDZJkbgRQZGhsaYarySCxKKQeqAzLNDEDKLAzNkFX5+Dhjs9HQ0hxTFbqNJpYGmIowLERVpevq7O+LzUZjA2zK0K20tDTCogrDTkMDQ0uwulgA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Business Unit" = _t, DIVISION = _t, #"PC's/Bay(Totes)" = _t, #"PC's/Bay(CTN)" = _t, #"INV Target" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Business Unit", type text}, {"DIVISION", type text}, {"PC's/Bay(Totes)", Int64.Type}, {"PC's/Bay(CTN)", Int64.Type}, {"INV Target", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "1 Piece In Bay (Totes)", each 1/[#"PC's/Bay(CTN)"]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"1 Piece In Bay (Totes)", type number}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "1 Piece in Bay(CTN)", each 1/[#"PC's/Bay(CTN)"]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"1 Piece in Bay(CTN)", type number}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_ResultType = Table
+

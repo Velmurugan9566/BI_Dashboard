@@ -1,0 +1,99 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	maxParallelismPerRefresh: 12
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform File from jda_brands'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from jda_brands\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from adidas (2)'
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup 'Transform File from adidas (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from skechers'
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup 'Transform File from skechers\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from jda_brands (2)'
+
+	annotation PBI_QueryGroupOrder = 6
+
+queryGroup 'Transform File from jda_brands (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from Manual SOH'
+
+	annotation PBI_QueryGroupOrder = 8
+
+queryGroup 'Transform File from Manual SOH\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from jda_brands (3)'
+
+	annotation PBI_QueryGroupOrder = 10
+
+queryGroup 'Transform File from jda_brands (3)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from jda_brands (4)'
+
+	annotation PBI_QueryGroupOrder = 12
+
+queryGroup 'Transform File from jda_brands (4)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["jda_brands","Sample File","Parameter1","Transform Sample File","Transform File","adidas","Parameter3","Transform Sample File (3)","Sample File (3)","Transform File (3)","Parameter2","Sample File (2)","Transform File (2)","adidas_despatch","Sample File (4)","Parameter4","Transform Sample File (2)","Transform File (4)","ALLBRANDSOH","Capacity","SOH","KRG-M","Target","Dedicated Capacity","Parameter5","Transform Sample File (4)","Sample File (5)","Transform File (5)","Sample File (6)","Parameter6","Transform Sample File (5)","Transform File (6)","Sample File (7)","Parameter7","Transform Sample File (6)","Transform File (7)","CAPACITY MASTER","Customer List","DYN CAP","DynCust Log","DEDI CAP","Manual SOH","Refresh_JDA brands","Refresh-ALLBRANDSOH","Optimize-SOH"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_5abd3ec9-9afe-4cf0-b73d-deb42a930df1
+ref table adidas
+ref table adidas_despatch
+ref table ALLBRANDSOH
+ref table Capacity
+ref table SOH
+ref table KRG-M
+ref table Target
+ref table 'Dedicated Capacity'
+ref table jda_brands
+ref table 'CAPACITY MASTER'
+ref table 'Customer List'
+ref table LocalDateTable_555abd88-0951-4823-975a-e6a2b859d98e
+ref table LocalDateTable_9a36eed9-e800-46cd-97c5-b4db1bfe1404
+ref table LocalDateTable_99142b24-73d7-4b5f-8ec1-74cdeb826610
+ref table 'Carton/BIN Group'
+ref table 'Carton/Pallet Group'
+ref table 'DYN CAP'
+ref table 'DynCust Log'
+ref table Table
+ref table 'Table 2'
+ref table 'DEDI CAP'
+ref table 'Manual SOH'
+ref table LocalDateTable_9fd89744-c277-4b8a-bd52-6db4e9dfd927
+
+ref cultureInfo en-US
+

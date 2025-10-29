@@ -1,0 +1,435 @@
+table 'CAPACITY MASTER'
+	lineageTag: 610cdf2a-2bd4-444c-afb1-5972c0e618fd
+
+	measure 'Bins Occupancy' =
+			
+			DIVIDE([Occupied Bin Count], SUM('CAPACITY MASTER'[Bins]))
+		lineageTag: f949faa3-940c-4e3e-a154-6c0e3475a882
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bins Occupancy by Pallet IDs' =
+			
+			DIVIDE([Occupied Pallet Count Optimized], SUM('CAPACITY MASTER'[Bins]))
+		lineageTag: b164651a-b3fd-45cc-a220-c517025965f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Capacity = sumx(values('CAPACITY MASTER'[Section Group]),CALCULATE(average('CAPACITY MASTER'[Bays])))
+		lineageTag: 2c598d4c-0a6a-42d4-a295-7ea378e48e1a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Capacity Bins' = sumx(values('CAPACITY MASTER'[Section Group]),CALCULATE(average('CAPACITY MASTER'[Bins])))
+		lineageTag: 6c699501-ca3a-41cf-9dfd-165348664205
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Capacity Cartons' = sumx(values('CAPACITY MASTER'[Section Group]),CALCULATE(average('CAPACITY MASTER'[Cartons])))
+		lineageTag: 7ddad4d0-9ee7-4e77-92e2-4b05d717d1a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Capacity Pallets' = sumx(values('CAPACITY MASTER'[Section Group]),CALCULATE(average('CAPACITY MASTER'[Bays])))
+		lineageTag: 81305bd2-0690-4106-9e23-604b238422a9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Capacity Pieces' = sumx(values('CAPACITY MASTER'[Section Group]),CALCULATE(average('CAPACITY MASTER'[Pcs])))
+		lineageTag: 1d79ec1c-6f0c-4342-b458-16bbcbdbc811
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Facility
+		dataType: string
+		lineageTag: 85851da2-1488-478c-baae-016c3641a797
+		summarizeBy: none
+		sourceColumn: Facility
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main Bin Group'
+		dataType: string
+		lineageTag: 1842afcc-8d11-4c07-a6b5-52253c34049f
+		summarizeBy: none
+		sourceColumn: Main Bin Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Secondry Bin Group'
+		dataType: string
+		lineageTag: 779a4fd2-464e-4ced-819a-fca14952daef
+		summarizeBy: none
+		sourceColumn: Secondry Bin Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bays
+		dataType: double
+		lineageTag: 5e5714d8-aeef-42be-826b-b7453a989841
+		summarizeBy: sum
+		sourceColumn: Bays
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Bins
+		dataType: double
+		lineageTag: 4d418772-6ad0-4528-83ae-63b6ef9fc73b
+		summarizeBy: sum
+		sourceColumn: Bins
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cartons
+		dataType: double
+		lineageTag: 80db984f-2aa0-4bf0-9a94-e4e9d95f29e1
+		summarizeBy: sum
+		sourceColumn: Cartons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Totes
+		dataType: double
+		lineageTag: 4af1e843-c91c-4cc2-8f2d-56212b791203
+		summarizeBy: sum
+		sourceColumn: Totes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Pcs
+		dataType: double
+		lineageTag: d65eef1b-6cfb-4d89-82cb-9f3e52ae3cf2
+		summarizeBy: sum
+		sourceColumn: Pcs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CBM
+		dataType: double
+		lineageTag: 55760708-958a-4f6f-a6e0-34f166944a3b
+		summarizeBy: sum
+		sourceColumn: CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Area
+		dataType: double
+		lineageTag: ae5aa5c9-f08b-4ca0-8b80-ddab786cf20f
+		summarizeBy: sum
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Section Group'
+		dataType: string
+		lineageTag: afa08439-816d-4b4a-bcc4-f0cf4156a6d3
+		summarizeBy: none
+		sourceColumn: Section Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combine
+		dataType: string
+		lineageTag: 69189591-40c6-4cec-8804-4032df94806f
+		summarizeBy: none
+		sourceColumn: Combine
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Per Bay CBM'
+		dataType: double
+		lineageTag: 7a084756-5d14-44d5-ac62-e51e5b678d6f
+		summarizeBy: sum
+		sourceColumn: Per Bay CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Width
+		dataType: double
+		lineageTag: e47dd106-aa5c-4241-8fc3-119186b1fc11
+		summarizeBy: sum
+		sourceColumn: Width
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Depth
+		dataType: double
+		lineageTag: d240587f-f63e-47ca-9345-fbf46b55929d
+		summarizeBy: sum
+		sourceColumn: Depth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Height
+		dataType: double
+		lineageTag: 801bee9b-e447-4e41-8174-f6a42aa6d3d8
+		summarizeBy: sum
+		sourceColumn: Height
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UOM
+		dataType: string
+		lineageTag: 56d0f594-146e-4bd5-80f2-1431f3fecf8d
+		summarizeBy: none
+		sourceColumn: UOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PCS PER CTN'
+		dataType: double
+		lineageTag: a1a19c3a-7924-484b-95e6-8c481455b401
+		summarizeBy: sum
+		sourceColumn: PCS PER CTN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CTNS PER BIN'
+		dataType: double
+		lineageTag: 8321dd82-b50c-4f1f-9d25-b29a6ee6db7e
+		summarizeBy: sum
+		sourceColumn: CTNS PER BIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'FW Pcs'
+		dataType: double
+		lineageTag: 8a079740-1c50-4a23-be87-59191b48e477
+		summarizeBy: sum
+		sourceColumn: FW Pcs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'AP Pcs'
+		dataType: double
+		lineageTag: 0984cbb9-8dcf-4c28-bc06-bd686d377598
+		summarizeBy: sum
+		sourceColumn: AP Pcs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'HW Pcs'
+		dataType: double
+		lineageTag: 0222def7-386b-4ce2-967e-542dc2f4c9a1
+		summarizeBy: sum
+		sourceColumn: HW Pcs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Storing W'
+		dataType: double
+		lineageTag: 5a77448c-2cdb-4a4a-baa0-83f76a538a99
+		summarizeBy: sum
+		sourceColumn: Storing W
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Storing  H'
+		dataType: double
+		lineageTag: 670d6951-7609-4432-b1fa-2ca75f687675
+		summarizeBy: sum
+		sourceColumn: Storing  H
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Storing  D'
+		dataType: double
+		lineageTag: 99fa08a7-f201-4e21-8aa7-e7d2065d0641
+		summarizeBy: sum
+		sourceColumn: Storing  D
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Storing CBM'
+		dataType: double
+		lineageTag: 9d376cb6-800b-4a23-bf2c-69cbaea38910
+		summarizeBy: sum
+		sourceColumn: Storing CBM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'UOM per BIN'
+		dataType: double
+		lineageTag: 763c4f55-190e-450f-83f9-2f8000b23de7
+		summarizeBy: sum
+		sourceColumn: UOM per BIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CBM per UOM'
+		dataType: double
+		lineageTag: 167dbe6c-939b-4cb2-a757-f7ae7d296738
+		summarizeBy: sum
+		sourceColumn: CBM per UOM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'DEFAULT UOM CAPACITY'
+		dataType: double
+		lineageTag: 46710768-cbfb-4812-8866-466331c4b69b
+		summarizeBy: sum
+		sourceColumn: DEFAULT UOM CAPACITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BIN TYPE'
+		dataType: string
+		lineageTag: 09b0b6bb-713f-44e0-aae5-b6c0278a69ca
+		summarizeBy: none
+		sourceColumn: BIN TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CBM per UOM v2'
+		dataType: double
+		lineageTag: ad38df65-74b8-4921-bad6-80ffc16ba128
+		summarizeBy: sum
+		sourceColumn: CBM per UOM v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Items.Pallet'
+		dataType: int64
+		formatString: #,0
+		lineageTag: ffb927e3-c333-4abe-bd2c-c807b3476e15
+		summarizeBy: sum
+		sourceColumn: Items.Pallet
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Items.StoringType'
+		dataType: string
+		lineageTag: a3800736-35a8-4a75-bc7a-34a09cefcf5b
+		summarizeBy: none
+		sourceColumn: Items.StoringType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total BAY CBM' = ```
+			'CAPACITY MASTER'[Bays]*'CAPACITY MASTER'[Per Bay CBM] 
+			```
+		lineageTag: 0a82f2a7-943d-4840-9d94-53f02ff75f08
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Items.BaysonFloor'
+		dataType: string
+		lineageTag: 8c577d9f-caaa-410b-b1ac-2ef86e414f7a
+		summarizeBy: none
+		sourceColumn: Items.BaysonFloor
+
+		annotation SummarizationSetBy = Automatic
+
+	column DedicatedClient
+		dataType: string
+		lineageTag: cb423673-d944-4cbf-bb9a-428ee844282e
+		summarizeBy: none
+		sourceColumn: DedicatedClient
+
+		annotation SummarizationSetBy = Automatic
+
+	column DedicatedBU
+		dataType: string
+		lineageTag: 0ddacd27-3950-44a2-96ae-8b7034aa9f9d
+		summarizeBy: none
+		sourceColumn: DedicatedBU
+
+		annotation SummarizationSetBy = Automatic
+
+	column DedicatedCustomerName
+		dataType: string
+		lineageTag: 73492dde-a9ec-4fb1-89d6-40b9ac1747bd
+		summarizeBy: none
+		sourceColumn: DedicatedCustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillableCBMCapacity
+		dataType: double
+		formatString: 0
+		lineageTag: b836ce84-44e5-4209-a6a6-73833243d8d8
+		summarizeBy: sum
+		sourceColumn: BillableCBMCapacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CBM difference' = 'CAPACITY MASTER'[Storing CBM] - 'CAPACITY MASTER'[BillableCBMCapacity]
+		lineageTag: 1c694cfc-088d-4e8b-94c9-797e125b3318
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'CAPACITY MASTER-16267d51-373c-45fe-b2ea-890f616c7d44' = m
+		mode: import
+		source =
+				let
+				    Source = SharePoint.Tables("https://retaildxb.sharepoint.com/sites/Benchmark", [Implementation=null, ApiVersion=15]),
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Title] = "CAPACITY MASTER")),
+				    #"Expanded Items1" = Table.ExpandTableColumn(#"Filtered Rows", "Items", {"Title", "field_1", "field_2", "field_3", "field_4", "field_5", "field_6", "field_7", "field_8", "field_9", "field_10", "field_11", "field_12", "field_13", "field_14", "field_15", "field_16", "field_17", "field_18", "field_19", "field_20", "field_21", "field_22", "field_23", "field_24", "field_25", "field_26", "field_27", "field_28", "field_29", "Pallet", "StoringType", "BaysonFloor", "DedicatedClient", "DedicatedBU", "DedicatedCustomerName", "BillableCBMCapacity"}, {"Items.Title", "Items.field_1", "Items.field_2", "Items.field_3", "Items.field_4", "Items.field_5", "Items.field_6", "Items.field_7", "Items.field_8", "Items.field_9", "Items.field_10", "Items.field_11", "Items.field_12", "Items.field_13", "Items.field_14", "Items.field_15", "Items.field_16", "Items.field_17", "Items.field_18", "Items.field_19", "Items.field_20", "Items.field_21", "Items.field_22", "Items.field_23", "Items.field_24", "Items.field_25", "Items.field_26", "Items.field_27", "Items.field_28", "Items.field_29", "Items.Pallet", "Items.StoringType", "Items.BaysonFloor", "Items.DedicatedClient", "Items.DedicatedBU", "Items.DedicatedCustomerName", "Items.BillableCBMCapacity"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Items1",{"Id", "Title"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"Items.Title", "Facility"}, {"Items.field_1", "Main Bin Group"}, {"Items.field_2", "Secondry Bin Group"}, {"Items.field_3", "Bays"}, {"Items.field_4", "Bins"}, {"Items.field_5", "Cartons"}, {"Items.field_6", "Totes"}, {"Items.field_7", "Pcs"}, {"Items.field_8", "CBM"}, {"Items.field_9", "Area"}, {"Items.field_10", "Section Group"}, {"Items.field_11", "Combine"}, {"Items.field_12", "Per Bay CBM"}, {"Items.field_13", "Width"}, {"Items.field_14", "Depth"}, {"Items.field_15", "Height"}, {"Items.field_16", "UOM"}, {"Items.field_17", "PCS PER CTN"}, {"Items.field_18", "CTNS PER BIN"}, {"Items.field_19", "FW Pcs"}, {"Items.field_20", "AP Pcs"}, {"Items.field_21", "HW Pcs"}, {"Items.field_22", "Storing W"}, {"Items.field_23", "Storing  H"}, {"Items.field_24", "Storing  D"}, {"Items.field_25", "Storing CBM"}, {"Items.field_26", "UOM per BIN"}, {"Items.field_27", "CBM per UOM"}, {"Items.field_28", "DEFAULT UOM CAPACITY"}, {"Items.field_29", "BIN TYPE"}, {"Items.DedicatedClient", "DedicatedClient"}, {"Items.DedicatedBU", "DedicatedBU"}, {"Items.DedicatedCustomerName", "DedicatedCustomerName"}, {"Items.BillableCBMCapacity", "BillableCBMCapacity"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns1",{{"Bays", type number}, {"Bins", type number}, {"Cartons", type number}, {"Totes", type number}, {"Pcs", type number}, {"CBM", type number}, {"Area", type number}, {"Per Bay CBM", type number}, {"Width", type number}, {"Depth", type number}, {"Height", type number}, {"PCS PER CTN", type number}, {"CTNS PER BIN", type number}, {"FW Pcs", type number}, {"AP Pcs", type number}, {"HW Pcs", type number}, {"Storing W", type number}, {"Storing  H", type number}, {"Storing  D", type number}, {"Storing CBM", type number}, {"UOM per BIN", type number}, {"CBM per UOM", type number}, {"DEFAULT UOM CAPACITY", type number}, {"Facility", type text}, {"DedicatedCustomerName", type text}, {"DedicatedBU", type text}, {"DedicatedClient", type text}, {"BillableCBMCapacity", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "CBM per UOM v2", each [Storing CBM]/[DEFAULT UOM CAPACITY]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"CBM per UOM v2", type number}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
